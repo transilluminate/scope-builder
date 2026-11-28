@@ -11,6 +11,9 @@ import csv, datetime, html, io, json, os, re, shutil, subprocess, sys, urllib.pa
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+# a local workshop build can point these elsewhere: SCOPE_DATA=local/data SCOPE_DIST=local/dist
+DATA = Path(os.environ.get('SCOPE_DATA') or ROOT / 'data').resolve()
+DIST = Path(os.environ.get('SCOPE_DIST') or ROOT / 'dist').resolve()
 SHARED = ['legal/professions.csv', 'legal/cd_named.csv', 'legal/routes.csv', 'legal/sources.csv', 'medicines.csv',
           'dmd/medicine_routes.csv', 'dmd/dmd_release.csv', 'frozen_ids.csv']
 TRUST = ['trust.csv', 'profiles.csv', 'menu.csv']
@@ -86,7 +89,7 @@ def check(t, trust):
     for pid in ids:
         need(pid in t['__profiles'], f'profiles.csv lists {pid!r} but profiles/{pid}.csv is missing')
     for k in sorted(items - in_any):
-        warn(False, f'{k} is on the menu but in no profile (shown only with "whole menu")')
+        warn(False, f'{k} is on the menu but in no profile (shown only with "All medicines")')
     # ids that appear in scope links and fingerprints are permanent: route ids, and medicine ids with no dm+d code
     frozen = {(r['kind'], r['id']) for r in t['frozen_ids.csv']}
     current = {('route', k) for k in routes} | {('local_medicine', k) for k, m in meds.items() if not m.get('dmd_vtm')}
@@ -174,7 +177,7 @@ def page(title, body, css, current, trust_short, script=''):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · Prescribing Scope Builder</title>{head_links('../icons/', 'manifest.webmanifest')}<style>{css}</style></head>
-<body><header class="appbar"><div class="in"><a class="brand" href="index.html">Prescribing Scope Builder<span>{esc(trust_short)}</span></a>
+<body><header class="appbar"><div class="in"><a class="brand" href="index.html"><img src="../icons/icon.svg" alt="" width="28" height="28">Prescribing Scope Builder<span>{esc(trust_short)}</span></a>
 <nav class="modes" aria-label="Your scope">{modes}</nav><details class="more" id="more"><summary>Menu</summary><div class="menu">{menu}</div></details></div></header>
 <main class="wrap prose">{body}</main><script>{CLOSE_MENU}{script}</script></body></html>
 """
@@ -220,10 +223,10 @@ def about_body(t, built):
 <h2>How it works</h2>
 <ol>
 <li><b>Professional background</b> sets the legal rules. Anything your profession cannot legally prescribe is greyed out, with the regulation.</li>
-<li><b>Profiles</b> are agreed sets of medicines for a role or area, such as Core, ED Resus, UTC or SDEC. Pick any combination.</li>
+<li><b>Profiles</b> are agreed sets of medicines for a role or area, such as Core, ED general or ED Resus. Pick any combination, or All medicines.</li>
 <li><b>Decide on each medicine by route</b>: include, include with restriction, continuation only, specialist advice only, emergency use only, developmental, or exclude.</li>
 <li><b>Scope document</b> gathers your decisions into a document to print and sign, with a development plan.</li>
-<li><b>Scope link and fingerprint.</b> <i>Get scope link</i> makes a link that opens a read-only "my scope" view with a <i>Can I prescribe…?</i> search. The scope travels in the part of the link after <code>#</code>, which browsers never send to a server. The link also records the Trust and data versions it was made with, for context.</li>
+<li><b>Scope link and fingerprint.</b> In <i>Check</i>, <i>Copy link</i> gives a link that opens the scope read-only, with a <i>Can I prescribe…?</i> search. The scope travels in the part of the link after <code>#</code>, which browsers never send to a server. The link also records the Trust and data versions it was made with, for context.</li>
 </ol>
 
 <h2>Scope fingerprint</h2>
@@ -416,7 +419,7 @@ def landing(css):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prescribing Scope Builder</title>{head_links('icons/')}<style>{css}</style></head>
-<body><header class="appbar"><div class="in"><a class="brand" href="index.html">Prescribing Scope Builder</a></div></header>
+<body><header class="appbar"><div class="in"><a class="brand" href="index.html"><img src="icons/icon.svg" alt="" width="28" height="28">Prescribing Scope Builder</a></div></header>
 <main class="wrap prose" style="max-width:1160px">
 <h1>Choose your Trust</h1>
 <p class="muted">Build a non-medical prescribing scope of practice from the law, your Trust's formulary and agreed profiles. Each Trust keeps its own menu and profiles; the legal rules and medicine codes are shared.</p>
@@ -440,15 +443,15 @@ def build(trust):
         return False
     raw, tables = {}, {}
     for rel in SHARED:
-        raw[Path(rel).name], tables[Path(rel).name] = read(ROOT / 'data' / rel)
+        raw[Path(rel).name], tables[Path(rel).name] = read(DATA / rel)
     for name in TRUST:
-        raw[name], tables[name] = read(ROOT / 'data' / 'trusts' / trust / name)
+        raw[name], tables[name] = read(DATA / 'trusts' / trust / name)
     # the formulary is shared by every Trust that uses it: data/formularies/<id>/
     fid = {r['key']: r['value'] for r in tables['trust.csv']}.get('formulary', '')
     info = {}
     raw['formulary.csv'], tables['formulary.csv'] = FORMULARY_HEADER, []
     if fid:
-        fdir = ROOT / 'data' / 'formularies' / fid
+        fdir = DATA / 'formularies' / fid
         if not (fdir / 'formulary.csv').exists() or not (fdir / 'about.csv').exists():
             print(f'[{trust}] trust.csv names formulary {fid!r}, but data/formularies/{fid}/ has no formulary.csv and about.csv', file=sys.stderr)
             return False
@@ -459,7 +462,7 @@ def build(trust):
     out_csv = io.StringIO(); w = csv.DictWriter(out_csv, fieldnames=['key', 'value'], lineterminator='\n'); w.writeheader(); w.writerows(trust_rows)
     raw['trust.csv'], tables['trust.csv'] = out_csv.getvalue(), trust_rows
     raw['__profiles'], tables['__profiles'] = {}, {}
-    for p in sorted((ROOT / 'data' / 'trusts' / trust / 'profiles').glob('*.csv')):
+    for p in sorted((DATA / 'trusts' / trust / 'profiles').glob('*.csv')):
         raw['__profiles'][p.stem], tables['__profiles'][p.stem] = read(p)
     errs, warns = check(tables, trust)
     warns += [f'[{trust}] {w}' for w in staleness(tables)]
@@ -475,7 +478,7 @@ def build(trust):
     css = (ROOT / 'src' / 'style.css').read_text(encoding='utf-8')
     short = {r['key']: r['value'] for r in tables['trust.csv']}.get('trust_short', '')
     payload = json.dumps(raw, ensure_ascii=False).replace('</', '<\\/')
-    out = ROOT / 'dist' / trust
+    out = DIST / trust
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text((ROOT / 'src' / 'template.html').read_text(encoding='utf-8')
                                     .replace('<!--__HEAD__-->', head_links('../icons/', 'manifest.webmanifest'))
@@ -500,20 +503,20 @@ def build(trust):
                      'formulary': T.get('formulary_name', ''), 'formulary_id': T.get('formulary', ''), 'formulary_full': T.get('formulary_source', ''), 'formulary_imported': T.get('formulary_imported', ''),
                      'menu_rows': len(tables['menu.csv']), 'unreviewed_rows': sum(1 for r in tables['menu.csv'] if not r['reviewed']),
                      'profiles': [r['name'] for r in tables['profiles.csv']], 'built': built, 'path': f'{trust}/'})
-    print(f'{trust}: {len(tables["menu.csv"])} menu rows, {len(tables["medicines.csv"])} medicines, {len(raw["__profiles"])} profiles -> {out.relative_to(ROOT)}/')
+    print(f'{trust}: {len(tables["menu.csv"])} menu rows, {len(tables["medicines.csv"])} medicines, {len(raw["__profiles"])} profiles -> {out}/')
     return True
 
 
 if __name__ == '__main__':
-    trusts = sys.argv[1:] or sorted(p.name for p in (ROOT / 'data' / 'trusts').iterdir() if p.is_dir())
+    trusts = sys.argv[1:] or sorted(p.name for p in (DATA / 'trusts').iterdir() if p.is_dir())
     ok = all([build(t) for t in trusts])
     # site root for GitHub Pages: a searchable Trust picker plus a machine-readable manifest
     css = (ROOT / 'src' / 'style.css').read_text(encoding='utf-8')
-    (ROOT / 'dist' / 'index.html').write_text(landing(css), encoding='utf-8')
-    icons = ROOT / 'dist' / 'icons'
+    (DIST / 'index.html').write_text(landing(css), encoding='utf-8')
+    icons = DIST / 'icons'
     icons.mkdir(parents=True, exist_ok=True)
     for f in (ROOT / 'src' / 'icons').iterdir():
         shutil.copyfile(f, icons / f.name)
-    shutil.copyfile(ROOT / 'src' / 'sw.js', ROOT / 'dist' / 'sw.js')
-    (ROOT / 'dist' / 'trusts.json').write_text(json.dumps(sorted(MANIFEST, key=lambda m: m['id']), indent=2), encoding='utf-8')
+    shutil.copyfile(ROOT / 'src' / 'sw.js', DIST / 'sw.js')
+    (DIST / 'trusts.json').write_text(json.dumps(sorted(MANIFEST, key=lambda m: m['id']), indent=2), encoding='utf-8')
     sys.exit(0 if ok else 1)

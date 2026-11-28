@@ -29,12 +29,12 @@ The build makes a small static site, ready for GitHub Pages:
 | `dist/<trust>/about.html` | Disclaimer, privacy, data sources and dates |
 | `dist/<trust>/legal.html` | Full legal basis: every profession, the named CD lists, route wording, open questions |
 
-Every page has the same header: **Build · Check · Document**, plus a **Menu** with the information pages, *Open a saved file*, *Save to a file* and *Start over*. On a phone the three modes sit in a bar at the bottom of the screen.
+Every page has the same header: **Build · Check · Document**, plus a **Menu** with the information pages, *Open a saved file*, *Save to a file*, *Start over*, and, for profile admins, the **Profiles matrix** and *Save my scope as a profile*. On a phone the three modes sit in a bar at the bottom of the screen.
 
 The usual journeys:
 
-- **Starting fresh:** Build (profession, profiles, then the medicines) → Check, to try it → Document, to add your details and print, share or keep it.
-- **Shared a link:** it opens in Check as a shared scope, with a banner, and your own draft stays untouched. Document prints it; **Edit a copy** makes it your draft, asking first if that would replace one.
+- **Starting fresh:** Build walks you through five numbered steps: profession, profiles, review the medicines, then Check (try it, copy the link, keep it on your phone) and Document (add your details, print or save it).
+- **Shared a link:** open it, or paste it into the scope link box in Check. It opens as a shared scope, with a banner, and your own draft stays untouched. Document prints it; **Edit a copy** makes it your draft, asking first if that would replace one.
 - **Coming back:** your draft is where you left it. It is saved in the browser as you go, so a refresh or a visit to the About page loses nothing. **Menu → Start over** discards it.
 
 What each hand-off keeps: a scope link carries the decisions, profession, profiles, Trust and data versions, but never your name or details. Your details stay on the device, for the printed document. A saved file keeps everything.
@@ -43,7 +43,7 @@ What each hand-off keeps: a scope link carries the decisions, profession, profil
 
 - **One card per medicine, one line per route.** You decide on each route separately (IV morphine, oral morphine and so on). The presentations each medicine is used for are listed as context on the card.
 - **Route pills are colour-coded by family:** oral, injection, inhaled, buccal/SL/intranasal, topical, and rectal.
-- **Profile chips** show which of your ticked profiles offer each route. The filled chip is **Core**.
+- **Profile chips** show which of your ticked profiles offer each route.
 - **Decisions are colour-coded:**
   - green: Include, Include with restriction, Continuation only, On specialist advice only, Emergency use only
   - purple: Developmental
@@ -51,33 +51,33 @@ What each hand-off keeps: a scope link carries the decisions, profession, profil
 - **A note box appears only where it is needed:** for *Include with restriction* (the restriction) and *Developmental* (the plan).
 - **Legal blocks are automatic.** Routes your profession cannot legally prescribe are shown in red, with the regulation that applies.
 - **Shortcuts:**
-  - **Include all Core** includes the Core profile's unreviewed routes.
   - *All routes…* sets a whole medicine at once.
   - *Set all unreviewed here to…* sets a whole group at once.
-- **Grouping:** by clinical system, profile, BNF chapter, or A–Z.
+- **Grouping:** by formulary (BNF) chapter, A–Z, or profile. The menu's presentations are shown only as "Used for" context: you decide on a medicine and route, not an indication.
 
 ### Check
 
-**Can I prescribe…?** for whichever scope is open: your draft, or a shared one. See *Scope links and fingerprints* below.
+The scope link (copy it, keep it on this device, or paste another to open it), the check code and full fingerprint, then **Can I prescribe…?** for whichever scope is open: your draft, or a shared one. See *Scope links and fingerprints* below.
 
 ### Document
 
 Your details (optional, kept on this device only), then the document itself. 
-This shows what's in scope, a development plan with a sign-off column, what you excluded, what's not legally permitted, and signature boxes. Print it or save it as PDF or CSV.
+This shows the fingerprint, what's in scope, a development plan with a sign-off column, what you excluded, what's not legally permitted, and signature boxes. Print it or save it as PDF or CSV.
 
 ### Profiles
 
-The menu is one master list of presentation, medicine and route. A **profile** is a named, agreed subset of it: ED Resus, ED majors & minors, UTC, SDEC, AMU, and later ITU, frailty and so on.
+The menu is one master list of presentation, medicine and route. A **profile** is a named, agreed subset of it: Core, ED general (majors & minors) and ED Resus for now, and later UTC, SDEC, AMU, outpatients, community and so on.
 
-- **Profiles are additive.** Tick ED Resus and UTC and you work from the union of both. *Also show the whole menu* adds everything else.
-- **Core** (any prescriber, any area) is ticked for everyone. It holds pan-hospital emergency and life-saving drugs and basic analgesia: adrenaline IM for anaphylaxis, oxygen, bronchodilators, glucose and glucagon, naloxone, aspirin and GTN, buccal midazolam and IV lorazepam, hydrocortisone, IV fluids, paracetamol, ibuprofen, co-codamol and two antiemetics. ALS drugs are deliberately left out, because not every prescriber is an ALS provider.
+- **Profiles are additive.** Tick two and you work from the union of both. **All medicines** works from the whole menu. Nothing is ticked until you choose.
+- **Core** (any prescriber, any area) is the bare minimum every prescriber shares: 20 routes, such as adrenaline IM, oxygen, salbutamol, glucose and glucagon, naloxone, aspirin, GTN, paracetamol, ibuprofen and ondansetron. The current profiles nest: Core sits inside ED general, which sits inside ED Resus.
 - **Profiles carry no profession.** One profile serves a nurse, pharmacist or paramedic; the legal gate decides what applies.
 - **Anything you decide counts**, even outside your profiles: the document lists it.
-- **Save as profile** downloads the routes you have included as a profile file. Put it in `data/trusts/<trust>/profiles/` and add a row to `profiles.csv` to share it. A profile file can also be dropped into the page (*Use your own Trust's data*) to try it without a build.
+- **Profiles matrix** (Menu, for profile admins such as senior clinicians with the pharmacy team): every profile side by side, one row per medicine and route, a tick box per profile. Filter to where profiles differ, or what you changed; add a column for a new profile; tick or clear a whole chapter. Changes are kept on the device and touch nobody's scope. **Download the matrix** gives one CSV, with a Y column per profile, that opens in Excel.
+- **Save my scope as a profile** (Menu) downloads the routes you have included as a profile file. Put it in `data/trusts/<trust>/profiles/` and add a row to `profiles.csv` to share it. A profile file can also be dropped into the page (*Use your own Trust's data*) to try it without a build.
 
 ### Scope links and fingerprints
 
-In Document, **Get scope link** makes a link (about 500 characters for a full ED scope) that opens the scope in Check, as a shared scope.
+In Check, the **scope link** box shows the open scope's link and **Copy link** copies it (about 500 characters for a full ED scope). Opening it, or pasting it into that box, shows the scope in Check as a shared scope. Share the link; record the fingerprint on the Trust's signed copy.
 
 - **What the link holds:** the scope travels after the `#`, so browsers never send it to a server, GitHub Pages included. It carries the decisions, profession and profiles, but no name, dates or other personal details.
 - **What Check does:** it shows the fingerprint, a profession picker (the legal rules apply when the link is opened), and a **Can I prescribe…?** search. Each route gets a clear answer: in scope (with any restriction), developmental, excluded, not legally permitted, or not in your scope. It also warns about drift, such as routes now restricted or off the formulary, or no longer on the menu.
@@ -95,7 +95,7 @@ In Document, **Get scope link** makes a link (about 500 characters for a full ED
   - **Routes and the few local medicine ids** are listed in `data/frozen_ids.csv`, and the build refuses to rename or remove them.
   - **The data context** (dm+d release, build date, git commit, marked `-dirty` for uncommitted builds) travels in the link beside the fingerprint, not inside it.
 - **The printed document** shows the fingerprint too.
-- **On a phone:** Check puts the fingerprint on one line and the **Can I prescribe…?** search next. **Keep on this device** (in Document) saves the link in that browser's storage only, and the builder installs to the home screen with its own icon. It then opens straight to the kept scope and works offline: a small service worker (`src/sw.js`) keeps the last version it fetched. Nothing is sent anywhere. The icons are drawn by `tools/make_icons.py`, which writes the SVGs and renders the PNG sizes.
+- **On a phone:** Check puts the fingerprint on one line and the **Can I prescribe…?** search next. **Keep on this device** (in Check) saves the link in that browser's storage only, and the builder installs to the home screen with its own icon. It then opens straight to the kept scope and works offline: a small service worker (`src/sw.js`) keeps the last version it fetched. Nothing is sent anywhere. The icons are drawn by `tools/make_icons.py`, which writes the SVGs and renders the PNG sizes.
 - **Open a copy in the builder** turns a link back into editable decisions.
 
 ### Saving
@@ -248,9 +248,9 @@ How a route is matched against these rules:
 
 ## Status and next steps
 
-- **Menu content:** 272 rows, adults only. Seeded from an earlier draft (v0.4), then expanded with an AI-drafted top-of-licence pass for ED, Resus, UTC and SDEC, including named antimicrobials. The profiles are AI-drafted too. **None of it is clinically reviewed yet.** Paediatrics is out of scope for now.
+- **Menu content:** 693 rows, adults only. Seeded from an earlier draft (v0.4), expanded with an AI-drafted top-of-licence pass for ED, Resus, UTC and SDEC, then with the medicines given in the EM-ACP knowledge base (Nov 2026). The three profiles were hand-picked from it by an ED ACP in the profiles matrix. **None of it is clinically reviewed yet.** Paediatrics is out of scope for now.
 - **Formulary:** statuses come from the SWL A-Z reports saved on 26 Nov 2026. Each formulary badge links to that medicine's section on the live formulary site.
-- **dm+d:** release 11.3.0 (23 Nov 2026). 142 of 152 medicines are coded; the other 10 are classes or have no VTM.
+- **dm+d:** release 11.3.0 (23 Nov 2026). 321 of 331 medicines are coded; the other 10 are classes or have no VTM.
 - **Next:** keying scopes on dm+d codes makes it possible to audit EPMA prescribing data against them.
 
 ## Licence

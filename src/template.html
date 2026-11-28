@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="appbar no-print"><div class="in">
-  <a class="brand" href="#build">Prescribing Scope Builder<span id="trustShort"></span></a>
+  <a class="brand" href="#build"><img src="../icons/icon.svg" alt="" width="28" height="28">Prescribing Scope Builder<span id="trustShort"></span></a>
   <nav class="modes" aria-label="Your scope">
     <a href="#build" data-mode="build">Build</a>
     <a href="#check" data-mode="check">Check</a>
@@ -21,6 +21,10 @@
     <label class="mi">Open a saved file…<input type="file" id="load" accept=".json,application/json" hidden></label>
     <button type="button" class="mi" id="save">Save to a file</button>
     <button type="button" class="mi" id="startOver">Start over</button>
+    <hr>
+    <span class="mh">For profile admins</span>
+    <a href="#profiles">Profiles matrix</a>
+    <button type="button" class="mi" id="saveProfile" title="Saves what you have included as a profile file, without your profession or personal details">Save my scope as a profile</button>
   </div></details>
 </div></header>
 <div class="wrap">
@@ -29,51 +33,63 @@
 
   <!-- Build: your own draft, saved on this device as you go -->
   <section id="buildMode">
-    <details class="card setup no-print" id="setup" open>
-      <summary><span class="ttl">Your setup</span><span class="sumchips" id="sumChips"></span><span class="chev" id="setupChev">Hide</span></summary>
+    <div class="card setup no-print" id="setup">
+      <h2 class="ttl">Your scope, step by step</h2>
       <div class="setup-body">
-        <section class="step">
+        <section class="step" id="step1">
           <h3><span class="num">1</span><label for="prof">Your professional background</label></h3>
           <select id="prof"></select>
           <div class="legal" id="legalBox"></div>
         </section>
-        <section class="step">
+        <section class="step" id="step2">
           <h3><span class="num">2</span>Profiles: pick any that fit your role</h3>
           <div class="pchips" id="profBox" role="group" aria-label="Profiles"></div>
-          <label class="check"><input type="checkbox" id="wholeMenu"> Also show the whole menu</label>
         </section>
-        <div class="setup-actions"><button class="btn primary" type="button" id="setupDone">Done: show the medicines</button></div>
+        <section class="step" id="step3">
+          <h3><span class="num">3</span>Review the medicines</h3>
+          <p class="small muted" id="reviewNote"></p>
+          <div class="progressbar" aria-hidden="true"><i id="pbar"></i></div>
+          <div class="step-btns"><button class="btn primary" type="button" id="setupDone">Show the medicines ↓</button></div>
+        </section>
+        <section class="step" id="step4">
+          <h3><span class="num">4</span>Check it</h3>
+          <p class="small muted" id="nextNote"></p>
+          <div class="step-btns"><a class="btn" href="#check">Check →</a></div>
+        </section>
+        <section class="step" id="step5">
+          <h3><span class="num">5</span>Print, sign or share</h3>
+          <p class="small muted">The document to print or save as a PDF for signing, a link for your phone, or a CSV.</p>
+          <div class="step-btns"><a class="btn" href="#document">Document →</a></div>
+        </section>
       </div>
-    </details>
+    </div>
 
-    <div class="toolbar no-print">
-      <input type="search" id="q" placeholder="Search medicines or routes" aria-label="Search">
-      <select id="groupBy" aria-label="Group by"></select>
-      <select id="show" aria-label="Show">
-        <option value="all">Show all</option>
-        <option value="todo">Not reviewed</option>
-        <option value="chosen">Reviewed</option>
-        <option value="blocked">Not legally permitted</option>
-      </select>
-      <label class="chk"><input type="checkbox" id="coreOnly"> Core only</label>
-      <button class="btn" id="coreInclude" type="button" title="Sets every unreviewed route in the Core profile to Include">Include all Core</button>
-      <button class="btn" id="expandAll" type="button">Expand all</button>
-      <span class="progress" id="progress"></span>
-      <div class="progressbar" aria-hidden="true"><i id="pbar"></i></div>
+    <div class="toolbar no-print" id="toolbar">
+      <div class="tb-row">
+        <input type="search" id="q" placeholder="Search medicines or routes" aria-label="Search">
+        <select id="groupBy" aria-label="Group by"></select>
+      </div>
+      <div class="tb-row">
+        <select id="show" aria-label="Show">
+          <option value="all">Show all</option>
+          <option value="todo">Not reviewed</option>
+          <option value="chosen">Reviewed</option>
+          <option value="blocked">Not legally permitted</option>
+        </select>
+        <button class="btn" id="expandAll" type="button">Expand all</button>
+        <button class="btn" id="collapseAll" type="button">Collapse all</button>
+        <button class="btn" id="clear" type="button">Clear all decisions</button>
+      </div>
     </div>
     <div id="groups"></div>
 
-    <div class="card next no-print" id="nextStep">
-      <div><h2>Next: check it, then print or share it</h2><p class="small muted" id="nextNote"></p></div>
-      <div class="nextbtns"><a class="btn primary" href="#check">Check →</a><a class="btn" href="#document">Document →</a></div>
+    <div class="card next no-print" id="toTopCard">
+      <div><b>Reviewed what you need?</b> <span class="small muted">Go back up to your steps to check it, then print, sign or share it.</span></div>
+      <button class="btn primary" type="button" id="toTop">↑ Back to your steps</button>
     </div>
 
     <div class="card no-print small">
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-        <button class="btn" id="saveProfile" type="button" title="Saves what you have included as a new profile, without your profession or personal details">Save as profile</button>
-        <button class="btn" id="clear" type="button">Clear all decisions</button>
-      </div>
-      <details class="data" style="margin-top:12px">
+      <details class="data">
         <summary>Use your own Trust's data</summary>
         <p class="muted">Drop in any of <code>menu.csv</code>, <code>profiles.csv</code>, <code>formulary.csv</code>, <code>trust.csv</code>, <code>medicines.csv</code>, or a profile file (columns <code>medicine_id,route,core</code>), which is added as an extra profile. Files are read in this browser only and replace the built-in tables until you reload.</p>
         <input type="file" id="dataFiles" accept=".csv,text/csv" multiple>
@@ -89,26 +105,59 @@
   <section id="checkMode" hidden>
     <div class="card vhead">
       <div class="vtitle"><h1>Prescribing scope</h1><span class="muted small" id="vTrust"></span></div>
-      <details class="vfp" id="vFpBox">
-        <summary><span class="muted small">Fingerprint</span><span id="vCode"></span><span class="chev">Details</span></summary>
-        <div class="fpbox" id="vFp"></div>
-        <p class="small muted">Check this fingerprint against your Trust's record of your signed scope. If it doesn't match, this isn't the scope you were signed off for.</p>
-        <div id="vWorking"></div><p class="small muted" id="vContext"></p>
-      </details>
-      <div class="vgrid">
-        <div><label class="f" for="vProf">Your professional background</label><select id="vProf"></select></div>
-        <div class="vcounts" id="vCounts"></div>
+      <p class="small muted vstate" id="vState"></p>
+      <div class="docfp vfp">
+        <b><label for="vLink">Scope link</label></b>
+        <div class="vlink">
+          <div class="vlink-row"><input type="text" id="vLink" placeholder="Paste a scope link to check it" autocomplete="off" spellcheck="false" aria-describedby="vLinkNote">
+            <button class="btn primary" type="button" id="copyUrl">Copy link</button><button class="btn" type="button" id="vKeepBtn">Keep on this device</button></div>
+          <p class="small muted" id="vLinkNote" role="status"></p>
+        </div>
+        <b>Check code</b><span id="vCode"></span>
+        <b>Full fingerprint</b><code class="fphex" id="vHex"></code>
+        <b><label for="vProf">Prescriber</label></b><select id="vProf"></select>
+        <b>In scope</b><span id="vCounts"></span>
+        <b>Profiles</b><span id="vProfiles"></span>
       </div>
+      <div id="vWorking"></div><p class="small muted" id="vContext"></p>
       <div class="vwarn" id="vWarn"></div>
+      <div class="vnext no-print" id="vNext"><span class="small"><b>Looks right?</b> Next, the document to print, sign or share.</span><a class="btn primary" href="#document">Document →</a></div>
     </div>
     <div class="vsearch">
       <label class="f" for="vq">Can I prescribe…?</label>
       <input type="search" id="vq" placeholder="Medicine, route or presentation, e.g. morphine IV" aria-label="Search your scope" enterkeyhint="search" autocomplete="off">
     </div>
     <div id="vResults"></div>
+    <div class="card next no-print" id="vNextBottom"><div><b>Looks right?</b> <span class="small muted">Next, the document to print, sign or share.</span></div><a class="btn primary" href="#document">Document →</a></div>
   </section>
 
-  <!-- Document: your details, then print, link, keep, CSV -->
+  <!-- Profiles matrix (for profile admins): every profile side by side, editable; kept apart from your draft -->
+  <section id="profMode" hidden>
+    <div class="card pe-head no-print">
+      <h2>Profiles matrix</h2>
+      <p class="small muted">For the people who agree profiles, such as senior clinicians with the pharmacy team. One row per medicine and route, one column per profile: tap a box to put the route in that profile or take it out. Your changes are kept on this device and never touch anyone's scope; download the matrix to share or publish them.</p>
+      <div class="pe-row">
+        <input type="search" id="mxQ" class="grow" placeholder="Search medicines, routes or uses" aria-label="Search medicines" autocomplete="off">
+        <select id="mxShow" aria-label="Show"><option value="any">In any profile</option><option value="diff">Where profiles differ</option><option value="chg">Changed</option><option value="all">Whole menu</option></select>
+        <select id="mxGroup" aria-label="Group by"></select>
+      </div>
+      <div class="pe-row">
+        <label class="grow">New profile <input type="text" id="mxNewName" placeholder="e.g. Urgent Treatment Centre" autocomplete="off"></label>
+        <label>starting from <select id="mxNewFrom"></select></label>
+        <button class="btn" type="button" id="mxAdd">Add a column</button>
+      </div>
+      <div class="pe-row pe-foot">
+        <span id="mxCount" class="grow small"></span>
+        <button class="btn" type="button" id="mxUndo">Undo all changes</button>
+        <button class="btn" type="button" id="mxPrint">Print</button>
+        <button class="btn primary" type="button" id="mxDownload">Download the matrix (CSV)</button>
+      </div>
+      <div id="mxMsg" class="small" role="status"></div>
+    </div>
+    <div class="cmp-wrap" id="mxTable"></div>
+  </section>
+
+  <!-- Document: your details, then the scope document to print, sign or download -->
   <section id="docMode" hidden>
     <div class="card no-print step-card">
       <h3><span class="num">✎</span>Your details <span class="opt">Optional: printed on the document. Kept on this device only, never put in a scope link.</span></h3>
@@ -117,16 +166,9 @@
     </div>
     <div class="no-print docbar">
       <button class="btn primary" id="print" type="button">Print / save as PDF</button>
-      <button class="btn" id="share" type="button">Get scope link</button>
       <button class="btn" id="csv" type="button">Download as CSV</button>
+      <span class="small muted">The scope link to share, and keeping it on your phone, are in <a href="#check">Check</a>.</span>
     </div>
-    <div class="card share no-print" id="shareBox" hidden>
-      <div class="fp-row"><span class="muted small">Scope fingerprint</span><span class="fpbox" id="shareFp"></span></div>
-      <div class="share-row"><input type="text" id="shareUrl" readonly aria-label="Scope link"><button class="btn primary" id="copyUrl" type="button">Copy link</button></div>
-      <p class="small muted" id="shareNote"></p>
-      <div id="shareWorking"></div>
-    </div>
-    <div class="card vkeep no-print" id="vKeep"></div>
     <article class="doc" id="doc"></article>
   </section>
 </div>
@@ -262,14 +304,12 @@ function formulary(med, route) {
 // ---------- state ----------
 // Two scopes can be open: your own DRAFT (saved on this device as you go) and, when someone's link is opened,
 // that shared scope (LINK). `state` is whichever is showing. Your details (ME) belong to you, not to a scope.
-const newState = () => ({ prof: '', profiles: new Set(), wholeMenu: false, q: '', groupBy: 'system', show: 'all', coreOnly: false, dec: {}, open: new Set() });
+const newState = () => ({ prof: '', profiles: new Set(), wholeMenu: false, q: '', groupBy: '', show: 'all', dec: {}, open: new Set() });
 let DRAFT = newState(), state = DRAFT, LINK = null, ME = {}, MODE = 'build';
 const PERSON = [['name','Name'],['role','Role / job title'],['reg','Registration body & number'],['annotation','Prescriber annotation & date'],['supervisor','Clinical supervisor / DPP'],['date','Date','date'],['review','Review date','date']];
 const profObj = () => M.professions.find(p => p.profession_id === state.prof);
 const L = it => legal(profObj(), it.med, it.route);
 const inProfiles = it => Object.keys(it.prof).filter(p => state.profiles.has(p));
-// Core = profiles marked default in profiles.csv: the pan-hospital baseline, ticked for everyone
-const isCore = it => M.profiles.some(p => yes(p.default) && it.prof[p.profile_id]);
 // the menu you are working from: your profiles' items, or everything with "whole menu"
 const inView = it => state.wholeMenu || inProfiles(it).length > 0;
 const done = it => !!state.dec[it.key]?.d || L(it).state === 'blocked';
@@ -284,10 +324,9 @@ function renderSetup() {
   $('prof').innerHTML = '<option value="">Choose…</option>' + M.professions.map(p => `<option value="${esc(p.profession_id)}">${esc(p.name)}</option>`).join('');
   $('prof').value = state.prof;
   const count = id => M.items.filter(it => it.prof[id]).length;
-  $('profBox').innerHTML = M.profiles.map(p => `<button type="button" class="pchip${yes(p.default) ? ' isdefault' : ''}" data-p="${esc(p.profile_id)}" aria-pressed="${state.profiles.has(p.profile_id)}"
+  $('profBox').innerHTML = M.profiles.map(p => `<button type="button" class="pchip" data-p="${esc(p.profile_id)}" aria-pressed="${state.profiles.has(p.profile_id)}"
       title="${esc(p.description || '')}${p.reviewed ? '' : ' (not yet reviewed)'}">${esc(p.name)} <span class="n">${count(p.profile_id)}</span></button>`).join('')
-    || '<span class="muted small">No profiles yet: use "whole menu".</span>';
-  $('wholeMenu').checked = state.wholeMenu;
+    + `<button type="button" class="pchip all" data-p="*" aria-pressed="${state.wholeMenu}" title="Every medicine and route on the Trust's menu">All medicines <span class="n">${M.items.length}</span></button>`;
   $('personBox').innerHTML = PERSON.map(([k, l, t]) => `<div><label class="f" for="p_${k}">${l}</label><input type="${t || 'text'}" id="p_${k}" data-k="${k}" value="${esc(ME[k] || '')}"></div>`).join('');
   const T = M.trust, D = M.dmdRelease;
   $('trustShort').textContent = T.trust_short || '';
@@ -299,10 +338,11 @@ function renderSetup() {
     `<span>Data: ${[D.dmd_release && `dm+d ${esc(D.dmd_release.replace('Release ', ''))}`, T.formulary_name && `${esc(T.formulary_name)} ${esc(fmtDate(T.formulary_imported))}`, `built ${esc(fmtDate(RAW.__built))}`].filter(Boolean).join(' · ')}${M.unreviewed ? ` · <b>${M.unreviewed}/${M.menuRows} rows unreviewed</b>` : ''} · <a href="about.html#sources">sources</a></span>`,
     ...(kept() ? [`<span><a href="#s=${esc(kept())}"><b>Open the scope kept on this device →</b></a></span>`] : []),
   ].join('');
+  // the formulary's own chapters and A-Z: no clinical grouping of ours for a pharmacist to dispute
   const hasBnf = Object.values(M.form).some(f => f.bnf_chapter);
-  $('groupBy').innerHTML = [['system', 'Group by clinical system'], ['profile', 'Group by profile'], ...(hasBnf ? [['bnf', 'Group by BNF chapter']] : []), ['az', 'Medicines A–Z']]
+  $('groupBy').innerHTML = [...(hasBnf ? [['bnf', 'Group by formulary chapter']] : []), ['az', 'Medicines A–Z'], ['profile', 'Group by profile']]
     .map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
-  if (![...$('groupBy').options].some(o => o.value === state.groupBy)) state.groupBy = 'system';
+  if (![...$('groupBy').options].some(o => o.value === state.groupBy)) state.groupBy = $('groupBy').options[0].value;
   $('groupBy').value = state.groupBy;
   $('dataWarnings').innerHTML = M.warn.map(w => `<li>${esc(w)}</li>`).join('');
   renderLegalBox();
@@ -323,7 +363,6 @@ function visibleItems() {
   const q = state.q.toLowerCase();
   return M.items.filter(it => {
     if (!inView(it)) return false;
-    if (state.coreOnly && !isCore(it)) return false;
     if (q && !`${it.med.name} ${it.route.name} ${it.route.short} ${it.uses.map(u => u.system + ' ' + u.presentation).join(' ')}`.toLowerCase().includes(q)) return false;
     const d = state.dec[it.key]?.d, blocked = L(it).state === 'blocked';
     if (state.show === 'todo') return !d && !blocked;
@@ -333,6 +372,14 @@ function visibleItems() {
   });
 }
 // returns Map(groupName -> Map(medicine_id -> {med, items, uses}))
+// the formulary's chapter for a medicine; failing that, the chapter of its dm+d BNF code, named as the formulary names it
+function chapterOf(med) {
+  const f = M.form[med.medicine_id + '|*']?.bnf_chapter;
+  if (f) return f;
+  if (!M.chapterNames) { M.chapterNames = {}; Object.values(M.form).forEach(r => { const n = parseInt(r.bnf_chapter); if (n && !M.chapterNames[n]) M.chapterNames[n] = r.bnf_chapter; }); }
+  const n = parseInt(med.bnf);
+  return (n && M.chapterNames[n]) || 'Not yet matched to a chapter';
+}
 function grouped(items) {
   const g = new Map();
   const add = (gname, it, uses) => {
@@ -343,21 +390,20 @@ function grouped(items) {
     if (!m.items.includes(it)) m.items.push(it);
     uses.forEach(u => m.pres.add(u.presentation));
   };
-  const usesIn = it => it.uses;
-  if (state.groupBy === 'system') {
-    items.forEach(it => { const by = {}; usesIn(it).forEach(u => (by[u.system] ||= []).push(u)); Object.entries(by).forEach(([s, us]) => add(s, it, us)); });
-  } else if (state.groupBy === 'profile') {
-    M.profiles.filter(p => state.profiles.has(p.profile_id)).forEach(p => items.filter(it => it.prof[p.profile_id]).forEach(it => add(p.name, it, it.uses)));
-    items.filter(it => !inProfiles(it).length).forEach(it => add('Outside your profiles', it, it.uses));
+  // each medicine and route appears once: one decision covers every indication
+  if (state.groupBy === 'profile') {
+    // profiles add up, so a route shows under the first ticked profile that has it (Core first)
+    const ticked = M.profiles.filter(p => state.profiles.has(p.profile_id));
+    items.forEach(it => { const p = ticked.find(p => it.prof[p.profile_id]); add(p ? p.name : 'Outside your profiles', it, it.uses); });
   } else if (state.groupBy === 'bnf') {
-    const ch = it => M.form[it.med.medicine_id + '|*']?.bnf_chapter || 'Not yet matched to a BNF chapter';
-    [...items].sort((a, b) => (parseInt(ch(a)) || 99) - (parseInt(ch(b)) || 99)).forEach(it => add(ch(it), it, usesIn(it)));
+    const ch = it => chapterOf(it.med);
+    [...items].sort((a, b) => (parseInt(ch(a)) || 99) - (parseInt(ch(b)) || 99)).forEach(it => add(ch(it), it, it.uses));
   } else {
-    items.forEach(it => add(it.med.name[0].toUpperCase(), it, usesIn(it)));
+    items.forEach(it => add(it.med.name[0].toUpperCase(), it, it.uses));
   }
   g.forEach((meds, k) => g.set(k, new Map([...meds].sort((a, b) => a[1].med.name.localeCompare(b[1].med.name)))));
   if (state.groupBy === 'az') return new Map([...g].sort((a, b) => a[0].localeCompare(b[0])));
-  if (state.groupBy === 'system') return new Map([...g].sort((a, b) => M.systemOrder.indexOf(a[0]) - M.systemOrder.indexOf(b[0])));
+  if (state.groupBy === 'profile') { const order = M.profiles.map(p => p.name); return new Map([...g].sort((a, b) => (order.indexOf(a[0]) + 1 || 999) - (order.indexOf(b[0]) + 1 || 999))); }
   return g;
 }
 function routeRowHTML(it) {
@@ -387,13 +433,13 @@ function medCardHTML(m) {
     <header><h3>${esc(m.med.name)}</h3>${sch ? `<span class="badge b-cd">CD Sch ${esc(sch.replace('-', ' pt '))}</span>` : ''}${fBadge(F)}${codes(m.med)}
       ${F.f?.note ? `<span class="fnote">${esc(F.f.note)}</span>` : ''}
       ${multi ? `<span class="medall no-print"><select class="medbulk" aria-label="Set every route of ${esc(m.med.name)}"><option value="">All routes…</option>${DECISIONS.slice(1).map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></span>` : ''}</header>
-    <div class="pres">${[...m.pres].map(esc).join(' · ')}${m.med.note && sch ? ` <span class="small">(${esc(m.med.note)})</span>` : ''}</div>
+    <div class="pres">${m.pres.size ? `Used for: ${[...m.pres].slice(0, 8).map(esc).join(' · ')}${m.pres.size > 8 ? ` <span class="small">+${m.pres.size - 8} more</span>` : ''}` : ''}${m.med.note && sch ? ` <span class="small">(${esc(m.med.note)})</span>` : ''}</div>
     ${m.items.map(routeRowHTML).join('')}
   </article>`;
 }
 let lastGroups;
 function renderPicker() {
-  if (!state.profiles.size && !state.wholeMenu) { $('groups').innerHTML = '<div class="card empty">Tick one or more profiles above, or show the whole menu.</div>'; renderProgress(); return; }
+  if (!state.profiles.size && !state.wholeMenu) { $('groups').innerHTML = '<div class="card empty">Pick one or more profiles in step 2, or All medicines.</div>'; renderProgress(); return; }
   const g = grouped(visibleItems()); lastGroups = g;
   if (!g.size) { $('groups').innerHTML = '<div class="card empty">Nothing matches.</div>'; renderProgress(); return; }
   $('groups').innerHTML = [...g].map(([name, meds]) => {
@@ -423,18 +469,17 @@ function refreshMed(medId, focusKey) {
 function renderProgress() {
   const all = M.items.filter(inView);
   const blocked = all.filter(it => L(it).state === 'blocked').length;
-  const n = all.filter(it => state.dec[it.key]?.d && L(it).state !== 'blocked').length;
-  $('progress').textContent = `${n} of ${all.length - blocked} routes reviewed` + (blocked ? ` · ${blocked} not legally permitted` : '');
-  const scoped = Object.values(state.dec).filter(v => IN_SCOPE.has(v?.d)).length, left = all.length - blocked - n;
+  const n = all.filter(it => state.dec[it.key]?.d && L(it).state !== 'blocked').length, total = all.length - blocked;
+  const scoped = Object.values(state.dec).filter(v => IN_SCOPE.has(v?.d)).length, left = total - n;
+  const picked = state.profiles.size > 0 || state.wholeMenu;
   $('tabCount').textContent = scoped ? scoped : '';
+  $('reviewNote').innerHTML = !picked ? 'Pick your profiles first.'
+    : `<b>${n} of ${total}</b> route${total === 1 ? '' : 's'} reviewed` + (blocked ? ` · ${blocked} not legally permitted for your profession` : '') + (left ? `. Anything you leave unreviewed is not in your scope.` : '. Everything here has been reviewed.');
   $('nextNote').textContent = (scoped ? `${scoped} route${scoped === 1 ? '' : 's'} in scope so far. ` : 'Nothing in scope yet. ')
-    + (left ? `${left} still to review: anything you leave is not in your scope.` : 'Everything here has been reviewed.')
-    + ' Check answers "Can I prescribe…?"; Document prints it, or gives you a link for your phone.';
+    + 'Search it as you would on shift: "Can I prescribe…?" answers for anything on the menu, with the reason when it\'s no.';
+  $('pbar').style.width = (total ? Math.round(100 * n / total) : 0) + '%';
+  $('setupDone').disabled = !picked;
   persist();
-  $('pbar').style.width = (all.length - blocked ? Math.round(100 * n / (all.length - blocked)) : 0) + '%';
-  const p = profObj(), profs = M.profiles.filter(x => state.profiles.has(x.profile_id)).map(x => x.short || x.name);
-  $('sumChips').innerHTML = [p ? p.name.replace(' independent prescriber', ' IP') : 'No profession chosen', (profs.join(', ') || 'No profiles') + (state.wholeMenu ? ' + whole menu' : ''), `${n}/${all.length - blocked} reviewed`]
-    .map(x => `<span class="s">${esc(x)}</span>`).join('');
 }
 
 // ---------- scope document ----------
@@ -487,7 +532,7 @@ function renderDoc() {
     <div class="muted small">${esc(T.trust_name || '')}</div>
     ${docFpHTML(scopeRoot())}${LINK && hiddenGrants().length ? `<p class="notice small">${hiddenText()}</p>` : ''}
     <div class="kv">${kv('Name', P.name)}${kv('Role', P.role)}${kv('Prescriber', p?.name)}${kv('Registration', P.reg)}${kv('Annotation', P.annotation)}${kv('Supervisor / DPP', P.supervisor)}${kv('Date', P.date)}${kv('Review date', P.review)}
-      <div class="all"><b>Profiles</b><span>${esc(M.profiles.filter(p => state.profiles.has(p.profile_id)).map(p => p.name).join(', ') + (state.wholeMenu ? ' (plus whole menu)' : '') || '—')}</span></div></div>
+      <div class="all"><b>Profiles</b><span>${esc(M.profiles.filter(p => state.profiles.has(p.profile_id)).map(p => p.name).join(', ') + (state.wholeMenu ? ' (plus all medicines)' : '') || '—')}</span></div></div>
     ${p ? `<p class="small"><b>Legal basis.</b> ${esc(p.scope_note)} Controlled drugs (${esc(p.cd_regulation)}): ${esc(p.cd_note)} Unlicensed medicines ${yes(p.unlicensed) ? 'permitted' : 'not permitted'}.${sch5Text(p).replace(/<br>|<\/?b>/g, ' ')}</p>` : '<p class="notice">No professional background selected, so legal restrictions have not been applied.</p>'}
     <h2>In scope</h2>
     ${C.scope.length ? `<table class="scopetbl"><thead><tr><th class="mn">Medicine</th><th class="rt">Route</th><th class="sc">Scope</th><th>Restriction</th></tr></thead><tbody>
@@ -699,12 +744,18 @@ function renderView() {
   $('vProf').value = state.prof || '';
   $('vTrust').textContent = M.trust.trust_name || '';
   const root = fpOf(V.items);
-  $('vFp').innerHTML = fpHTML(root);
+  V.root = root;
   $('vCode').innerHTML = root === FP_NA ? `<code class="fp">${FP_NA}</code>` : `<code class="fp">${checkCode(root)}</code>`;
+  $('vHex').textContent = root === FP_NA ? '' : root.match(/.{16}/g).join(' ');
+  $('vState').innerHTML = LINK ? 'A shared scope. Check its fingerprint against the one on the signed scope in your Trust\'s records: if they don\'t match, this isn\'t the scope that was signed off.'
+    : 'Your draft, before it is signed. Search it below as you would on shift. Any edit changes the link and the fingerprint.';
+  $('vNext').hidden = $('vNextBottom').hidden = !!LINK;
+  $('vProfiles').textContent = [...M.profiles.filter(p => state.profiles.has(p.profile_id)).map(p => p.short || p.name), ...(state.wholeMenu ? ['All medicines'] : [])].join(', ') || '—';
+  renderLinkBox();
   $('vWorking').innerHTML = CRYPTO.ok ? workingHTML(V.items) : '';
   $('vContext').textContent = LINK && LINK.ctx.c ? `Made with: ${LINK.ctx.c}` : '';
   const vals = Object.values(V.dec), inScope = vals.filter(v => IN_SCOPE.has(v.d)).length, dev = vals.filter(v => v.d === 'developmental').length;
-  $('vCounts').innerHTML = `<span class="s"><b>${inScope}</b> routes in scope</span>${dev ? `<span class="s"><b>${dev}</b> developmental</span>` : ''}`;
+  $('vCounts').innerHTML = `<b>${inScope}</b> route${inScope === 1 ? '' : 's'}${dev ? ` · <b>${dev}</b> developmental` : ''}`;
   const warn = [];
   if (!CRYPTO.ok) warn.push(`The fingerprint can't be shown: ${esc(CRYPTO.why)}.`);
   if (LINK && LINK.ctx.t && LINK.ctx.t !== RAW.__trust) warn.push(`This scope was made in another Trust's builder (${esc(LINK.ctx.t)}). The fingerprint is still valid; formulary statuses shown here are this Trust's.`);
@@ -762,32 +813,39 @@ const saveDraftNow = () => { clearTimeout(saveTimer); saveTimer = 0; store.set(D
 function persist() { if (state !== DRAFT) return; clearTimeout(saveTimer); saveTimer = setTimeout(saveDraftNow, 300); }
 function loadDraft() {
   const d = store.get(DRAFT_KEY);
-  if (!d) { M.profiles.filter(p => yes(p.default)).forEach(p => DRAFT.profiles.add(p.profile_id)); return false; }
-  Object.assign(DRAFT, { prof: d.prof || '', profiles: new Set((d.profiles || []).filter(p => M.profById[p])), wholeMenu: !!d.wholeMenu, groupBy: d.groupBy || 'system', dec: d.dec || {} });
+  if (!d) return false;
+  Object.assign(DRAFT, { prof: d.prof || '', profiles: new Set((d.profiles || []).filter(p => M.profById[p])), wholeMenu: !!d.wholeMenu, groupBy: d.groupBy || '', dec: d.dec || {} });
   return true;
 }
 const draftCount = () => Object.values(DRAFT.dec).filter(v => v?.d).length;
 const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-async function renderKeep() {
-  const box = $('vKeep');
-  if (!scopeLines().some(l => GRANTS.includes(parseLine(l)?.code))) { box.hidden = true; return; }
-  const payload = await currentPayload(), here = kept() === payload;
+// the scope link in Check: shows the open scope's link (the payload), copies it as a full link, keeps it on this
+// device, and opens any link or payload pasted into it as a shared scope
+const hasGrants = () => scopeLines().some(l => GRANTS.includes(parseLine(l)?.code));
+async function renderLinkBox() {
+  const box = $('vLink'), note = $('vLinkNote'), any = hasGrants();
+  const payload = any ? await currentPayload() : '', here = any && kept() === payload;
+  if (document.activeElement !== box) box.value = payload;
+  $('copyUrl').disabled = $('vKeepBtn').disabled = !any;
+  $('vKeepBtn').textContent = here ? 'Remove from this device' : 'Keep on this device';
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const how = installed() ? '' : ios ? ' To open it like an app, tap Share, then <b>Add to Home Screen</b>.' : ' To open it like an app, use your browser menu: <b>Install</b> or <b>Add to Home screen</b>.';
-  box.hidden = false;
-  box.innerHTML = here
-    ? `<p class="small"><b>Kept on this device.</b> ${installed() ? 'Opening this app from your home screen goes straight to it.' : 'Opened from your home screen, this builder goes straight to it; in the browser, there is a link at the top of the page.'}${how}</p>
-       <button class="btn" type="button" id="vForget">Remove from this device</button>`
-    : `<p class="small"><b>Carry it on your phone.</b> Keep this scope on this device so it's always to hand in Check, even offline. It is stored only in this browser; nothing is sent anywhere.${how}</p>
-       <button class="btn" type="button" id="vKeepBtn">Keep on this device</button>`;
-  ($('vKeepBtn') || $('vForget')).onclick = () => {
-    try { here ? localStorage.removeItem(KEEP) : localStorage.setItem(KEEP, payload); } catch { alert('This browser won\'t store it (private browsing?). Bookmark the scope link instead.'); }
-    renderKeep(); renderSetup();
-  };
+  const app = installed() ? '' : ios ? ' To open it like an app, tap Share, then Add to Home Screen.' : ' To open it like an app, use your browser menu: Install or Add to Home screen.';
+  note.textContent = !any ? (LINK ? 'This scope has nothing in it.' : 'Include something in your scope to get its link, or paste a link someone has shared to check it.')
+    : (here ? 'Kept on this device: opening the builder from your home screen goes straight to it.' + app + ' '
+      : 'Share the link; record the fingerprint on the signed scope. ')
+      + `The link holds the decisions, profession, profiles, Trust and data versions, not your name. ${scopeUrl(payload).length.toLocaleString()} characters. Paste a different link here to check that scope instead.`;
+}
+async function pastedLink(text) {
+  const t = text.trim(), payload = (t.match(/#s=([A-Za-z0-9_-]+)/) || [, t])[1];
+  if (!payload || payload === (hasGrants() ? await currentPayload() : '')) { renderLinkBox(); return; }
+  try { await decodePayload(payload); }
+  catch (err) { $('vLinkNote').innerHTML = `<span class="cmp-bad">That isn't a scope link this builder can read${/^[tz]/.test(payload) ? '' : ': a link ends in #s= followed by letters and numbers'}.</span>`; return; }
+  if (LINK?.payload !== payload) await openLink(payload, 'check');
+  history.replaceState(null, '', '#check'); $('vLink').blur(); renderLinkBox();
 }
 
 // ---------- modes and the shared scope ----------
-const MODES = ['build', 'check', 'document'];
+const MODES = ['build', 'check', 'document', 'profiles'];
 function setMode(m, scroll = true) {
   MODE = MODES.includes(m) ? m : 'build';
   document.querySelectorAll('.modes a').forEach(a => a.dataset.mode === MODE ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -795,9 +853,11 @@ function setMode(m, scroll = true) {
   $('linkBuild').hidden = MODE !== 'build' || !LINK;
   $('checkMode').hidden = MODE !== 'check';
   $('docMode').hidden = MODE !== 'document';
+  $('profMode').hidden = MODE !== 'profiles';
+  if (MODE === 'profiles') { $('buildMode').hidden = $('linkBuild').hidden = true; mxOpen(); }
   if (location.hash !== '#' + MODE) history.replaceState(null, '', '#' + MODE);
   if (MODE === 'check') renderView();
-  if (MODE === 'document') { renderDoc(); renderKeep(); $('shareBox').hidden = true; }
+  if (MODE === 'document') renderDoc();
   if (MODE === 'build' && LINK) renderLinkBuild();
   if (scroll) window.scrollTo(0, 0);
 }
@@ -834,7 +894,6 @@ function editCopy() {
   const src = LINK.state;
   DRAFT = Object.assign(newState(), { prof: src.prof, profiles: new Set(src.profiles), wholeMenu: src.wholeMenu, dec: JSON.parse(JSON.stringify(src.dec)) });
   LINK = null; state = DRAFT; session.set(''); saveDraftNow();
-  $('setup').open = false;
   renderSetup(); renderPicker(); renderLinkBar(); setMode('build');
 }
 
@@ -862,29 +921,20 @@ function wire() {
   $('prof').onchange = e => { state.prof = e.target.value; renderLegalBox(); renderPicker(); };
   $('profBox').onclick = e => {
     const b = e.target.closest('.pchip'); if (!b) return;
-    const id = b.dataset.p, on = !state.profiles.has(id);
-    on ? state.profiles.add(id) : state.profiles.delete(id);
+    const id = b.dataset.p, on = b.getAttribute('aria-pressed') !== 'true';
+    if (id === '*') state.wholeMenu = on; else on ? state.profiles.add(id) : state.profiles.delete(id);
     b.setAttribute('aria-pressed', on); renderPicker();
   };
-  $('setup').ontoggle = () => { $('setupChev').textContent = $('setup').open ? 'Hide' : 'Change'; };
-  $('setupDone').onclick = () => { $('setup').open = false; $('setup').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
-  $('wholeMenu').onchange = e => { state.wholeMenu = e.target.checked; renderPicker(); };
+  $('setupDone').onclick = () => $('toolbar').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  $('toTop').onclick = () => $('setup').scrollIntoView({ block: 'start', behavior: 'smooth' });
   $('personBox').oninput = e => { ME[e.target.dataset.k] = e.target.value; store.set(ME_KEY, ME); renderDoc(); };
   $('forgetMe').onclick = () => { if (!confirm('Clear your details from this device?')) return; ME = {}; store.del(ME_KEY); renderSetup(); renderDoc(); };
   $('q').oninput = e => { state.q = e.target.value.trim(); renderPicker(); };
   $('groupBy').onchange = e => { state.groupBy = e.target.value; state.open.clear(); renderPicker(); };
   $('show').onchange = e => { state.show = e.target.value; renderPicker(); };
-  $('coreOnly').onchange = e => { state.coreOnly = e.target.checked; renderPicker(); };
-  $('coreInclude').onclick = () => {
-    const todo = M.items.filter(it => isCore(it) && !state.dec[it.key]?.d && L(it).state !== 'blocked');
-    if (!todo.length) { alert('No unreviewed Core routes.'); return; }
-    if (!confirm(`Set ${todo.length} unreviewed Core route(s) to "Include"? You can change any of them afterwards.`)) return;
-    bulkSet(todo, 'include'); renderPicker();
-  };
-  $('expandAll').onclick = () => {
-    const ds = [...document.querySelectorAll('details.group')], open = !ds.every(d => d.open);
-    ds.forEach(d => { d.open = open; open ? state.open.add(d.dataset.g) : state.open.delete(d.dataset.g); });
-  };
+  const openAll = open => document.querySelectorAll('details.group').forEach(d => { d.open = open; open ? state.open.add(d.dataset.g) : state.open.delete(d.dataset.g); });
+  $('expandAll').onclick = () => openAll(true);
+  $('collapseAll').onclick = () => openAll(false);
   $('groups').addEventListener('toggle', e => { const d = e.target; if (d.classList?.contains('group')) d.open ? state.open.add(d.dataset.g) : state.open.delete(d.dataset.g); }, true);
   $('groups').addEventListener('change', e => {
     const t = e.target;
@@ -916,6 +966,7 @@ function wire() {
       trust: M.trust.trust_name, prof: state.prof, profiles: [...state.profiles], wholeMenu: state.wholeMenu, person: ME, decisions: state.dec }, null, 2), 'application/json');
   };
   $('saveProfile').onclick = () => {
+    $('more').open = false;
     const keys = M.items.filter(it => IN_SCOPE.has(state.dec[it.key]?.d)).map(it => it.key);
     if (!keys.length) { alert('Include some medicines first: a profile is the set of routes you have included.'); return; }
     const name = prompt('Profile name, e.g. "ED Resus" or "Frailty SDEC"'); if (!name) return;
@@ -945,29 +996,28 @@ function wire() {
   $('startOver').onclick = () => {
     $('more').open = false;
     if (!confirm('Start a new scope? This discards your draft on this device. Your details and any kept scope stay.')) return;
-    DRAFT = newState(); M.profiles.filter(p => yes(p.default)).forEach(p => DRAFT.profiles.add(p.profile_id));
+    DRAFT = newState();
     LINK = null; state = DRAFT; session.set(''); store.del(DRAFT_KEY);
-    $('setup').open = true;
     renderSetup(); renderPicker(); renderLinkBar(); setMode('build');
   };
-  $('clear').onclick = () => { if (confirm('Clear every decision?')) { state.dec = {}; renderPicker(); } };
+  $('clear').onclick = () => { const n = Object.keys(state.dec).length; if (!n) { alert('No decisions to clear.'); return; } if (confirm(`Clear all ${n} decision(s)? Your profession and profiles stay.`)) { state.dec = {}; renderPicker(); } };
   $('print').onclick = async () => { renderDoc(); await docLinkReady; window.print(); };
-  $('share').onclick = async () => {
-    const lines = scopeLines(), inScope = lines.filter(l => GRANTS.includes(parseLine(l)?.code)).length;
-    if (!inScope) { alert('Include something first: the link and fingerprint describe what is in scope.'); return; }
-    const url = scopeUrl(await currentPayload());
-    $('shareUrl').value = url; $('shareFp').innerHTML = fpHTML(fpOf(lines));
-    $('shareWorking').innerHTML = CRYPTO.ok ? workingHTML(lines) : '';
-    $('shareNote').textContent = `${inScope} routes in scope. The link holds the decisions, your profession and profiles, the Trust and the data versions, but not your name or details. Anyone with the same permissions gets the same fingerprint. ${url.length.toLocaleString()} characters.`;
-    $('shareBox').hidden = false;
-  };
   $('copyUrl').onclick = async () => {
-    try { await navigator.clipboard.writeText($('shareUrl').value); $('copyUrl').textContent = 'Copied'; }
-    catch { $('shareUrl').select(); document.execCommand('copy'); $('copyUrl').textContent = 'Copied'; }
+    const url = scopeUrl(await currentPayload());
+    try { await navigator.clipboard.writeText(url); $('copyUrl').textContent = 'Copied'; }
+    catch { prompt('Copy this link:', url); }
     setTimeout(() => $('copyUrl').textContent = 'Copy link', 1500);
   };
   $('vProf').onchange = e => { state.prof = e.target.value; renderSetup(); renderPicker(); renderView(); };
   $('vq').oninput = () => renderViewResults();
+  $('vLink').onchange = e => pastedLink(e.target.value);
+  $('vLink').onpaste = e => { const t = e.clipboardData?.getData('text'); if (t) { e.preventDefault(); e.target.value = t; pastedLink(t); } };
+  $('vLink').onfocus = e => e.target.select();
+  $('vKeepBtn').onclick = async () => {
+    const payload = await currentPayload(), here = kept() === payload;
+    try { here ? localStorage.removeItem(KEEP) : localStorage.setItem(KEEP, payload); } catch { alert('This browser won\'t store it (private browsing?). Bookmark the scope link instead.'); }
+    renderLinkBox(); renderSetup();
+  };
   $('csv').onclick = () => download(fileStem() + '.csv', '﻿' + scopeCSV(), 'text/csv');
   $('dataFiles').onchange = async e => {
     const known = ['menu.csv', 'profiles.csv', 'formulary.csv', 'trust.csv', 'medicines.csv'], skipped = [];
@@ -990,12 +1040,133 @@ function wire() {
   window.addEventListener('pagehide', () => { if (saveTimer) saveDraftNow(); });
 }
 
+
+// ---------- profiles matrix (for profile admins) ----------
+// Edits are kept as changes against the built profiles (added / taken out), plus any new columns,
+// so a rebuild with new profile data keeps what still applies.
+const MX_KEY = 'scope-builder/profiles-matrix/' + RAW.__trust;
+let MX = null;
+const mxSlug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function mxLoad() {
+  const s = store.get(MX_KEY) || {};
+  MX = { q: '', show: 'any', group: '', chg: {}, extra: [] };
+  Object.entries(s.chg || {}).forEach(([id, c]) => { if (M.profById[id]) MX.chg[id] = { add: new Set((c.add || []).filter(k => M.itemByKey.has(k))), del: new Set((c.del || []).filter(k => M.itemByKey.has(k))) }; });
+  (s.extra || []).forEach(x => MX.extra.push({ id: x.id, name: x.name, keys: new Set((x.keys || []).filter(k => M.itemByKey.has(k))) }));
+}
+function mxSave() {
+  store.set(MX_KEY, { chg: Object.fromEntries(Object.entries(MX.chg).map(([id, c]) => [id, { add: [...c.add], del: [...c.del] }])),
+    extra: MX.extra.map(x => ({ id: x.id, name: x.name, keys: [...x.keys] })) });
+}
+function mxCols() {
+  const built = M.profiles.filter(p => !p.profile_id.startsWith('prev-')).map(p => {
+    const id = p.profile_id;  // MX.chg is read at call time: the first edit to a column creates its entry
+    return { id, short: p.short || p.name, name: p.name,
+      base: it => !!it.prof[id], has: it => MX.chg[id]?.add.has(it.key) || (!!it.prof[id] && !MX.chg[id]?.del.has(it.key)) };
+  });
+  return [...built, ...MX.extra.map(x => ({ id: x.id, short: x.name, name: `${x.name} (new, not yet published)`, extra: x, base: () => false, has: it => x.keys.has(it.key) }))];
+}
+function mxSet(col, it, on) {
+  if (col.extra) { on ? col.extra.keys.add(it.key) : col.extra.keys.delete(it.key); return; }
+  const c = MX.chg[col.id] ||= { add: new Set(), del: new Set() }, base = col.base(it);
+  c.add.delete(it.key); c.del.delete(it.key);
+  if (on && !base) c.add.add(it.key);
+  if (!on && base) c.del.add(it.key);
+}
+const mxChanges = () => Object.values(MX.chg).reduce((n, c) => n + c.add.size + c.del.size, 0) + MX.extra.length;
+function mxOpen() {
+  if (!MX) mxLoad();
+  const hasBnf = Object.values(M.form).some(f => f.bnf_chapter);
+  $('mxGroup').innerHTML = [...(hasBnf ? [['bnf', 'Formulary chapter']] : []), ['az', 'A–Z']].map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+  if (![...$('mxGroup').options].some(o => o.value === MX.group)) MX.group = $('mxGroup').options[0].value;
+  $('mxGroup').value = MX.group; $('mxQ').value = MX.q; $('mxShow').value = MX.show;
+  $('mxNewFrom').innerHTML = '<option value="">nothing</option>' + mxCols().map(c => `<option value="${esc(c.id)}">${esc(c.short)}</option>`).join('');
+  mxRender();
+}
+function mxVisible(cols) {
+  const q = MX.q.trim().toLowerCase();
+  return M.items.filter(it => {
+    const n = cols.filter(c => c.has(it)).length;
+    if (MX.show === 'any' && !n) return false;
+    if (MX.show === 'diff' && (!n || n === cols.length)) return false;
+    if (MX.show === 'chg' && !cols.some(c => !c.extra && c.has(it) !== c.base(it))) return false;
+    return !q || `${it.med.name} ${it.route.name} ${it.route.short} ${it.uses.map(u => u.presentation).join(' ')}`.toLowerCase().includes(q);
+  });
+}
+function mxCell(c, it, ci) {
+  const on = c.has(it), chg = !c.extra && on !== c.base(it);
+  return `<td><button type="button" class="mx${on ? ' on' : ''}${chg ? (on ? ' add' : ' del') : ''}" data-c="${ci}" data-k="${esc(it.key)}" aria-pressed="${on}" aria-label="${esc(it.med.name + ' ' + it.route.short)} in ${esc(c.short)}" title="${esc(c.short)}${chg ? (on ? ': added' : ': taken out') : ''}">${on ? '✓' : chg ? '−' : ''}</button></td>`;
+}
+function mxCounts(cols) {
+  $('mxCount').innerHTML = cols.map(c => {
+    const n = M.items.filter(c.has).length, ch = MX.chg[c.id];
+    return `${esc(c.short)} <b>${n}</b>${ch && (ch.add.size || ch.del.size) ? ` (<span class="pe-add">+${ch.add.size}</span> <span class="pe-del">−${ch.del.size}</span>)` : ''}${c.extra ? ' <i>new</i>' : ''}`;
+  }).join(' · ');
+  $('mxUndo').disabled = !mxChanges();
+}
+function mxGroupCount(tb, cols) {
+  const ks = [...tb.querySelectorAll('tr[data-k]')].map(r => M.itemByKey.get(r.dataset.k));
+  tb.querySelectorAll('.mxg').forEach(b => { const c = cols[+b.dataset.c]; b.textContent = ks.filter(c.has).length; });
+}
+function mxRender() {
+  const cols = mxCols(), items = mxVisible(cols);
+  const key = it => MX.group === 'bnf' ? chapterOf(it.med) : it.med.name[0].toUpperCase(), g = new Map();
+  items.forEach(it => { const k = key(it); g.has(k) ? g.get(k).push(it) : g.set(k, [it]); });
+  const order = [...g.keys()].sort(MX.group === 'bnf' ? (a, c) => (parseInt(a) || 99) - (parseInt(c) || 99) : (a, c) => a.localeCompare(c));
+  const sortIt = (a, c) => a.med.name.localeCompare(c.med.name) || M.items.indexOf(a) - M.items.indexOf(c);
+  const row = it => `<tr data-k="${esc(it.key)}"><th scope="row"><span class="cmp-med">${esc(it.med.name)}</span> <span class="rp f-${esc(it.route.family)}" title="${esc(it.route.name)}">${esc(it.route.short)}</span>${it.med.cd_schedule ? ` <span class="badge b-cd">CD ${esc(it.med.cd_schedule.replace('-', ' pt '))}</span>` : ''}</th>${cols.map((c, ci) => mxCell(c, it, ci)).join('')}</tr>`;
+  $('mxTable').innerHTML = items.length ? `<table class="cmp">
+    <thead><tr><th scope="col" class="cmp-corner">Medicine and route</th>${cols.map((c, ci) => `<th scope="col" title="${esc(c.name)}"${c.extra ? ' class="cmp-e"' : ''}>${esc(c.short)}${c.extra ? ` <button type="button" class="mxdel" data-c="${ci}" title="Remove this new column" aria-label="Remove ${esc(c.short)}">×</button>` : ''}</th>`).join('')}</tr></thead>
+    ${order.map(k => { const its = g.get(k).sort(sortIt); return `<tbody><tr class="cmp-g"><th scope="rowgroup">${esc(k)} <span class="muted small">${its.length}</span></th>${cols.map((c, ci) => `<td><button type="button" class="mxg no-print" data-c="${ci}" title="${esc(c.short)}: tap to put every route shown in this group in, or take them all out">${its.filter(c.has).length}</button></td>`).join('')}</tr>${its.map(row).join('')}</tbody>`; }).join('')}
+    </table>` : '<div class="card empty">Nothing matches.</div>';
+  mxCounts(cols);
+}
+function mxWire() {
+  $('mxTable').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const cols = mxCols(), c = cols[+b.dataset.c];
+    if (b.classList.contains('mx')) {
+      const it = M.itemByKey.get(b.dataset.k), tb = b.closest('tbody'); mxSet(c, it, !c.has(it)); mxSave();
+      const t = document.createElement('template'); t.innerHTML = mxCell(c, it, +b.dataset.c).replace(/^<td>|<\/td>$/g, '');
+      b.replaceWith(t.content.firstElementChild); mxGroupCount(tb, cols); mxCounts(cols);
+    } else if (b.classList.contains('mxg')) {
+      const its = [...b.closest('tbody').querySelectorAll('tr[data-k]')].map(r => M.itemByKey.get(r.dataset.k)), on = !its.every(c.has);
+      if (its.length > 1 && !confirm(`${on ? 'Put' : 'Take'} all ${its.length} routes shown in this group ${on ? 'in' : 'out of'} ${c.short}?`)) return;
+      its.forEach(it => mxSet(c, it, on)); mxSave(); mxRender();
+    } else if (b.classList.contains('mxdel')) {
+      if (!confirm(`Remove the new column "${c.short}"? Its ${c.extra.keys.size} route(s) will be lost.`)) return;
+      MX.extra = MX.extra.filter(x => x !== c.extra); mxSave(); mxOpen();
+    }
+  });
+  $('mxQ').oninput = e => { MX.q = e.target.value; mxRender(); };
+  $('mxShow').onchange = e => { MX.show = e.target.value; mxRender(); };
+  $('mxGroup').onchange = e => { MX.group = e.target.value; mxRender(); };
+  $('mxAdd').onclick = () => {
+    const name = $('mxNewName').value.trim(), id = mxSlug(name);
+    if (!id) { $('mxNewName').focus(); $('mxMsg').textContent = 'Give the new profile a name first.'; return; }
+    if (mxCols().some(c => c.id === id)) { $('mxMsg').textContent = `There is already a profile called "${name}".`; return; }
+    const from = mxCols().find(c => c.id === $('mxNewFrom').value);
+    MX.extra.push({ id, name, keys: new Set(from ? M.items.filter(from.has).map(it => it.key) : []) });
+    mxSave(); $('mxNewName').value = ''; $('mxMsg').textContent = `Added "${name}" as a new column${from ? `, starting from ${from.short}` : ''}.`; mxOpen();
+  };
+  $('mxUndo').onclick = () => { if (confirm(`Undo all ${mxChanges()} change(s), including any new columns?`)) { MX.chg = {}; MX.extra = []; mxSave(); mxOpen(); } };
+  $('mxPrint').onclick = () => { document.body.classList.add('print-cmp'); window.print(); };
+  addEventListener('afterprint', () => document.body.classList.remove('print-cmp'));
+  $('mxDownload').onclick = () => {
+    const cols = mxCols(), rows = M.items.filter(it => cols.some(c => c.has(it)));
+    const q = v => /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+    const lines = [['medicine_id', 'route', 'medicine', 'route_name', 'chapter', ...cols.map(c => c.id)].join(','),
+      ...rows.map(it => [it.med.medicine_id, it.route.route_id, it.med.name, it.route.name, chapterOf(it.med), ...cols.map(c => c.has(it) ? 'Y' : '')].map(v => q(String(v))).join(','))];
+    const f = `${RAW.__trust}-profiles.csv`;
+    download(f, lines.join('\r\n') + '\r\n', 'text/csv');
+    $('mxMsg').innerHTML = `Downloaded <b>${esc(f)}</b>: ${rows.length} rows, one Y column per profile. It opens in Excel. Column names are profile ids${MX.extra.length ? '; new profiles are named from their column' : ''}.`;
+  };
+}
+
 // ---------- go ----------
 M = buildModel();
-const hadDraft = loadDraft();
+loadDraft();
 ME = store.get(ME_KEY) || {};
-if (hadDraft && (DRAFT.prof || draftCount())) $('setup').open = false;
-renderSetup(); wire(); renderPicker(); cryptoBanner();
+renderSetup(); wire(); mxWire(); renderPicker(); cryptoBanner();
 {
   // a link in the address wins; then a shared scope open in this tab before a refresh; then, from the home screen, the kept scope
   const h = location.hash.slice(1), link = h.startsWith('s=') ? h.slice(2) : session.get() || (installed() && !MODES.includes(h) ? kept() : '');

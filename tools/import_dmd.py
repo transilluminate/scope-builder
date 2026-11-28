@@ -16,12 +16,12 @@ For each medicine in data/medicines.csv it:
 Medicines that are classes (e.g. "Laxatives") or not in dm+d (some blood products) keep a
 blank dmd_vtm; list them in NO_VTM so they are not reported as missing.
 """
-import collections, csv, glob, json, re, sys
+import collections, csv, glob, json, os, re, sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / 'data'
+DATA = Path(os.environ.get('SCOPE_DATA') or ROOT / 'data').resolve()
 
 # our medicine name differs from the dm+d VTM name; a list maps one medicine to several VTMs (e.g. salts)
 VTM_NAMES = {
