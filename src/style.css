@@ -27,8 +27,8 @@ h1{font-size:22px;margin:0;letter-spacing:-.01em}h2{font-size:17px;margin:0}h3{f
 code{font-size:.92em;background:var(--soft);padding:1px 4px;border-radius:4px}
 
 /* app bar and strip */
-.appbar{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#fff}
-.appbar .in{max-width:1160px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.appbar{background:#005eb8;color:#fff} /* = theme-color, so the header runs on from the browser's toolbar */
+.appbar .in{max-width:1160px;margin:0 auto;padding:0 16px;min-height:56px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
 .appbar .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.01em;color:#fff;text-decoration:none}
 .appbar .brand img{flex:none;border-radius:7px;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
 .appbar .brand span{font-weight:500;opacity:.8;margin-left:6px;font-size:14px}
@@ -232,7 +232,7 @@ code.fp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-we
 .pg-right h3{margin:0 0 4px}
 @media (min-width:980px){
   .pg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .pg-right{border-top:0;padding-top:0;position:sticky;top:12px;align-self:start}
+  .pg-right{border-top:0;padding-top:0;align-self:start}
 }
 .pg-fp{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:4px}
 code.pg-hex{display:block;font-size:12.5px;margin-top:8px;color:var(--ink)}
@@ -320,7 +320,7 @@ details.tech{font-size:14px}details.tech summary{font-weight:600}
 [hidden]{display:none!important}
 @media (max-width:760px){
   .wrap{padding:10px 12px 32px}
-  .appbar .in{padding:9px 12px;flex-wrap:nowrap}
+  .appbar .in{padding:0 12px;flex-wrap:nowrap}
   .appbar .brand{font-size:16px;gap:8px;min-width:0;white-space:nowrap}
   .appbar .brand span{margin-left:2px}
   .appbar .more{flex:none;white-space:nowrap}

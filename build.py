@@ -156,7 +156,8 @@ MODES = [('build', 'Build'), ('check', 'Check'), ('document', 'Document')]
 CLOSE_MENU = "document.addEventListener('click',e=>{const m=document.getElementById('more');if(m&&!e.target.closest('#more'))m.open=false});"
 
 
-THEME = '#005eb8'
+THEME = '#005eb8'  # the header colour too, so it runs on from the browser's toolbar
+REPO = 'https://github.com/transilluminate/scope-builder'
 
 
 def head_links(icons, manifest=''):
@@ -207,6 +208,15 @@ def about_body(t, built):
 <h1>About &amp; disclaimer</h1>
 <p class="muted">{esc(T.get('trust_name'))}</p>
 
+<h2>Why it's different</h2>
+<ul>
+<li><b>Reproducible.</b> Scopes are keyed on NHS dm+d codes and fixed route ids, with an open specification, so anyone can check a scope without this app.</li>
+<li><b>Provable.</b> The fingerprint (a Merkle root, RFC 6962) is the same for the same permissions and different after any change.</li>
+<li><b>Joined up.</b> Profession, formulary and profile meet in one place: a clear yes, no or why for the prescriber, shared profiles for the department, and a fingerprint on the signed record for governance.</li>
+<li><b>Auditable.</b> dm+d codes let EPMA prescribing data be checked against a scope, to spot learning needs.</li>
+<li><b>Not just for ED.</b> It fits any service whose profiles are agreed centrally.</li>
+</ul>
+
 <div class="card notice"><h3>This is a mapping tool, not a prescribing guide</h3>
 <ul>
 <li><b>This is a proof of concept, for demonstration only.</b> The menu and profiles are rough drafts made for the demo and have not been clinically reviewed, and no Trust has adopted it. Do not use a scope made with it to prescribe.</li>
@@ -240,7 +250,10 @@ def about_body(t, built):
 <tr><td>Menu and profiles</td><td>Presentations, medicines and routes offered, and the profiles</td><td>{len(menu)} rows, {unrev} unreviewed; {len(profs)} profiles</td></tr>
 </tbody></table></div>
 <p class="small">Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>: medicine data from the NHS Dictionary of Medicines and Devices (NHS Business Services Authority, via NHS TRUD) and legislation from legislation.gov.uk. Formulary statuses belong to the formulary's owner. The builder's code is MIT licensed and its own content is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-<p class="small muted">{esc(T.get('menu_status'))}. Page built {esc(fmt_date(built))}{f', version {esc(commit)}' if commit else ''}.</p>
+<p class="small muted">{esc(T.get('menu_status'))}. Page built {esc(fmt_date(built))}{f', version <a href="{REPO}/commit/{esc(commit)}">{esc(commit)}</a>' if commit and not commit.endswith('-dirty') else f', version {esc(commit)}' if commit else ''}.</p>
+
+<h2 id="source">Source code</h2>
+<p>The builder is open source: <a href="{REPO}">{REPO.removeprefix('https://')}</a>. That holds the code, every CSV of data (legal rules, medicines, menus and profiles), the open <a href="{REPO}/blob/main/SPEC.md">scope link and fingerprint specification</a> with a reference implementation, and the tests. Suggestions and corrections are welcome as issues or pull requests; changes to the legal rules and medicine data are reviewed by a maintainer.</p>
 
 <h2>Profiles</h2>
 <ul>{prof_rows}</ul>

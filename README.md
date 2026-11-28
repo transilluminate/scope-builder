@@ -1,15 +1,24 @@
 # Prescribing Scope Builder (proof of concept)
 
 > [!WARNING]
-> **A proof of concept for demonstration, not for live use.** The menu and profiles are rough drafts made for the demo (AI-drafted and not yet clinically reviewed), the strict reading of the Schedule 5 rules is still to be confirmed, and no Trust has adopted this tool. Do not use a scope made with it to prescribe.
+> **A proof of concept for demonstration, not for live use.** The menu is a rough draft (partly AI-drafted) and the profiles were hand-picked for the demo; none of it is clinically reviewed yet, the strict reading of the Schedule 5 rules is still to be confirmed, and no Trust has adopted this tool. Do not use a scope made with it to prescribe.
 
 This tool helps a non-medical prescriber build a **prescribing scope of practice**:
 
 1. Choose your profession.
-2. Tick the profiles that fit your role (Core is ticked for everyone).
+2. Tick the profiles that fit your role, such as Core, ED general or ED Resus.
 3. Decide on each medicine by route.
+4. Check it: "Can I prescribe…?" answers for anything on the menu, with the reason when it's no.
+5. Print and sign the scope document; share the scope link.
 
-The page then produces a consolidated scope document to print and sign.
+## Why it's different
+
+- **Reproducible.** Scopes are keyed on NHS dm+d codes and fixed route ids, which the build won't let anyone rename. There is an open [specification](SPEC.md) with a reference implementation, so anyone can check a scope without this app.
+- **Provable.** The fingerprint is an RFC 6962 Merkle root, the construction behind Certificate Transparency. The same permissions always give the same fingerprint and any change gives a different one. A single permission can be proved later without revealing the whole scope.
+- **Joined up.** Profession (the law), formulary (the Trust) and profile (the department) meet in one place. The prescriber gets a clear yes, no or why; the department agrees shared profiles in a matrix where outliers stand out; governance records a fingerprint with the signed scope instead of keeping a PDF in a folder somewhere.
+- **Auditable.** Because scopes use dm+d codes, EPMA prescribing data can be checked against them: ideally to spot learning needs, not to tell people off.
+- **Not just for ED.** The same model fits outpatients, community or anywhere a Trust agrees profiles centrally. Faster for prescribers, firmer for governance.
+
 
 It is a **mapping tool, not a prescribing guide**. It contains no doses and makes no clinical risk judgements. Nothing is sent anywhere. The page runs entirely in the browser; your draft and details are kept in that browser's storage as you go, and can be saved to a file. A finished scope can be kept on your own phone too, if you choose to.
 

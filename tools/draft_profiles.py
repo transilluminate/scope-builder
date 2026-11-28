@@ -278,7 +278,7 @@ def main(trust='krft'):
             out.append({'profile_id': pid, 'name': names[pid], 'short': m.get('short') or names[pid][:12],
                         'group': m.get('group') or 'Your profiles', 'default': m.get('default', ''),
                         'description': ' '.join(x for x in [m.get('description', ''), f"Includes everything in {' and '.join(inside)}." if inside else ''] if x),
-                        'source': 'Curated in the profile editor', 'reviewed': ''})
+                        'source': 'Curated in the profiles matrix', 'reviewed': ''})
         write(tdir / 'profiles.csv', ['profile_id', 'name', 'short', 'group', 'description', 'default', 'source', 'reviewed'], out)
         shutil.rmtree(tdir / 'profiles')
         for pid in order:
