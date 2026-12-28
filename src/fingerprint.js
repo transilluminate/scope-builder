@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const OPTS = [['include', 'Include'], ['restricted', 'Include with restriction'], ['continuation', 'Continuation only'], ['specialist', 'Specialist advice only'],
-  ['emergency', 'Emergency use only'], ['developmental', 'Developmental'], ['exclude', 'Exclude']];
+  ['emergency', 'Exceptional circumstances only'], ['developmental', 'Developmental'], ['exclude', 'Exclude']];
 const GRANTING = new Set(['include', 'restricted', 'continuation', 'specialist', 'emergency']);
 const pill = r => `<span class="rp f-${esc(r.family)}" title="${esc(r.route_name)}">${esc(r.short)}</span>`;
 const SELF_TEST = hex(sha256(UTF8.encode('abc'))) === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';

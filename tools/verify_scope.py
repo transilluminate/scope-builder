@@ -80,8 +80,14 @@ def check_code(root_hex):
 
 def decode_payload(payload):
     payload = payload.split('#s=', 1)[-1].strip()
+    if payload[:1] not in ('z', 't'):
+        raise ValueError('unknown link format (a payload starts with z or t)')
     data = base64.urlsafe_b64decode(payload[1:] + '=' * (-len(payload[1:]) % 4))
-    text = zlib.decompress(data, -15).decode('utf-8') if payload[0] == 'z' else data.decode('utf-8')
+    if payload[0] == 'z':  # bounded, so a hostile link cannot exhaust memory
+        d = zlib.decompressobj(-15); data = d.decompress(data, 4_000_000)
+        if d.unconsumed_tail:
+            raise ValueError('this link is too large to be a scope')
+    text = data.decode('utf-8')
     lines = text.split('\n')
     if lines[0] != HEADER:
         raise ValueError(f'not a version 1 scope link (starts {lines[0]!r})')

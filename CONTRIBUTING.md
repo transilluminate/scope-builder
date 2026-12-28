@@ -23,7 +23,7 @@ Thank you for helping. The aim is one shared tool, with each Trust keeping its o
    This copies the menu and profiles from KRFT and marks every row as unreviewed for your Trust.
    If your formulary is already in `data/formularies/` (for example `swl`), add `--formulary swl`.
 3. **Edit `trust.csv`:** the name, region, formulary id and a contact.
-4. **Review the menu and profiles.** Remove what your Trust doesn't use and add what it does. Fill in the `reviewed` column (initials and date) as rows are clinically checked. Profiles are plain lists of `medicine_id,route`.
+4. **Review the menu and profiles.** Remove what your Trust doesn't use and add what it does. Fill in the `reviewed` column (initials and date) as rows are clinically checked. Profiles are lists of `medicine_id,route`, with optional `suggested` (`specialist` or `emergency`) and `reason` columns.
 5. **Your formulary**, if it isn't there yet. Formularies are shared, so check `data/formularies/` first: one import serves every Trust that uses it. For a new one on netFormulary:
    - create `data/formularies/<id>/about.csv`, copying `swl/about.csv`;
    - save each chapter's *A-Z of formulary items* and *A-Z of Non Formulary items* report from your browser;

@@ -4,36 +4,45 @@
     python3 tools/make_icons.py             # writes src/icons/*.svg and *.png
     CHROME=/path/to/chrome python3 tools/make_icons.py
 
-The artwork is a capsule (the medicine) with a tick badge (in scope), centred together on the
-square. Each platform crops icons differently, so each gets its own padding:
-  icon.svg      browser tabs and the "any" app icon: rounded square, artwork as large as fits
-  apple.svg     iOS home screen: the same artwork size on a full square, as iOS rounds the corners itself
-  maskable.svg  Android home screen: may be cropped to a circle, so the artwork stays in the
-                central 80% safe zone
+The artwork is the Scope Builder mark, Casebook's sibling (casebook/design/favicon.svg): a page, the agreed
+scope, with a tick, drawn on Casebook's 32-unit grid with its ink outline and accent stroke. The paths match LOGO in build.py.
+  icon.svg      browser tab: the mark alone, in the light or dark theme's colours, as Casebook's tab icon is
+  app.svg       the "any" app icon: the mark on a rounded square of paper
+  apple.svg     iOS home screen: the same on a full square, as iOS rounds the corners itself
+  maskable.svg  Android home screen: may be cropped to a circle, so the mark stays in the central 80% safe zone
 """
 import os, shutil, subprocess, tempfile
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / 'src' / 'icons'
-BG = '#005eb8'
-art = f'''<g transform="rotate(-45 218 218)">
-    <rect x="53" y="152" width="330" height="132" rx="66" fill="#fff"/>
-    <path d="M218 152h99a66 66 0 0 1 0 132h-99z" fill="#9cc6ee"/>
-  </g>
-  <circle cx="352" cy="352" r="104" fill="{BG}"/>
-  <circle cx="352" cy="352" r="84" fill="#009639"/>
-  <path d="M312 354l28 28 52-56" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>'''
+PAPER, RAISED, INK, ACCENT = '#f6f2ea', '#fcfaf5', '#1d1b18', '#006f66'
+MARK = (f'<path d="M7 4 H19 L25 10 V28 H7 Z" fill="{RAISED}" stroke="{INK}" stroke-width="2.2" stroke-linejoin="round"/>'
+        f'<path d="M19 4 V10 H25" fill="none" stroke="{INK}" stroke-width="2.2" stroke-linejoin="round"/>'
+        f'<path d="M10.5 18.5 L14.5 22.5 L21.5 14.5" fill="none" stroke="{ACCENT}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')
+
+(OUT / 'icon.svg').write_text('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The Scope Builder mark (LOGO in build.py), in the light and dark themes' colours, as Casebook's tab icon is. -->
+  <style>
+    .page { fill: #fcfaf5; stroke: #1d1b18; } .fold { stroke: #1d1b18; } .tick { stroke: #006f66; }
+    @media (prefers-color-scheme: dark) { .page { fill: #201e1b; stroke: #ebe5d9; } .fold { stroke: #ebe5d9; } .tick { stroke: #84c7bd; } }
+  </style>
+  <path class="page" d="M7 4 H19 L25 10 V28 H7 Z" stroke-width="2.2" stroke-linejoin="round"/>
+  <path class="fold" d="M19 4 V10 H25" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+  <path class="tick" d="M10.5 18.5 L14.5 22.5 L21.5 14.5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''')
 
 
-def svg(scale, rounded):
-    t = f'translate(256 256) scale({scale}) translate(-256 -256)'
+def square(scale, rounded):
+    """the mark centred on a 512 square of paper, scale = the mark's height as a share of the square"""
+    k = 512 * scale / 24  # the mark is 24 units tall (y 4 to 28)
     corners = ' rx="112"' if rounded else ''
-    bg = f'<rect width="512" height="512"{corners} fill="{BG}"/>'
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">\n  {bg}\n  <g transform="{t}">\n  {art}\n  </g>\n</svg>\n'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512"{corners} fill="{PAPER}"/>'
+            f'<g transform="translate(256 256) scale({k:.3f}) translate(-16 -16)">{MARK}</g></svg>\n')
 
-(OUT / 'icon.svg').write_text(svg(1.12, True))        # browser tab: as big as the rounded square allows
-(OUT / 'apple.svg').write_text(svg(1.12, False))      # iOS only rounds the corners, like icon.svg's, so the same size fits
-(OUT / 'maskable.svg').write_text(svg(0.92, False))  # Android may crop to a circle: the furthest visible point (about 220 from the centre) stays inside the 80% safe zone (205)
+(OUT / 'app.svg').write_text(square(0.66, True))
+(OUT / 'apple.svg').write_text(square(0.66, False))
+(OUT / 'maskable.svg').write_text(square(0.56, False))  # the corners of the page stay inside the 80% circle
 
 CHROME = os.environ.get('CHROME') or shutil.which('chromium') or shutil.which('google-chrome') or \
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
@@ -48,7 +57,7 @@ def render(svg, size, png):
                        check=True, capture_output=True)
 
 
-for svg, size, png in [('icon.svg', 32, 'favicon-32.png'), ('icon.svg', 192, 'icon-192.png'), ('icon.svg', 512, 'icon-512.png'),
+for svg, size, png in [('icon.svg', 32, 'favicon-32.png'), ('app.svg', 192, 'icon-192.png'), ('app.svg', 512, 'icon-512.png'),
                        ('apple.svg', 180, 'apple-touch-icon.png'),
                        ('maskable.svg', 192, 'maskable-192.png'), ('maskable.svg', 512, 'maskable-512.png')]:
     render(svg, size, png)

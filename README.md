@@ -54,7 +54,7 @@ What each hand-off keeps: a scope link carries the decisions, profession, profil
 - **Route pills are colour-coded by family:** oral, injection, inhaled, buccal/SL/intranasal, topical, and rectal.
 - **Profile chips** show which of your ticked profiles offer each route.
 - **Decisions are colour-coded:**
-  - green: Include, Include with restriction, Continuation only, On specialist advice only, Emergency use only
+  - green: Include, Include with restriction, Continuation only, On specialist advice only, Exceptional circumstances only
   - purple: Developmental
   - grey: Exclude
 - **A note box appears only where it is needed:** for *Include with restriction* (the restriction) and *Developmental* (the plan).
@@ -62,7 +62,7 @@ What each hand-off keeps: a scope link carries the decisions, profession, profil
 - **Shortcuts:**
   - *All routes…* sets a whole medicine at once.
   - *Set all unreviewed here to…* sets a whole group at once.
-- **Grouping:** by the menu's own clinical areas, A–Z, or profile. The menu's presentations are shown only as "Used for" context: you decide on a medicine and route, not an indication.
+- **Grouping:** by the menu's own clinical areas, A–Z, or profile. Nothing is grouped or labelled by the BNF's chapters or sections: its owners don't permit use of its classification. The menu's presentations are shown only as "Used for" context: you decide on a medicine and route, not an indication.
 
 ### Check
 
@@ -77,11 +77,12 @@ This shows the fingerprint, what's in scope, a development plan with a sign-off 
 
 The menu is one master list of presentation, medicine and route. A **profile** is a named, agreed subset of it: Core, ED general (majors & minors) and ED Resus for now, and later UTC, SDEC, AMU, outpatients, community and so on.
 
-- **Profiles are additive.** Tick two and you work from the union of both. **All medicines** works from the whole menu. Nothing is ticked until you choose.
+- **Profiles are templates.** Picking one pre-fills its routes for you to check: a plain tick as Include, S as *On specialist advice only*, E as *Exceptional circumstances only*. Change or clear any you are not comfortable with. Tick two and you work from the union of both; where they differ, the least restrictive wins, and S in one with E in another is left unset. **All medicines** works from the whole menu.
+- **Never pre-filled:** routes your profession cannot legally prescribe, including controlled drugs before a profession is chosen. Pre-filling happens only when you pick a profile or a profession, never to a shared scope you open.
 - **Core** (any prescriber, any area) is the bare minimum every prescriber shares: 20 routes, such as adrenaline IM, oxygen, salbutamol, glucose and glucagon, naloxone, aspirin, GTN, paracetamol, ibuprofen and ondansetron. The current profiles nest: Core sits inside ED general, which sits inside ED Resus.
 - **Profiles carry no profession.** One profile serves a nurse, pharmacist or paramedic; the legal gate decides what applies.
 - **Anything you decide counts**, even outside your profiles: the document lists it.
-- **Profiles matrix** (Menu, for profile admins such as senior clinicians with the pharmacy team): every profile side by side, one row per medicine and route, a tick box per profile. Filter to where profiles differ, or what you changed; add a column for a new profile; tick or clear a whole chapter. Changes are kept on the device and touch nobody's scope. **Download the matrix** gives one CSV, with a Y column per profile, that opens in Excel.
+- **Profiles matrix** (Menu, for profile admins such as senior clinicians with the pharmacy team): every profile side by side, one row per medicine and route, a box per profile. Tap a box to step it from out to ✓, then S, then E, then out again; a dot in the corner marks a box you have changed. Filter to where profiles differ, or what you changed; add a column for a new profile; tick or clear a whole group. Changes are kept on the device and touch nobody's scope. **Download the matrix** gives one CSV, with Y, S or E per profile, that opens in Excel.
 - **Save my scope as a profile** (Menu) downloads the routes you have included as a profile file. Put it in `data/trusts/<trust>/profiles/` and add a row to `profiles.csv` to share it. A profile file can also be dropped into the page (*Use your own Trust's data*) to try it without a build.
 
 ### Scope links and fingerprints
@@ -105,6 +106,7 @@ In Check, the **scope link** box shows the open scope's link and **Copy link** c
   - **The data context** (dm+d release, build date, git commit, marked `-dirty` for uncommitted builds) travels in the link beside the fingerprint, not inside it.
 - **The printed document** shows the fingerprint too.
 - **On a phone:** Check puts the fingerprint on one line and the **Can I prescribe…?** search next. **Keep on this device** (in Check) saves the link in that browser's storage only, and the builder installs to the home screen with its own icon. It then opens straight to the kept scope and works offline: a small service worker (`src/sw.js`) keeps the last version it fetched. Nothing is sent anywhere. The icons are drawn by `tools/make_icons.py`, which writes the SVGs and renders the PNG sizes.
+- **Content-Security-Policy:** every page carries a policy in a meta tag, so it goes with the file when emailed or saved. Only the page's own inline scripts run, named by the SHA-256 hash the build computes, and the page can make no network requests. Script injected into a genuine page (through a crafted saved file or bad data) is refused. The policy doesn't prove that a file is genuine, because anyone who edits the script can edit its hash too. A copy is checked against the published site, and a scope is checked by its fingerprint.
 - **Open a copy in the builder** turns a link back into editable decisions.
 
 ### Saving
@@ -137,7 +139,8 @@ data/
       menu.csv           the master list: system, presentation, medicine, route, source, reviewed
       profiles.csv       profile index: id, name, short name, group, description, default (Y = ticked
                          for everyone, i.e. Core), source, reviewed
-      profiles/*.csv     one file per profile: medicine_id, route
+      profiles/*.csv     one file per profile: medicine_id, route, and optionally suggested
+                         (specialist or emergency) and reason
 ```
 
 ### Review status
@@ -161,19 +164,17 @@ The statuses come from netFormulary's **A-Z of formulary items** and **A-Z of No
    python3 tools/import_netformulary.py ~/Downloads/swl swl
    ```
 
-It covers every medicine in `medicines.csv`, so the formulary serves every Trust that uses it. The full list of report entries, used for checking matches, is written to `.cache/formulary/<id>/` and never committed.
+It covers every medicine in `medicines.csv`, so the formulary serves every Trust that uses it. The full list of report entries, used for checking matches, is written to `.cache/formulary/<id>/` and never committed. After editing the script's matching, `python3 tools/import_netformulary.py --cache swl` re-matches those saved items without changing the import date.
 
 The script fetches nothing itself, so it respects the formulary site's `robots.txt`.
 
-- **Matching:** medicines are matched by name and brand. Edit `ALIASES` in the script when a medicine is listed under another name.
+- **Matching:** medicines are matched by name and brand. Edit `ALIASES` in the script when a medicine is listed under another name, and `ROUTES` when one route has its own entry (an ear drop, an infusion), which gives that route its own row. The matched entry names are kept, and show when you hover over the formulary badge.
 - **Links:** each matched medicine stores a link to its section on the live formulary (`url` in the formulary's `about.csv`), so the page can send people to the current entry.
 - **Ideal source:** a formulary export from the ICB's formulary team would replace this step.
 
 ### dm+d codes (NHS TRUD)
 
-Medicines are coded against **dm+d**, the NHS dictionary of medicines and devices. Each medicine is linked to its **VTM**, the drug itself (e.g. "Morphine"); a medicine sold as different salts can have several VTMs. From dm+d's product data the import also records:
-
-- for every route, **how many products exist** and **which CD schedules they carry**. For example, oral morphine products are Schedule 2 or 5 depending on strength.
+Medicines are coded against **dm+d**, the NHS dictionary of medicines and devices. Each medicine is linked to its **VTM**, the drug itself (e.g. "Morphine"); a medicine sold as different salts can have several VTMs. From dm+d's product data the import also records, for every route, **how many products exist** and **which CD schedules they carry**. For example, oral morphine products are Schedule 2 or 5 depending on strength. No drug classification is imported: not the BNF's (its owners don't permit use of it), and not ATC (the WHO's own copyright terms).
 
 To refresh the codes you need a TRUD account subscribed to item 24 (NHSBSA dm+d):
 
@@ -210,7 +211,7 @@ gh secret set TRUD_API_KEY --repo <owner>/scope-builder
 See [CONTRIBUTING.md](CONTRIBUTING.md). `python3 tools/new_trust.py <id> "<name>" <SHORT>` scaffolds a new Trust from an existing one. A GitHub Action runs the build's checks on every pull request, and `CODEOWNERS` routes changes to shared data (legal rules, medicines, dm+d) to a maintainer.
 
 
-- **New profile** (e.g. ITU): add any missing medicines and routes to `menu.csv`, create `profiles/itu.csv` listing `medicine_id,route`, and add a row to `profiles.csv`. Or build it in the page and use **Save as profile**.
+- **New profile** (e.g. ITU): add any missing medicines and routes to `menu.csv`, create `profiles/itu.csv` listing `medicine_id,route` (optionally `suggested` and `reason`), and add a row to `profiles.csv`. Or build it in the page and use **Save as profile**.
 - **New Trust:** `python3 tools/new_trust.py`, then edit and review (see CONTRIBUTING.md).
 - **Without a build:** anyone can try their own CSVs by dropping them into the page under *Use your own Trust's data*.
 
@@ -222,6 +223,23 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). `python3 tools/new_trust.py <id> "<name>
 - a profile that lists something not on the menu, or a profile file not listed in `profiles.csv` (and the reverse)
 - a route family the page can't colour
 - a duplicate row
+- a profile `suggested` value other than blank, `specialist` or `emergency`
+- a formulary `url` that is not `https`
+- an AI summary in `one_liners.csv` with neither a source link nor the no-source label
+
+Three environment variables point the build elsewhere, for the local workshop below:
+
+- **`SCOPE_DATA`:** read the data from this folder instead of `data/`.
+- **`SCOPE_DIST`:** write the pages to this folder instead of `dist/`.
+- **`SCOPE_ONELINERS`:** a full export of AI-written summaries, used instead of `data/one_liners.csv`. Local workshop only: it is ignored unless `SCOPE_DIST` is under `local/`.
+
+### AI summaries
+
+`data/one_liners.csv` holds one short AI-written summary per medicine, shown behind the "AI summary" button. No clinician has checked them, and they are not part of a scope, its link or its fingerprint. Each either links to the EU or US product information it was written from, or says it has no source. `python3 tools/publish_one_liners.py` picks them from the full export, which stays in `local/`. See [LICENSES.md](LICENSES.md) for the sources' terms.
+
+### Local workshop
+
+`python3 tools/draft_profiles.py` builds a local-only copy of the page from the gitignored `local/` folder: care-area profile drafts from the EM-ACP vault exports, your curated profiles, and AI-drafted one-liners. It writes to `local/data/` and `local/dist/`, never touches `data/` or `dist/`, and is never published.
 
 ### Excel tips
 
@@ -255,9 +273,9 @@ How a route is matched against these rules:
 
 ## Status and next steps
 
-- **Menu content:** 693 rows, adults only. Seeded from an earlier draft (v0.4), expanded with an AI-drafted top-of-licence pass for ED, Resus, UTC and SDEC, then with the medicines given in the EM-ACP knowledge base (Nov 2026). The three profiles were hand-picked from it by an ED ACP in the profiles matrix. **None of it is clinically reviewed yet.** Paediatrics is out of scope for now.
+- **Menu content:** 692 rows, adults only. Seeded from an earlier draft (v0.4), expanded with an AI-drafted top-of-licence pass for ED, Resus, UTC and SDEC, then with the medicines given in the EM-ACP knowledge base (Nov 2026). The three profiles were hand-picked from it by an ED ACP in the profiles matrix. **None of it is clinically reviewed yet.** Paediatrics is out of scope for now.
 - **Formulary:** statuses come from the SWL A-Z reports saved on 26 Nov 2026. Each formulary badge links to that medicine's section on the live formulary site.
-- **dm+d:** release 11.3.0 (23 Nov 2026). 321 of 331 medicines are coded; the other 10 are classes or have no VTM.
+- **dm+d:** release 11.4.0 (30 Nov 2026). 321 of 331 medicines are coded; the other 10 are classes or have no VTM.
 - **Next:** keying scopes on dm+d codes makes it possible to audit EPMA prescribing data against them.
 
 ## Licence

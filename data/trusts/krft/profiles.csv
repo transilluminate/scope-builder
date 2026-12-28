@@ -1,4 +1,4 @@
 profile_id,name,short,group,description,default,source,reviewed
 core,"Core (any prescriber, any area)",Core,Everyone,The bare minimum every prescriber in every area shares.,Y,Curated in the profiles matrix,
-ed-general-majors-minors,ED general (majors & minors),ED general,Emergency Department,Majors and minors streams of the Emergency Department. Includes everything in Core.,,Curated in the profiles matrix,
+ed-general,ED general (majors & minors),ED general,Emergency Department,Majors and minors streams of the Emergency Department. Includes everything in Core.,,Curated in the profiles matrix,
 ed-resus,ED Resus,Resus,Emergency Department,Resuscitation room: time-critical and high-acuity care. Includes everything in Core and ED general.,,Curated in the profiles matrix,

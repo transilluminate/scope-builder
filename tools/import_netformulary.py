@@ -6,6 +6,7 @@ This script never fetches anything. A person opens the report pages
 chapter), saves each one as HTML, and points this script at the folder:
 
     python3 tools/import_netformulary.py ~/Downloads/swl swl
+    python3 tools/import_netformulary.py --cache swl     (re-match the items saved by the last import)
 
 The second argument is the formulary's folder, data/formularies/<id>/. Create it first with an
 about.csv (copy data/formularies/swl/about.csv and edit it). Every Trust whose trust.csv says
@@ -16,7 +17,9 @@ It writes into data/formularies/<id>/:
 
 Status: a row on a formulary report is Y, or R if it shows the "Restricted" icon.
 A row on a non-formulary report is N. A medicine with no match keeps a blank status.
-Edit ALIASES below when a medicine is listed under another name.
+Edit ALIASES below when a medicine is listed under another name, and ROUTES when one route
+is listed under its own entry (an ear drop, an infusion). A term starting with '=' must match the
+whole item name; any other term matches the start of the name or brand.
 """
 import csv, html, re, sys, datetime
 from pathlib import Path
@@ -53,9 +56,42 @@ ALIASES = {
     'oral_rehydration_salts': ['oral rehydration', 'dioralyte'],
     'digoxin_antibody': ['digoxin specific antibody', 'digifab'],
     'nicotine': ['nicotine'],
+    'anti_d_immunoglobulin': ['anti-d'],
+    'benzatropine': ['benzatropine', 'benztropine'],
+    'c1_esterase_inhibitor_human': ['c1 esterase'],
+    'normal_immunoglobulin_human': ['human normal immunoglobulin', 'normal immunoglobulin'],
+    'european_viper_snake_venom_antiserum': ['european viper', 'viperatab'],
+    'tenofovir_disoproxil': ['tenofovir disoproxil', 'tenofovir disproxil'],
+    'doxylamine_pyridoxine': ['doxylamine'],
+    'ergometrine_oxytocin': ['ergometrine maleate and oxytocin', 'syntometrine'],
+    'levodopa': ['co-beneldopa', '=co-careldopa'],  # not the intestinal gel
+    'levodopa_carbidopa_entacapone': ['co-careldopa and entacapone'],
+    'lidocaine_adrenaline': ['lidocaine with adrenaline'],
+    'lidocaine_chlorhexidine': ['lidocaine 2% with chlorhexidine', 'instillagel'],
+    'lidocaine_phenylephrine': ['lidocaine 5% with phenylephrine'],
+    'phenazone_lidocaine': ['phenazone'],
+    'ciprofloxacin_dexamethasone': ['dexamethasone 1mg/ml with ciprofloxacin', 'cilodex'],
+    'ethanol': ['=ethanol (alcohol) injection'],  # the antidote, not the eye or ablation products
+    'tropicamide': ['=tropicamide'],  # plain drops, not the combinations
+    'liquid_paraffin': ['liquid and white soft paraffin'],
+    'tetanus_vaccine': ['diphtheria, tetanus and poliomyelitis'],  # no single tetanus vaccine is listed
+}
+# (medicine_id, route) -> terms, for a route listed under its own entry. An empty list means that
+# route has no product named in the reports, though the medicine has others.
+ROUTES = {
+    ('acetylcysteine', 'IV'): ['n-acetylcysteine'],
+    ('alprostadil', 'IV'): ['alprostadil infusion'],
+    ('neomycin', 'topical'): ['betamethasone 0.1% with neomycin', 'dexamethasone 0.1% with neomycin'],
+    ('neomycin', 'nasal_topical'): ['chlorhexidine 0.1% and neomycin'],
+    ('chlorhexidine', 'nasal_topical'): ['chlorhexidine 0.1% and neomycin'],
+    ('dexamethasone', 'topical'): ['dexamethasone 0.05% with framycetin', 'dexamethasone 0.1% with neomycin', 'dexamethasone 1mg/ml with ciprofloxacin'],
+    ('sodium_citrate', 'PR'): ['micralax'],
+    ('white_soft_paraffin', 'eye'): ['paraffin based'],
+    ('crystalloid_fluids', 'eye'): ['minims saline'],
+    ('glucagon', 'intranasal'): [],
+    ('ketamine', 'intranasal'): [],
 }
 SKIP = set()  # classes that cannot match a single formulary entry
-
 
 def parse(path):
     s = path.read_text(encoding='utf-8', errors='replace')
@@ -82,10 +118,43 @@ def norm(s):
     return re.sub(r'\s+', ' ', s.lower().replace('sulphate', 'sulfate').replace('®', '')).strip()
 
 
+def lookup(mid, name, items, about, fid, route=''):
+    """One formulary.csv row for a medicine (or one route of it), matched against the report items."""
+    base = about.get('url', '').rstrip('/') + '/' if about.get('url') else ''
+    label = about.get('short') or fid.upper()
+    base_name = norm(re.sub(r'\(.*?\)', '', name))
+    parts = [x.strip() for x in base_name.split(' + ')]
+    # a combination 'A + B' is listed as 'A with B', 'A and B' or 'A/ B', never under one part alone
+    default = [base_name] if len(parts) == 1 else [j.join(parts) for j in (' with ', ' and ', '/ ', '/')]
+    terms = ROUTES[(mid, route)] if route else (ALIASES.get(mid) or default)
+    row = {'medicine_id': mid, 'route': route, 'status': '', 'note': '', 'url': ''}
+    if mid in SKIP and not route:
+        return row
+    def hit(i, t):
+        if t.startswith('='):
+            return norm(i['name']) == t[1:]
+        return bool(re.match(re.escape(t) + r'\b', norm(i['name'])) or re.match(re.escape(t) + r'\b', norm(i['brand'])))
+    hits = [i for i in items if any(hit(i, t) for t in terms)]
+    if not hits:
+        row['note'] = f'No {route} product named in the saved {label} formulary items' if route else f'Not found in the saved {label} formulary items'
+        return row
+    ss = {h['status'] for h in hits}
+    status = 'Y' if 'Y' in ss else 'R' if 'R' in ss else 'N'
+    names = sorted({h['name'] + (' [restricted]' if h['status'] == 'R' else ' [non-formulary]' if h['status'] == 'N' else '') for h in hits})
+    row.update(status=status, url=next((base + h['url'] for h in hits if h['status'] == status and h['url']), ''),
+               note=f'{label}: ' + '; '.join(names[:4]) + (f' (+{len(names) - 4} more)' if len(names) > 4 else ''))
+    return row
+
+
 def main(folder, fid):
-    folder, out_dir = Path(folder).expanduser(), ROOT / 'data' / 'formularies' / fid
+    out_dir, local = ROOT / 'data' / 'formularies' / fid, ROOT / '.cache' / 'formulary' / fid
     if not (out_dir / 'about.csv').exists():
         sys.exit(f'No data/formularies/{fid}/about.csv: create it first (copy data/formularies/swl/about.csv and edit it).')
+    if folder == '--cache':
+        if not (local / 'formulary_items.csv').exists():
+            sys.exit(f'No {local.relative_to(ROOT)}/formulary_items.csv: import the saved report pages first.')
+        return write_rows(out_dir, fid, list(csv.DictReader(open(local / 'formulary_items.csv', encoding='utf-8'))), 'saved items', stamp=False)
+    folder = Path(folder).expanduser()
     items, used = [], 0
     for p in sorted(folder.glob('*.htm*')):
         got = parse(p)
@@ -99,39 +168,37 @@ def main(folder, fid):
     items = [dict(t) for t in {tuple(sorted(i.items())) for i in items}]
     items.sort(key=lambda i: (i['chapter'], i['bnf_section'], i['name'], i['status'], i['brand'], i['url']))  # a total order: runs agree
     # every item in the saved pages, for checking matches: kept out of git, since it copies the whole formulary
-    local = ROOT / '.cache' / 'formulary' / fid
     local.mkdir(parents=True, exist_ok=True)
     print(f'all items -> {local.relative_to(ROOT)}/formulary_items.csv (local only, not committed)')
     with open(local / 'formulary_items.csv', 'w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=['chapter', 'bnf_section', 'name', 'brand', 'status', 'url'])
+        w = csv.DictWriter(f, fieldnames=['chapter', 'bnf_section', 'name', 'brand', 'status', 'url'], lineterminator='\n')
         w.writeheader(); w.writerows(items)
+    write_rows(out_dir, fid, items, f'{used} report page(s)')
 
+
+def write_rows(out_dir, fid, items, source, stamp=True):
     chapters = sorted({i['chapter'] for i in items}, key=lambda c: int(c.split()[0]))
     about = {r['key']: r['value'] for r in csv.DictReader(open(out_dir / 'about.csv', encoding='utf-8-sig'))}
-    base = about.get('url', '').rstrip('/') + '/' if about.get('url') else ''
-    label = about.get('short') or fid.upper()
     meds = {r['medicine_id']: r for r in csv.DictReader(open(ROOT / 'data' / 'medicines.csv', encoding='utf-8-sig'))}
-    menu_ids = sorted(meds)  # every shared medicine, so the formulary serves every Trust that uses it
     rows, counts = [], {'Y': 0, 'R': 0, 'N': 0, '': 0}
-    for mid in menu_ids:
-        status, note, url = '', '', ''
-        if mid not in SKIP:
-            terms = ALIASES.get(mid) or [norm(re.sub(r'\(.*?\)', '', meds[mid]['name']))]
-            hits = [i for i in items if any(re.match(re.escape(t) + r'\b', norm(i['name'])) or re.match(re.escape(t) + r'\b', norm(i['brand'])) for t in terms)]
-            if hits:
-                ss = {h['status'] for h in hits}
-                status = 'Y' if 'Y' in ss else 'R' if 'R' in ss else 'N'
-                url = next((base + h['url'] for h in hits if h['status'] == status and h['url']), '')
-                names = sorted({h['name'] + (' [restricted]' if h['status'] == 'R' else ' [non-formulary]' if h['status'] == 'N' else '') for h in hits})
-                note = f'{label}: ' + '; '.join(names[:4]) + (f' (+{len(names) - 4} more)' if len(names) > 4 else '')
-            else:
-                note = f'Not found in the imported formulary reports ({len(chapters)} chapters)'
-        counts[status] += 1
-        rows.append({'medicine_id': mid, 'route': '', 'status': status, 'note': note, 'url': url})
+    for mid in sorted(meds):  # every shared medicine, so the formulary serves every Trust that uses it
+        row = lookup(mid, meds[mid]['name'], items, about, fid)
+        counts[row['status']] += 1
+        rows.append(row)
+    for (mid, route), terms in sorted(ROUTES.items()):
+        if mid not in meds:
+            print(f'ROUTES: {mid} is not in data/medicines.csv; skipped')
+            continue
+        rows.append(lookup(mid, meds[mid]['name'], items, about, fid, route))
+    print(f'{len([r for r in rows if r["route"]])} route-specific row(s)')
     with open(out_dir / 'formulary.csv', 'w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=['medicine_id', 'route', 'status', 'note', 'url'])
+        w = csv.DictWriter(f, fieldnames=['medicine_id', 'route', 'status', 'note', 'url'], lineterminator='\n')
         w.writeheader(); w.writerows(rows)
 
+    print(f'{source}, {len(items)} items, chapters: {", ".join(c.split()[0] for c in chapters)}')
+    print(f'medicines: {counts["Y"]} formulary, {counts["R"]} restricted, {counts["N"]} non-formulary, {counts[""]} not found')
+    if not stamp:  # re-matching the same saved items: the formulary is as current as before
+        return print(f'-> {out_dir.relative_to(ROOT)}/formulary.csv (import date unchanged)')
     # record the import date so pages can show how current the formulary is
     about_rows = list(csv.reader(open(out_dir / 'about.csv', encoding='utf-8-sig')))
     today = datetime.date.today().isoformat()
@@ -140,10 +207,8 @@ def main(folder, fid):
     else:
         about_rows.append(['imported', today])
     with open(out_dir / 'about.csv', 'w', newline='', encoding='utf-8') as f:
-        csv.writer(f).writerows(about_rows)
+        csv.writer(f, lineterminator='\n').writerows(about_rows)
 
-    print(f'{used} report page(s), {len(items)} items, chapters: {", ".join(c.split()[0] for c in chapters)}')
-    print(f'medicines: {counts["Y"]} formulary, {counts["R"]} restricted, {counts["N"]} non-formulary, {counts[""]} not found')
     print(f'imported {datetime.date.today().isoformat()} -> {out_dir.relative_to(ROOT)}/formulary.csv')
 
 

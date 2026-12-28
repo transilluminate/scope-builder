@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="appbar no-print"><div class="in">
-  <a class="brand" href="#build"><img src="../icons/icon.svg" alt="" width="28" height="28">Prescribing Scope Builder<span id="trustShort"></span></a>
+  <a class="brand" href="#build"><!--__LOGO__-->Prescribing Scope Builder<span id="trustShort"></span></a>
   <nav class="modes" aria-label="Your scope">
     <a href="#build" data-mode="build">Build</a>
     <a href="#check" data-mode="check">Check</a>
@@ -91,7 +91,7 @@
     <div class="card no-print small">
       <details class="data">
         <summary>Use your own Trust's data</summary>
-        <p class="muted">Drop in any of <code>menu.csv</code>, <code>profiles.csv</code>, <code>formulary.csv</code>, <code>trust.csv</code>, <code>medicines.csv</code>, or a profile file (columns <code>medicine_id,route,core</code>), which is added as an extra profile. Files are read in this browser only and replace the built-in tables until you reload.</p>
+        <p class="muted">Drop in any of <code>menu.csv</code>, <code>profiles.csv</code>, <code>formulary.csv</code>, <code>trust.csv</code>, <code>medicines.csv</code>, or a profile file (columns <code>medicine_id,route</code>, optionally <code>suggested,reason</code>), which is added as an extra profile. Files are read in this browser only and replace the built-in tables until you reload.</p>
         <input type="file" id="dataFiles" accept=".csv,text/csv" multiple>
       </details>
       <ul class="warnlist" id="dataWarnings"></ul>
@@ -135,7 +135,7 @@
   <section id="profMode" hidden>
     <div class="card pe-head no-print">
       <h2>Profiles matrix</h2>
-      <p class="small muted">For the people who agree profiles, such as senior clinicians with the pharmacy team. One row per medicine and route, one column per profile: tap a box to put the route in that profile or take it out. Your changes are kept on this device and never touch anyone's scope; download the matrix to share or publish them.</p>
+      <p class="small muted">For the people who agree profiles, such as senior clinicians with the pharmacy team. One row per medicine and route, one column per profile: tap a box to step it through: ✓ in scope (pre-fills Include), S on specialist advice only, E exceptional circumstances only (when the department's normal operation is breaking down, such as a mass casualty incident), then out again. Picking a profile pre-fills its routes for the practitioner to check. A dot marks a box you have changed. Your changes are kept on this device and never touch anyone's scope; download the matrix to share or publish them.</p>
       <div class="pe-row">
         <input type="search" id="mxQ" class="grow" placeholder="Search medicines, routes or uses" aria-label="Search medicines" autocomplete="off">
         <select id="mxShow" aria-label="Show"><option value="any">In any profile</option><option value="diff">Where profiles differ</option><option value="chg">Changed</option><option value="all">Whole menu</option></select>
@@ -209,11 +209,15 @@ const DECISIONS = [
   ['restricted', 'Include with restriction'],
   ['continuation', 'Continuation only'],
   ['specialist', 'On specialist advice only'],
-  ['emergency', 'Emergency use only'],
+  ['emergency', 'Exceptional circumstances only'],
   ['developmental', 'Developmental'],
   ['exclude', 'Exclude'],
 ];
 const DLABEL = Object.fromEntries(DECISIONS);
+// A profile row can carry only these; a plain tick pre-fills Include, and a restriction means nothing without saying how
+const PREFILL = new Set(['specialist', 'emergency']);
+// what a decision means, on hover wherever it is chosen or shown
+const DHELP = { emergency: 'Exceptional circumstances where the normal operation of the department is breaking down, such as a mass casualty incident.' };
 const IN_SCOPE = new Set(['include', 'restricted', 'continuation', 'specialist', 'emergency']);
 const NOTE_FOR = { restricted: 'State the restriction, e.g. indication or setting', developmental: 'Development plan / evidence needed' };
 let M;
@@ -251,7 +255,7 @@ function buildModel() {
   profiles.forEach(p => parseCSV(RAW.__profiles[p.profile_id]).rows.forEach((r, i) => {
     const it = items.get(r.medicine_id + '|' + r.route);
     if (!it) { warn.push(`profile ${p.profile_id} line ${i + 2}: ${r.medicine_id}|${r.route} is not on the menu`); return; }
-    it.prof[p.profile_id] = true;
+    it.prof[p.profile_id] = { s: PREFILL.has(r.suggested) ? r.suggested : '', why: r.reason || '' };  // a suggested decision pre-fills the practitioner's choice
   }));
   const systemOrder = [...new Set(menu.rows.map(r => r.system))];
   const list = [...items.values()].sort((a, b) => a.med.name.localeCompare(b.med.name) || a.route.order - b.route.order);
@@ -288,8 +292,10 @@ function legal(prof, med, route) {
   return { state: 'blocked', cd: true, reason: `${sch}: not permitted for this prescriber type` };
 }
 function fBadge(F) {
-  return F.f?.url ? `<a class="badge ${F.cls}" href="${esc(F.f.url)}" target="_blank" rel="noopener noreferrer" title="Open this section of the live formulary">${esc(F.label)} ↗</a>`
-    : `<span class="badge ${F.cls}">${esc(F.label)}</span>`;
+  // which formulary entries were matched goes on hover, not in the header: it is for checking the match
+  const note = F.f?.note ? esc(F.f.note) : '';
+  return /^https:\/\//i.test(F.f?.url || '') ? `<a class="badge ${F.cls}" href="${esc(F.f.url)}" target="_blank" rel="noopener noreferrer" title="${note ? note + '&#10;' : ''}Open this section of the live formulary">${esc(F.label)} ↗</a>`
+    : `<span class="badge ${F.cls}"${note ? ` title="${note}"` : ''}>${esc(F.label)}</span>`;
 }
 function formulary(med, route) {
   const f = (route && M.form[med.medicine_id + '|' + route.route_id]) || M.form[med.medicine_id + '|*'];
@@ -305,6 +311,13 @@ function formulary(med, route) {
 // Two scopes can be open: your own DRAFT (saved on this device as you go) and, when someone's link is opened,
 // that shared scope (LINK). `state` is whichever is showing. Your details (ME) belong to you, not to a scope.
 const newState = () => ({ prof: '', profiles: new Set(), wholeMenu: false, q: '', groupBy: '', show: 'all', dec: {}, open: new Set() });
+// profile ids that were renamed: saved drafts, files, links and matrix edits under the old id still load
+const PROFILE_ALIAS = { 'ed-general-majors-minors': 'ed-general', 'major-incident': 'exceptional' };
+const profIds = l => (Array.isArray(l) ? l : []).map(p => PROFILE_ALIAS[p] || p).filter(p => M.profById[p]);
+// only well-formed decisions survive loading: a decision outside the list, or a non-text note, is dropped
+const cleanDec = dec => Object.fromEntries(Object.entries(dec && typeof dec === 'object' ? dec : {})
+  .filter(([, v]) => v && typeof v === 'object' && typeof v.d === 'string' && v.d in DLABEL)
+  .map(([k, v]) => [k, { d: v.d, note: typeof v.note === 'string' ? v.note : '', ...(v.auto ? { auto: 1 } : {}) }]));
 let DRAFT = newState(), state = DRAFT, LINK = null, ME = {}, MODE = 'build';
 const PERSON = [['name','Name'],['role','Role / job title'],['reg','Registration body & number'],['annotation','Prescriber annotation & date'],['supervisor','Clinical supervisor / DPP'],['date','Date','date'],['review','Review date','date']];
 const profObj = () => M.professions.find(p => p.profession_id === state.prof);
@@ -314,9 +327,44 @@ const inProfiles = it => Object.keys(it.prof).filter(p => state.profiles.has(p))
 const inView = it => state.wholeMenu || inProfiles(it).length > 0;
 const done = it => !!state.dec[it.key]?.d || L(it).state === 'blocked';
 function setDecision(key, d) {
-  if (!d) { delete state.dec[key]; return; }
+  if (!d) { const it = M.itemByKey.get(key); if (it && (suggestion(it).d || suggestion(it).by.length)) state.dec[key] = { d: '', note: '' }; else delete state.dec[key]; return; }  // an emptied suggestion stays empty
   const prev = state.dec[key];
   state.dec[key] = { d, note: NOTE_FOR[d] && prev?.d === d ? prev.note : (NOTE_FOR[d] ? prev?.note || '' : '') };
+}
+
+// a profile row may suggest a decision. While a picked profile suggests one, it fills an undecided row,
+// marked auto until the practitioner touches it; if picked profiles disagree, nothing is filled and both show.
+// A profile is a template: picking it pre-fills every route in it (a plain tick as Include, S or E as that
+// restriction), and the practitioner changes or clears what they are not comfortable with. Scope belongs to the
+// person, not the area, so where chosen profiles differ the least restrictive wins: a plain tick in any of them
+// means Include, and the others' narrower suggestion shows as a hint. S in one and E in another is left unset.
+function suggestion(it) {
+  const mine = M.profiles.filter(p => state.profiles.has(p.profile_id) && it.prof[p.profile_id]);
+  const by = mine.filter(p => it.prof[p.profile_id].s), plain = mine.filter(p => !it.prof[p.profile_id].s);
+  const ds = [...new Set(by.map(p => it.prof[p.profile_id].s))];
+  const d = plain.length ? 'include' : ds.length === 1 ? ds[0] : '';
+  return { d, conflict: !plain.length && ds.length > 1, plain, by: by.map(p => ({ p, ...it.prof[p.profile_id] })) };
+}
+// Runs only when the practitioner picks or drops a profile or changes profession in their own draft: never on
+// render, so a shared scope, an older draft or a loaded file is shown exactly as it was agreed.
+function applySuggestions() {
+  if (LINK || state !== DRAFT) return;
+  M.items.forEach(it => {
+    const cur = state.dec[it.key];
+    if (cur && !cur.auto) return;
+    const lg = L(it), g = suggestion(it), d = lg.state === 'blocked' || (lg.state === 'unset' && lg.cd) ? '' : g.d;
+    if (!d) { if (cur) delete state.dec[it.key]; return; }
+    if (cur?.d !== d) state.dec[it.key] = { d, note: '', auto: 1 };
+  });
+}
+function suggestHTML(it, cur) {
+  const g = suggestion(it); if (!g.by.length) return '';  // a plain tick needs no note: the profile chip says where it came from
+  const why = g.by.map(b => `${b.p.short || b.p.name}: ${DLABEL[b.s]}${b.why ? ' (' + b.why + ')' : ''}`).join('\n');
+  const who = l => esc(l.map(p => p.short || p.name).join(', '));
+  if (g.conflict) return `<span class="sugtag conflict" title="${esc(why)}">Profiles suggest different decisions: ${esc(g.by.map(b => DLABEL[b.s] + ' (' + (b.p.short || b.p.name) + ')').join(' · '))}</span>`;
+  if (g.plain.length) return cur.d === g.by[0].s ? '' : `<span class="sugtag muted" title="${esc(why)}">${who(g.by.map(b => b.p))} suggests ${esc(DLABEL[g.by[0].s])}; ${who(g.plain)} has it without a restriction</span>`;
+  if (cur.auto) return `<span class="sugtag" title="${esc(why)}">Suggested by ${who(g.by.map(b => b.p))}: check it</span>`;
+  return cur.d === g.d ? '' : `<span class="sugtag muted" title="${esc(why)}">Suggested: ${esc(DLABEL[g.d])}</span>`;
 }
 
 // ---------- setup ----------
@@ -338,7 +386,7 @@ function renderSetup() {
     `<span>Data: ${[D.dmd_release && `dm+d ${esc(D.dmd_release.replace('Release ', ''))}`, T.formulary_name && `${esc(T.formulary_name)} ${esc(fmtDate(T.formulary_imported))}`, `built ${esc(fmtDate(RAW.__built))}`].filter(Boolean).join(' · ')}${M.unreviewed ? ` · <b>${M.unreviewed}/${M.menuRows} rows unreviewed</b>` : ''} · <a href="about.html#sources">sources</a></span>`,
     ...(kept() ? [`<span><a href="#s=${esc(kept())}"><b>Open the scope kept on this device →</b></a></span>`] : []),
   ].join('');
-  // the menu's own clinical areas, not the BNF's chapters
+  // the menu's own clinical areas (not the BNF's chapters: its owners do not permit use of their hierarchy)
   $('groupBy').innerHTML = [['system', 'Group by clinical area'], ['az', 'Medicines A–Z'], ['profile', 'Group by profile']]
     .map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
   if (![...$('groupBy').options].some(o => o.value === state.groupBy)) state.groupBy = $('groupBy').options[0].value;
@@ -408,23 +456,49 @@ function routeRowHTML(it) {
     .map(p => `<span class="ac ${yes(p.default) ? 'core' : 'occ'}" title="${esc(p.name)}">${esc(p.short || p.name)}</span>`).join('')
     || (state.profiles.size ? '<span class="small muted">Outside your profiles</span>' : '');
   const offLabel = it.med.dmd_vtm && !M.dmdRoutes[it.key] ? `<span class="reason">dm+d lists no product by this route, so use is likely off-label</span>` : '';
-  const reason = (lg.reason ? `<span class="reason">${esc(lg.reason)}</span>` : (lg.state === 'unset' && lg.cd ? `<span class="reason">Controlled drug: choose a profession to check</span>` : '')) + offLabel;
+  const reason = (lg.reason ? `<span class="reason">${esc(lg.reason)}</span>` : (lg.state === 'unset' && lg.cd ? `<span class="reason">Controlled drug: choose a profession to check</span>` : '')) + offLabel + (blocked ? '' : suggestHTML(it, cur)) + (!blocked && DHELP[cur.d] ? `<span class="reason">${esc(DHELP[cur.d])}</span>` : '');
   const F = formulary(it.med, it.route), routeForm = M.form[it.med.medicine_id + '|' + it.route.route_id];
   const decision = blocked ? `<span class="blockedtag">Not legally permitted</span>`
-    : `<select class="dec ${cur.d ? 'v-' + cur.d : ''}" data-key="${esc(it.key)}" aria-label="Decision for ${esc(it.med.name)} ${esc(it.route.name)}">${DECISIONS.map(([v, l]) => `<option value="${v}" ${cur.d === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+    : `<select class="dec ${cur.d ? 'v-' + esc(cur.d) : ''}" data-key="${esc(it.key)}" aria-label="Decision for ${esc(it.med.name)} ${esc(it.route.name)}">${DECISIONS.map(([v, l]) => `<option value="${v}"${DHELP[v] ? ` title="${esc(DHELP[v])}"` : ''} ${cur.d === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const note = !blocked && NOTE_FOR[cur.d] ? `<input type="text" class="note" data-key="${esc(it.key)}" placeholder="${esc(NOTE_FOR[cur.d])}" value="${esc(cur.note || '')}" aria-label="${esc(NOTE_FOR[cur.d])}">` : '';
-  return `<div class="rr ${blocked ? 'blocked' : cur.d ? 'd-' + cur.d : ''}" data-key="${esc(it.key)}">
+  return `<div class="rr ${blocked ? 'blocked' : cur.d ? 'd-' + esc(cur.d) : ''}" data-key="${esc(it.key)}">
     <div><span class="rp f-${esc(it.route.family)}" title="${esc(it.route.name)}" aria-label="${esc(it.route.name)}">${esc(it.route.short)}</span></div>
     <div>${chips}${routeForm ? fBadge(F) : ''}${reason}</div>
     <div>${decision}</div>${note}</div>`;
+}
+const ONE = RAW.__oneliners || {};
+// a large four-pointed star with a small one: the usual "AI" sparkle, drawn so it never renders as a plus sign
+const SPARKLE = '<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z"/><path d="M18.5 14c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5z"/></svg>';
+function placeAi(w) {
+  if (!w) return;
+  if (!w.closest('.cmp')) {  // in the route list it hangs below its pill, or above it when there is no room below
+    const p = w.querySelector('.aipop'), b = w.querySelector('.aibtn').getBoundingClientRect(), h = p.offsetHeight || 180;
+    p.classList.toggle('up', b.bottom + 6 + h > innerHeight - 8 && b.top - 6 - h > 8); return;
+  }
+  const b = w.querySelector('.aibtn').getBoundingClientRect(), p = w.querySelector('.aipop');
+  const width = Math.min(340, innerWidth - 32);
+  p.style.width = width + 'px'; p.style.left = Math.max(16, Math.min(b.left - 8, innerWidth - width - 16)) + 'px';
+  const h = p.offsetHeight || 160;
+  p.style.top = (b.bottom + 6 + h > innerHeight - 8 ? Math.max(8, b.top - 6 - h) : b.bottom + 6) + 'px';
+}
+function aiHTML(med) {
+  const o = ONE[med.medicine_id]; if (!o) return '';
+  const status = { reviewed: 'AI drafted and reviewed by a clinician', 'source-checked': 'AI drafted, sources checked by AI, not checked by a clinician' }[o.status] || 'AI drafted, not checked by a clinician';
+  const region = { EU: 'EU', US: 'US' }[o.region];
+  // rewritten from the manufacturer's product information: say so, credit the source and link to it
+  const foot = o.url && region
+    ? `AI-generated summary of the manufacturer's product information (${region}). Not checked by a clinician. <a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${esc(o.credit || 'Source')} ↗</a>`
+    // written from the model's general knowledge, with no source: say exactly that
+    : o.status === 'ai-unsourced' ? `${esc(o.credit || 'AI-generated from general knowledge. No source. Not checked by a clinician.')} Background only: do not use for clinical decisions.`
+    : `${status}${o.sources ? ` (sources: ${esc(o.sources)})` : ''}. Background only: do not use for clinical decisions.`;
+  return `<span class="aiw no-print"><button type="button" class="badge b-ai aibtn" aria-expanded="false" aria-label="AI summary of ${esc(med.name)}">${SPARKLE} AI summary</button><span class="aipop" role="tooltip"><span class="aitxt">${esc(o.text)}</span><em class="aifoot"${o.sources ? ` title="Sources: ${esc(o.sources)}"` : ''}>${foot}</em></span></span>`;
 }
 function medCardHTML(m) {
   const F = formulary(m.med), sch = m.med.cd_schedule;
   const multi = m.items.filter(it => L(it).state !== 'blocked').length > 1;
   return `<article class="med" data-med="${esc(m.med.medicine_id)}">
-    <header><h3>${esc(m.med.name)}</h3>${sch ? `<span class="badge b-cd">CD Sch ${esc(sch.replace('-', ' pt '))}</span>` : ''}${fBadge(F)}${emcHTML(m.med)}
-      ${F.f?.note ? `<span class="fnote">${esc(F.f.note)}</span>` : ''}
-      ${multi ? `<span class="medall no-print"><select class="medbulk" aria-label="Set every route of ${esc(m.med.name)}"><option value="">All routes…</option>${DECISIONS.slice(1).map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></span>` : ''}</header>
+    <header><h3>${esc(m.med.name)}</h3>${sch ? `<span class="badge b-cd">CD Sch ${esc(sch.replace('-', ' pt '))}</span>` : ''}${fBadge(F)}${aiHTML(m.med)}${emcHTML(m.med)}
+      ${multi ? `<span class="medall no-print"><select class="medbulk" aria-label="Set every route of ${esc(m.med.name)}"><option value="">All routes…</option>${DECISIONS.slice(1).map(([v, l]) => `<option value="${v}"${DHELP[v] ? ` title="${esc(DHELP[v])}"` : ''}>${l}</option>`).join('')}</select></span>` : ''}</header>
     <div class="pres">${m.pres.size ? `Used for: ${[...m.pres].slice(0, 8).map(esc).join(' · ')}${m.pres.size > 8 ? ` <span class="small">+${m.pres.size - 8} more</span>` : ''}` : ''}${m.med.note && sch ? ` <span class="small">(${esc(m.med.note)})</span>` : ''}</div>
     ${m.items.map(routeRowHTML).join('')}
   </article>`;
@@ -439,7 +513,7 @@ function renderPicker() {
     const open = state.open.has(name) || state.q || g.size === 1;
     return `<details class="group" data-g="${esc(name)}" ${open ? 'open' : ''}>
       <summary><h2>${esc(name)}</h2><span class="small muted gcount">${its.filter(done).length}/${its.length} routes reviewed · ${meds.size} medicine${meds.size === 1 ? '' : 's'}</span></summary>
-      <div class="bulkbar no-print"><select class="bulk" aria-label="Set all unreviewed in ${esc(name)}"><option value="">Set all unreviewed here to…</option>${DECISIONS.slice(1).map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>
+      <div class="bulkbar no-print"><select class="bulk" aria-label="Set all unreviewed in ${esc(name)}"><option value="">Set all unreviewed here to…</option>${DECISIONS.slice(1).map(([v, l]) => `<option value="${v}"${DHELP[v] ? ` title="${esc(DHELP[v])}"` : ''}>${l}</option>`).join('')}</select></div>
       ${[...meds.values()].map(medCardHTML).join('')}</details>`;
   }).join('');
   renderProgress();
@@ -463,10 +537,11 @@ function renderProgress() {
   const blocked = all.filter(it => L(it).state === 'blocked').length;
   const n = all.filter(it => state.dec[it.key]?.d && L(it).state !== 'blocked').length, total = all.length - blocked;
   const scoped = Object.values(state.dec).filter(v => IN_SCOPE.has(v?.d)).length, left = total - n;
+  const auto = all.filter(it => state.dec[it.key]?.auto).length;
   const picked = state.profiles.size > 0 || state.wholeMenu;
   $('tabCount').textContent = scoped ? scoped : '';
   $('reviewNote').innerHTML = !picked ? 'Pick your profiles first.'
-    : `<b>${n} of ${total}</b> route${total === 1 ? '' : 's'} reviewed` + (blocked ? ` · ${blocked} not legally permitted for your profession` : '') + (left ? `. Anything you leave unreviewed is not in your scope.` : '. Everything here has been reviewed.');
+    : `<b>${n} of ${total}</b> route${total === 1 ? '' : 's'} reviewed` + (blocked ? ` · ${blocked} not legally permitted for your profession` : '') + (auto ? `, ${auto} of them pre-filled from your profiles: change or clear any you are not comfortable with` : '') + (left ? `. Anything you leave unreviewed is not in your scope.` : '. Everything here has been reviewed.');
   $('nextNote').textContent = (scoped ? `${scoped} route${scoped === 1 ? '' : 's'} in scope so far. ` : 'Nothing in scope yet. ')
     + 'Search it as you would on shift: "Can I prescribe…?" answers for anything on the menu, with the reason when it\'s no.';
   $('pbar').style.width = (total ? Math.round(100 * n / total) : 0) + '%';
@@ -630,8 +705,11 @@ async function encodePayload(ctx, lines) {
   return 't' + b64url(raw);
 }
 async function decodePayload(payload) {
+  if (!/^[zt]/.test(payload)) throw new Error('unknown link format');
+  if (payload.length > 200000) throw new Error('this link is too long to be a scope');
   const bytes = unb64url(payload.slice(1));
   const raw = payload[0] === 'z' ? await pipeBytes(bytes, new DecompressionStream('deflate-raw')) : bytes;
+  if (raw.length > 4e6) throw new Error('this link is too large to be a scope');
   const lines = new TextDecoder().decode(raw).split('\n');
   if (lines[0] !== SCOPE_HEADER) throw new Error('this is not a version 1 scope link');
   const ctx = {}, items = [];
@@ -714,7 +792,7 @@ async function currentPayload() {
 const hiddenGrants = () => (LINK ? LINK.unresolved : []).map(parseLine).filter(p => p && p.code.length === 1 && GRANTS.includes(p.code));
 function hiddenText() {
   const hidden = hiddenGrants(), n = hidden.length;
-  const what = hidden.map(p => `${esc(p.med.replace(/^dmd:/, 'dm+d code ').replace(/^local:/, ''))} by ${esc(M.routes[p.route]?.name || p.route)} (${{ i: 'included', r: 'with a restriction', c: 'continuation only', s: 'specialist advice only', e: 'emergency use only' }[p.code]})`).join('; ');
+  const what = hidden.map(p => `${esc(p.med.replace(/^dmd:/, 'dm+d code ').replace(/^local:/, ''))} by ${esc(M.routes[p.route]?.name || p.route)} (${{ i: 'included', r: 'with a restriction', c: 'continuation only', s: 'specialist advice only', e: 'exceptional circumstances only' }[p.code]})`).join('; ');
   return `This scope permits ${n === 1 ? 'a medicine' : `${n} medicines`} that ${n === 1 ? 'isn\'t' : 'aren\'t'} on ${esc(M.trust.trust_short || 'this Trust')}'s menu, so ${n === 1 ? 'it can\'t' : 'they can\'t'} be shown: ${what}. It may have been taken off the menu since the scope was signed, or the scope was made for another Trust. ${n === 1 ? 'It is' : 'They are'} still part of the fingerprint.`;
 }
 
@@ -723,7 +801,7 @@ let V = null; // the open scope, as Check reads it: { ctx, items, dec }
 const VERDICT = {
   blocked: ['b-no', 'Not legally permitted'], include: ['b-ok', 'In your scope'], restricted: ['b-ok', 'In scope, with restriction'],
   continuation: ['b-ok', 'In scope: continuation only'], specialist: ['b-ok', 'In scope: on specialist advice only'],
-  emergency: ['b-ok', 'In scope: emergency use only'], developmental: ['b-dev', 'Developmental: not yet in scope'],
+  emergency: ['b-ok', 'In scope: exceptional circumstances only'], developmental: ['b-dev', 'Developmental: not yet in scope'],
   exclude: ['b-mute', 'Excluded'], none: ['b-mute', 'Not in your scope'],
 };
 function verdict(it) {
@@ -806,7 +884,7 @@ function persist() { if (state !== DRAFT) return; clearTimeout(saveTimer); saveT
 function loadDraft() {
   const d = store.get(DRAFT_KEY);
   if (!d) return false;
-  Object.assign(DRAFT, { prof: d.prof || '', profiles: new Set((d.profiles || []).filter(p => M.profById[p])), wholeMenu: !!d.wholeMenu, groupBy: d.groupBy || '', dec: d.dec || {} });
+  Object.assign(DRAFT, { prof: d.prof || '', profiles: new Set(profIds(d.profiles)), wholeMenu: !!d.wholeMenu, groupBy: typeof d.groupBy === 'string' ? d.groupBy : '', dec: cleanDec(d.dec) });
   return true;
 }
 const draftCount = () => Object.values(DRAFT.dec).filter(v => v?.d).length;
@@ -871,7 +949,7 @@ async function openLink(payload, mode = 'check') {
   try { ({ ctx, items } = await decodePayload(payload)); }
   catch (err) { alert('This scope link could not be read: ' + err.message); session.set(''); setMode(MODE); return; }
   const { dec, unresolved } = resolveLines(items), f = (ctx.f || '').split(',').filter(Boolean);
-  const st = Object.assign(newState(), { prof: ctx.p || '', dec, profiles: new Set(f.filter(p => M.profById[p])), wholeMenu: !ctx.f || f.includes('*') });
+  const st = Object.assign(newState(), { prof: ctx.p || '', dec, profiles: new Set(profIds(f)), wholeMenu: !ctx.f || f.includes('*') });
   saveDraftNow();
   LINK = { payload, ctx, items, unresolved, state: st }; state = st; session.set(payload);
   renderSetup(); renderPicker(); renderLinkBar(); setMode(mode);
@@ -900,6 +978,11 @@ const fileStem = () => 'scope-' + ((ME.name || 'practitioner').toLowerCase().rep
 // ---------- events ----------
 function bulkSet(items, v) { items.forEach(it => { if (!state.dec[it.key]?.d && L(it).state !== 'blocked') setDecision(it.key, v); }); }
 function wire() {
+  // Escape hides any summary, including one shown by hover or keyboard focus (WCAG 1.4.13); it shows again on the next hover or focus
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.aiw').forEach(w => { w.querySelector('.aibtn').setAttribute('aria-expanded', 'false'); if (w.matches(':hover, :focus-within')) w.classList.add('hush'); }); });
+  ['mouseout', 'focusout'].forEach(t => document.addEventListener(t, e => { const w = e.target.closest?.('.aiw'); if (w && !w.contains(e.relatedTarget)) w.classList.remove('hush'); }));
+  // a floating summary in the matrix would drift from its pill when the page or table scrolls, so close it
+  document.addEventListener('scroll', e => { if (e.target.closest?.('.cmp') || e.target === document) document.querySelectorAll('.cmp .aibtn[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false')); }, true);
   window.addEventListener('hashchange', () => {
     const h = location.hash.slice(1);
     if (h.startsWith('s=')) openLink(h.slice(2)); else if (MODES.includes(h)) setMode(h);
@@ -909,13 +992,19 @@ function wire() {
     if (act === 'copy') editCopy();
     if (act === 'leave') leaveLink();
     if (!e.target.closest('#more')) $('more').open = false;
+    const ai = e.target.closest('.aibtn');
+    document.querySelectorAll('.aibtn[aria-expanded="true"]').forEach(b => { if (b !== ai) b.setAttribute('aria-expanded', 'false'); });
+    if (ai) { ai.setAttribute('aria-expanded', ai.getAttribute('aria-expanded') !== 'true'); placeAi(ai.parentElement); }
   });
-  $('prof').onchange = e => { state.prof = e.target.value; renderLegalBox(); renderPicker(); };
+  // inside the matrix's scrolling table a popover would be clipped, so there it floats, placed next to its pill
+  document.addEventListener('mouseover', e => { const w = e.target.closest?.('.aiw'); if (w) placeAi(w); });
+  document.addEventListener('focusin', e => { const w = e.target.closest?.('.aiw'); if (w) placeAi(w); });
+  $('prof').onchange = e => { state.prof = e.target.value; applySuggestions(); renderLegalBox(); renderPicker(); };
   $('profBox').onclick = e => {
     const b = e.target.closest('.pchip'); if (!b) return;
     const id = b.dataset.p, on = b.getAttribute('aria-pressed') !== 'true';
     if (id === '*') state.wholeMenu = on; else on ? state.profiles.add(id) : state.profiles.delete(id);
-    b.setAttribute('aria-pressed', on); renderPicker();
+    b.setAttribute('aria-pressed', on); applySuggestions(); renderPicker();
   };
   $('setupDone').onclick = () => $('toolbar').scrollIntoView({ block: 'start', behavior: 'smooth' });
   $('toTop').onclick = () => $('setup').scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -948,7 +1037,7 @@ function wire() {
   });
   $('groups').addEventListener('input', e => {
     if (!e.target.classList.contains('note')) return;
-    const k = e.target.dataset.key; if (state.dec[k]) state.dec[k].note = e.target.value;
+    const k = e.target.dataset.key; if (state.dec[k]) { state.dec[k].note = e.target.value; delete state.dec[k].auto; }
     document.querySelectorAll(`input.note[data-key="${CSS.escape(k)}"]`).forEach(x => { if (x !== e.target) x.value = e.target.value; });
     persist();
   });
@@ -975,8 +1064,8 @@ function wire() {
       if (s.app !== 'scope-builder') throw new Error('not a Scope Builder file');
       const n = draftCount();
       if (n && !confirm(`Replace your draft (${n} decision${n === 1 ? '' : 's'}) with the scope in ${f.name}?`)) { e.target.value = ''; return; }
-      const dec = s.decisions || {};
-      DRAFT = Object.assign(newState(), { prof: s.prof || '', profiles: new Set((s.profiles || []).filter(p => M.profById[p])), wholeMenu: !!s.wholeMenu, dec });
+      const dec = cleanDec(s.decisions);
+      DRAFT = Object.assign(newState(), { prof: s.prof || '', profiles: new Set(profIds(s.profiles)), wholeMenu: !!s.wholeMenu, dec });
       if (s.person && Object.values(s.person).some(Boolean)) { ME = s.person; store.set(ME_KEY, ME); }
       LINK = null; state = DRAFT; session.set(''); saveDraftNow();
       renderSetup(); renderPicker(); renderLinkBar(); setMode('build');
@@ -1026,7 +1115,7 @@ function wire() {
     }
     M = buildModel(); if (skipped.length) M.warn.unshift('Ignored (unrecognised file): ' + skipped.join(', '));
     state.profiles = new Set([...state.profiles].filter(p => M.profById[p]));
-    renderSetup(); renderPicker();
+    applySuggestions(); renderSetup(); renderPicker();
   };
   window.addEventListener('beforeprint', renderDoc);
   window.addEventListener('pagehide', () => { if (saveTimer) saveDraftNow(); });
@@ -1041,12 +1130,14 @@ let MX = null;
 const mxSlug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function mxLoad() {
   const s = store.get(MX_KEY) || {};
-  MX = { q: '', show: 'any', group: '', chg: {}, extra: [] };
-  Object.entries(s.chg || {}).forEach(([id, c]) => { if (M.profById[id]) MX.chg[id] = { add: new Set((c.add || []).filter(k => M.itemByKey.has(k))), del: new Set((c.del || []).filter(k => M.itemByKey.has(k))) }; });
+  MX = { q: '', show: 'any', group: '', chg: {}, sug: {}, extra: [] };
+  Object.entries(s.sug || {}).forEach(([id, m]) => { id = PROFILE_ALIAS[id] || id; if (M.profById[id] || (s.extra || []).some(x => x.id === id)) MX.sug[id] = new Map(Object.entries(m).filter(([k, d]) => M.itemByKey.has(k) && (!d || PREFILL.has(d)))); });
+  Object.entries(s.chg || {}).forEach(([id, c]) => { id = PROFILE_ALIAS[id] || id; if (M.profById[id]) MX.chg[id] = { add: new Set((c.add || []).filter(k => M.itemByKey.has(k))), del: new Set((c.del || []).filter(k => M.itemByKey.has(k))) }; });
   (s.extra || []).forEach(x => MX.extra.push({ id: x.id, name: x.name, keys: new Set((x.keys || []).filter(k => M.itemByKey.has(k))) }));
 }
 function mxSave() {
   store.set(MX_KEY, { chg: Object.fromEntries(Object.entries(MX.chg).map(([id, c]) => [id, { add: [...c.add], del: [...c.del] }])),
+    sug: Object.fromEntries(Object.entries(MX.sug).map(([id, m]) => [id, Object.fromEntries(m)])),
     extra: MX.extra.map(x => ({ id: x.id, name: x.name, keys: [...x.keys] })) });
 }
 function mxCols() {
@@ -1058,13 +1149,21 @@ function mxCols() {
   return [...built, ...MX.extra.map(x => ({ id: x.id, short: x.name, name: `${x.name} (new, not yet published)`, extra: x, base: () => false, has: it => x.keys.has(it.key) }))];
 }
 function mxSet(col, it, on) {
-  if (col.extra) { on ? col.extra.keys.add(it.key) : col.extra.keys.delete(it.key); return; }
+  if (col.extra) { on ? col.extra.keys.add(it.key) : (col.extra.keys.delete(it.key), MX.sug[col.id]?.delete(it.key)); return; }
+  if (!on) MX.sug[col.id]?.delete(it.key);  // a route taken out loses any suggestion changed here
   const c = MX.chg[col.id] ||= { add: new Set(), del: new Set() }, base = col.base(it);
   c.add.delete(it.key); c.del.delete(it.key);
   if (on && !base) c.add.add(it.key);
   if (!on && base) c.del.add(it.key);
 }
-const mxChanges = () => Object.values(MX.chg).reduce((n, c) => n + c.add.size + c.del.size, 0) + MX.extra.length;
+const mxChanges = () => Object.values(MX.chg).reduce((n, c) => n + c.add.size + c.del.size, 0) + Object.values(MX.sug).reduce((n, m) => n + m.size, 0) + MX.extra.length;
+// suggestions: the profile's own (from its file), unless changed here; '' in MX.sug means taken off
+const mxBaseSug = (c, it) => !c.extra && it.prof[c.id]?.s || '';
+const mxSugOf = (c, it) => !c.has(it) ? '' : MX.sug[c.id]?.has(it.key) ? MX.sug[c.id].get(it.key) : mxBaseSug(c, it);
+function mxSetSug(c, it, d) {
+  const m = MX.sug[c.id] ||= new Map();
+  if (d === mxBaseSug(c, it)) m.delete(it.key); else m.set(it.key, d);
+}
 function mxOpen() {
   if (!MX) mxLoad();
   $('mxGroup').innerHTML = [['system', 'Clinical area'], ['az', 'A–Z']].map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
@@ -1079,18 +1178,20 @@ function mxVisible(cols) {
     const n = cols.filter(c => c.has(it)).length;
     if (MX.show === 'any' && !n) return false;
     if (MX.show === 'diff' && (!n || n === cols.length)) return false;
-    if (MX.show === 'chg' && !cols.some(c => !c.extra && c.has(it) !== c.base(it))) return false;
+    if (MX.show === 'chg' && !cols.some(c => !c.extra && (c.has(it) !== c.base(it) || (c.has(it) && MX.sug[c.id]?.has(it.key))))) return false;
     return !q || `${it.med.name} ${it.route.name} ${it.route.short} ${it.uses.map(u => u.presentation).join(' ')}`.toLowerCase().includes(q);
   });
 }
+const mxSug = (c, it) => (mxSugOf(c, it)[0] || '').toUpperCase();
 function mxCell(c, it, ci) {
-  const on = c.has(it), chg = !c.extra && on !== c.base(it);
-  return `<td><button type="button" class="mx${on ? ' on' : ''}${chg ? (on ? ' add' : ' del') : ''}" data-c="${ci}" data-k="${esc(it.key)}" aria-pressed="${on}" aria-label="${esc(it.med.name + ' ' + it.route.short)} in ${esc(c.short)}" title="${esc(c.short)}${chg ? (on ? ': added' : ': taken out') : ''}">${on ? '✓' : chg ? '−' : ''}</button></td>`;
+  const on = c.has(it), chg = !c.extra && on !== c.base(it), sg = mxSugOf(c, it), sc = on && MX.sug[c.id]?.has(it.key);
+  const tip = `${c.short}: ${on ? (sg ? DLABEL[sg] + (DHELP[sg] ? ` (${DHELP[sg]})` : '') : 'in scope') : 'not in this profile'}${chg ? (on ? ' (added here)' : ' (taken out here)') : sc ? ' (changed here)' : ''}. Tap for the next step.`;
+  return `<td><button type="button" class="mx${on ? ' on' : ''}${chg ? (on ? ' add' : ' del') : ''}${sg ? ' s-' + sg[0] : ''}${sc ? ' sc' : ''}" data-c="${ci}" data-k="${esc(it.key)}" aria-pressed="${on}" aria-label="${esc(it.med.name + ' ' + it.route.short)} in ${esc(c.short)}${sg ? `, suggested ${esc(DLABEL[sg])}` : ''}" title="${esc(tip)}">${on ? (mxSug(c, it) || '✓') : ''}</button></td>`;
 }
 function mxCounts(cols) {
   $('mxCount').innerHTML = cols.map(c => {
-    const n = M.items.filter(c.has).length, ch = MX.chg[c.id];
-    return `${esc(c.short)} <b>${n}</b>${ch && (ch.add.size || ch.del.size) ? ` (<span class="pe-add">+${ch.add.size}</span> <span class="pe-del">−${ch.del.size}</span>)` : ''}${c.extra ? ' <i>new</i>' : ''}`;
+    const n = M.items.filter(c.has).length, ch = MX.chg[c.id], sn = MX.sug[c.id]?.size || 0;
+    return `${esc(c.short)} <b>${n}</b>${ch && (ch.add.size || ch.del.size) ? ` (<span class="pe-add">+${ch.add.size}</span> <span class="pe-del">−${ch.del.size}</span>)` : ''}${sn ? ` <span class="small">${sn} suggestion${sn === 1 ? '' : 's'} changed</span>` : ''}${c.extra ? ' <i>new</i>' : ''}`;
   }).join(' · ');
   $('mxUndo').disabled = !mxChanges();
 }
@@ -1104,7 +1205,7 @@ function mxRender() {
   items.forEach(it => { const k = key(it); g.has(k) ? g.get(k).push(it) : g.set(k, [it]); });
   const order = [...g.keys()].sort(MX.group === 'system' ? bySystem : (a, c) => a.localeCompare(c));
   const sortIt = (a, c) => a.med.name.localeCompare(c.med.name) || M.items.indexOf(a) - M.items.indexOf(c);
-  const row = it => `<tr data-k="${esc(it.key)}"><th scope="row"><span class="cmp-med">${esc(it.med.name)}</span> <span class="rp f-${esc(it.route.family)}" title="${esc(it.route.name)}">${esc(it.route.short)}</span>${it.med.cd_schedule ? ` <span class="badge b-cd">CD ${esc(it.med.cd_schedule.replace('-', ' pt '))}</span>` : ''}</th>${cols.map((c, ci) => mxCell(c, it, ci)).join('')}</tr>`;
+  const row = it => `<tr data-k="${esc(it.key)}"><th scope="row"><span class="cmp-med">${esc(it.med.name)}</span> <span class="rp f-${esc(it.route.family)}" title="${esc(it.route.name)}">${esc(it.route.short)}</span>${it.med.cd_schedule ? ` <span class="badge b-cd">CD ${esc(it.med.cd_schedule.replace('-', ' pt '))}</span>` : ''}<span class="mxpills no-print">${fBadge(formulary(it.med, it.route))}${aiHTML(it.med)}${emcHTML(it.med)}</span></th>${cols.map((c, ci) => mxCell(c, it, ci)).join('')}</tr>`;
   $('mxTable').innerHTML = items.length ? `<table class="cmp">
     <thead><tr><th scope="col" class="cmp-corner">Medicine and route</th>${cols.map((c, ci) => `<th scope="col" title="${esc(c.name)}"${c.extra ? ' class="cmp-e"' : ''}>${esc(c.short)}${c.extra ? ` <button type="button" class="mxdel" data-c="${ci}" title="Remove this new column" aria-label="Remove ${esc(c.short)}">×</button>` : ''}</th>`).join('')}</tr></thead>
     ${order.map(k => { const its = g.get(k).sort(sortIt); return `<tbody><tr class="cmp-g"><th scope="rowgroup">${esc(k)} <span class="muted small">${its.length}</span></th>${cols.map((c, ci) => `<td><button type="button" class="mxg no-print" data-c="${ci}" title="${esc(c.short)}: tap to put every route shown in this group in, or take them all out">${its.filter(c.has).length}</button></td>`).join('')}</tr>${its.map(row).join('')}</tbody>`; }).join('')}
@@ -1116,7 +1217,14 @@ function mxWire() {
     const b = e.target.closest('button'); if (!b) return;
     const cols = mxCols(), c = cols[+b.dataset.c];
     if (b.classList.contains('mx')) {
-      const it = M.itemByKey.get(b.dataset.k), tb = b.closest('tbody'); mxSet(c, it, !c.has(it)); mxSave();
+      const it = M.itemByKey.get(b.dataset.k), tb = b.closest('tbody');
+      // each tap steps on: out, ✓ in scope, S specialist advice only, E exceptional circumstances only, out
+      const cur = !c.has(it) ? 'out' : mxSugOf(c, it) || 'in';
+      if (cur === 'out') { mxSet(c, it, true); mxSetSug(c, it, ''); }
+      else if (cur === 'in') mxSetSug(c, it, 'specialist');
+      else if (cur === 'specialist') mxSetSug(c, it, 'emergency');
+      else mxSet(c, it, false);
+      mxSave();
       const t = document.createElement('template'); t.innerHTML = mxCell(c, it, +b.dataset.c).replace(/^<td>|<\/td>$/g, '');
       b.replaceWith(t.content.firstElementChild); mxGroupCount(tb, cols); mxCounts(cols);
     } else if (b.classList.contains('mxg')) {
@@ -1125,7 +1233,7 @@ function mxWire() {
       its.forEach(it => mxSet(c, it, on)); mxSave(); mxRender();
     } else if (b.classList.contains('mxdel')) {
       if (!confirm(`Remove the new column "${c.short}"? Its ${c.extra.keys.size} route(s) will be lost.`)) return;
-      MX.extra = MX.extra.filter(x => x !== c.extra); mxSave(); mxOpen();
+      MX.extra = MX.extra.filter(x => x !== c.extra); delete MX.sug[c.id]; mxSave(); mxOpen();
     }
   });
   $('mxQ').oninput = e => { MX.q = e.target.value; mxRender(); };
@@ -1139,17 +1247,17 @@ function mxWire() {
     MX.extra.push({ id, name, keys: new Set(from ? M.items.filter(from.has).map(it => it.key) : []) });
     mxSave(); $('mxNewName').value = ''; $('mxMsg').textContent = `Added "${name}" as a new column${from ? `, starting from ${from.short}` : ''}.`; mxOpen();
   };
-  $('mxUndo').onclick = () => { if (confirm(`Undo all ${mxChanges()} change(s), including any new columns?`)) { MX.chg = {}; MX.extra = []; mxSave(); mxOpen(); } };
+  $('mxUndo').onclick = () => { if (confirm(`Undo all ${mxChanges()} change(s), including any new columns?`)) { MX.chg = {}; MX.sug = {}; MX.extra = []; mxSave(); mxOpen(); } };
   $('mxPrint').onclick = () => { document.body.classList.add('print-cmp'); window.print(); };
   addEventListener('afterprint', () => document.body.classList.remove('print-cmp'));
   $('mxDownload').onclick = () => {
     const cols = mxCols(), rows = M.items.filter(it => cols.some(c => c.has(it)));
     const q = v => /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
     const lines = [['medicine_id', 'route', 'medicine', 'route_name', 'clinical_area', ...cols.map(c => c.id)].join(','),
-      ...rows.map(it => [it.med.medicine_id, it.route.route_id, it.med.name, it.route.name, systemOf(it), ...cols.map(c => c.has(it) ? 'Y' : '')].map(v => q(String(v))).join(','))];
+      ...rows.map(it => [it.med.medicine_id, it.route.route_id, it.med.name, it.route.name, systemOf(it), ...cols.map(c => c.has(it) ? mxSug(c, it) || 'Y' : '')].map(v => q(String(v))).join(','))];
     const f = `${RAW.__trust}-profiles.csv`;
     download(f, lines.join('\r\n') + '\r\n', 'text/csv');
-    $('mxMsg').innerHTML = `Downloaded <b>${esc(f)}</b>: ${rows.length} rows, one Y column per profile. It opens in Excel. Column names are profile ids${MX.extra.length ? '; new profiles are named from their column' : ''}.`;
+    $('mxMsg').innerHTML = `Downloaded <b>${esc(f)}</b>: ${rows.length} rows, one column per profile (Y, S or E). It opens in Excel. Column names are profile ids${MX.extra.length ? '; new profiles are named from their column' : ''}.`;
   };
 }
 

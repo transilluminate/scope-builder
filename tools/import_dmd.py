@@ -7,7 +7,8 @@ For each medicine in data/medicines.csv it:
   - finds the dm+d VTM (virtual therapeutic moiety: the drug itself, e.g. "Morphine").
     An existing dmd_vtm value is kept, so a human can fix a mapping once and it sticks.
     A VTM that dm+d has since replaced is updated to its successor.
-  - imports no drug classification (no BNF or ATC codes): the builder groups medicines by its own menu.
+  - imports no classification: BNF codes are not used (the BNF's owners do not permit use of its
+    hierarchy) and ATC codes carry the WHO's own copyright terms.
   - writes data/dmd/medicine_routes.csv: for each medicine and route, how many dm+d
     products exist and which controlled-drug schedules they carry (e.g. morphine oral: 2 and 5).
   - writes data/dmd/dmd_release.csv with the release used.

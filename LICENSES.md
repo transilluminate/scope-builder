@@ -18,21 +18,51 @@ If you reuse the data, keep this statement:
 
 CC BY 4.0 content should be credited to "Prescribing Scope Builder contributors", with a link to this repository.
 
+## Fonts
+
+The pages embed Casebook's typefaces, so they look the same as Casebook and still make no network requests. The latin subsets come from the Fontsource packages:
+
+- **Atkinson Hyperlegible Next** and **Atkinson Hyperlegible Mono**, from the Braille Institute of America
+- **Source Serif 4**, from Adobe
+
+All three are under the [SIL Open Font License 1.1](https://openfontlicense.org/). Each one's licence text is in `src/fonts/`.
+
 ## Not included
 
-No drug classification is used: the builder holds no BNF or ATC codes, and doesn't download the dm+d supplementary file that carries them. Medicines are grouped by the clinical areas in each Trust's own menu (`system` in `menu.csv`).
+No drug classification is used. The dm+d supplementary file (BNF and ATC codes) isn't downloaded:
 
-## Links to emc
+- **BNF:** In December 2026 Pharmaceutical Press told us that linking to the BNF, from inside the NHS or outside it, and using the BNF's hierarchy (the order and structure of its chapters) each need a licence. Each licence normally costs £15,450 a year, £30,900 for both, before any NHS discount. We have neither. Nothing in the builder groups, sorts or labels medicines by BNF chapter or code, and nothing links to bnf.nice.org.uk. The BNF is only named, as a reference to check.
+- **ATC:** the builder doesn't need it, and the codes carry the WHO Collaborating Centre's own copyright terms.
 
-Each medicine card has an "SPC ↗" link that opens [emc](https://www.medicines.org.uk/emc)'s own search for the medicine's name. Datapharm, which runs emc, gave permission for non-commercial links in December 2026. The builder copies no emc content, never fetches emc pages, and keeps no list of them.
+Medicines are grouped by the clinical areas in each Trust's own menu (`system` in `menu.csv`).
+
+
+## AI summaries
+
+`data/one_liners.csv` holds one-line medicine summaries written by an AI model. No clinician has checked them. There are two kinds:
+
+- **From product information:** written from the manufacturer's EU or US text, paraphrased, labelled EU or US, credited and linked.
+  - **European Medicines Agency:** reuse is allowed if EMA is acknowledged as the source ([legal notice](https://www.ema.europa.eu/en/about-us/legal-notice)). The product information itself is the marketing-authorisation holder's text, so it is paraphrased, not copied.
+  - **US FDA labels, via openFDA:** public domain (CC0) unless noted ([terms](https://open.fda.gov/terms/)). Text that a manufacturer supplied to the FDA is excluded, so it is paraphrased with the same care.
+  - The AI agents that wrote and reviewed these lines were given only the EMA or FDA text, not the BNF. That is evidence of how they were made, not proof that an AI model never saw BNF text in training.
+- **From general knowledge:** written by the AI model with no source, and labelled that way beside the text. Nobody can say where the model learned them.
+
+## Links to emc (SPCs and leaflets)
+
+Datapharm, which runs the [electronic medicines compendium](https://www.medicines.org.uk/emc), gave permission in December 2026 for non-commercial links from the builder. Each medicine card has an "SPC ↗" link that opens emc's own search for the medicine's name, where the reader picks the current SPC or patient leaflet. The builder:
+
+- copies no emc content;
+- never fetches, scrapes or checks emc pages, by script or by hand in bulk, and keeps no list of emc product pages;
+- only builds a search link from the medicine's name when someone clicks it.
 
 ## Formulary data
 
 Formulary statuses come from reports that a person saved from the formulary's public website. The import script never fetches anything itself.
 
-**What we use is deliberately small.** For each medicine on a Trust's menu, about 150 in all, we keep:
+**What we use is deliberately small.** For each medicine in `data/medicines.csv` (331 rows for SWL), we keep:
 
 - whether it is on the formulary, restricted, or not listed (Y, R or N);
+- the names of the formulary items it was matched to, in `note`, shown on hover so the match can be checked;
 - a link to its section on the formulary's own website, so people check the live entry there.
 
 We do not copy restriction wording, guidance, traffic-light ratings or any other content. The import also produces a full list of every item in the saved reports, so matches can be checked. That list stays on the importer's own computer (`.cache/`, which git ignores) and is never committed or published.
@@ -41,7 +71,7 @@ Each formulary records its licence and permission status in its `about.csv`, and
 
 | Formulary | Used by | Licence | Permission |
 |---|---|---|---|
-| South West London Joint Medicines Formulary (`swl`) | KRFT | Not established: a publicly available website with no licence information found | Not yet requested: modest use of a public website, described above |
+| South West London Joint Medicines Formulary (`swl`) | KRFT | Not established: a publicly available website with no licence information found | Requested 28 Nov 2026 via KRFT pharmacy; awaiting reply |
 
 Whoever adds a formulary should confirm that the formulary's owner is happy for the statuses to be republished before the repository or site is public.
 

@@ -29,7 +29,7 @@ def get(url, key):
 
 
 def unzip_all(data, dest):
-    """Unpack a zip, including zips nested inside it."""
+    """Unpack a zip, including zips nested inside it (the bonus file has these)."""
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         for name in z.namelist():
             if name.endswith('/'):

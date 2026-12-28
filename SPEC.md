@@ -15,7 +15,7 @@ A fingerprint identifies **what a scope permits**, and nothing else. Two scopes 
 
 | Part of the scope | In the fingerprint? |
 |---|---|
-| Each medicine and route marked include, restricted, continuation only, specialist advice only, or emergency use only | Yes |
+| Each medicine and route marked include, restricted, continuation only, specialist advice only, or exceptional circumstances only | Yes |
 | The wording of a restriction | Yes |
 | Developmental and excluded entries, and their notes | No |
 | The Trust, profession, person's name, dates, signatures | No |
@@ -71,7 +71,7 @@ The build checks that every route id in use is listed in this table.
 | `r` | Include, with a restriction | Yes | Yes, and it is part of the fingerprint |
 | `c` | Continuation only | Yes | No |
 | `s` | On specialist advice only | Yes | No |
-| `e` | Emergency use only | Yes | No |
+| `e` | Exceptional circumstances only: the normal operation of the department is breaking down, such as a mass casualty incident | Yes | No |
 | `d` | Developmental: not yet in scope | No | Yes, in the link only |
 | `x` | Exclude | No | No |
 
@@ -208,3 +208,4 @@ python3 tools/verify_scope.py --leaves '<scope link>'
 | Date | Change |
 |---|---|
 | 2026-11-26 | Version 1 published. |
+| 2026-12-02 | Code `e` relabelled "Exceptional circumstances only": the department's normal operation is breaking down, such as a mass casualty incident. Codes and fingerprints are unchanged. Scopes agreed with `e` before this date meant "emergency use only", so re-confirm them at review. |

@@ -7,7 +7,7 @@
 Output: dist/<trust>-scope-builder.html  (no dependencies, opens from file:// or email)
 Standard library only.
 """
-import csv, datetime, html, io, json, os, re, shutil, subprocess, sys, urllib.parse
+import base64, csv, datetime, hashlib, html, io, json, os, re, shutil, subprocess, sys, urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -24,6 +24,9 @@ FORMULARY_KEYS = {'name': 'formulary_name', 'full_name': 'formulary_source', 'ur
 FAMILIES = {'oral', 'mucosal', 'injection', 'inhaled', 'topical', 'rectal'}
 SCHEDULE_ORDER = ['1', '2', '3', '4-1', '4-2', '5']
 SCHEDULES = {''} | set(SCHEDULE_ORDER)
+
+
+SUGGESTED = {'', 'specialist', 'emergency'}  # a profile row's optional suggested decision; a tick already means in scope
 
 
 def read(path):
@@ -86,6 +89,7 @@ def check(t, trust):
             k = f"{r['medicine_id']}|{r['route']}"
             need(k in items, f'profiles/{pid}.csv line {i}: {k} is not on the menu')
             need(k not in pseen, f'profiles/{pid}.csv line {i}: duplicate'); pseen.add(k); in_any.add(k)
+            need((r.get('suggested') or '') in SUGGESTED, f"profiles/{pid}.csv line {i}: suggested {r.get('suggested')!r} must be blank or one of {sorted(SUGGESTED - {''})}")
     for pid in ids:
         need(pid in t['__profiles'], f'profiles.csv lists {pid!r} but profiles/{pid}.csv is missing')
     for k in sorted(items - in_any):
@@ -107,6 +111,7 @@ def check(t, trust):
         need(r['medicine_id'] in meds, f"formulary.csv line {i}: unknown medicine {r['medicine_id']!r}")
         need(not r['route'] or r['route'] in routes, f"formulary.csv line {i}: unknown route {r['route']!r}")
         need(r['status'].upper() in {'', 'Y', 'N', 'R'}, f"formulary.csv line {i}: status must be Y, N, R or blank")
+        need(not r.get('url') or r['url'].startswith('https://'), f"formulary.csv line {i}: url must start with https://")
     fid = {r['key']: r['value'] for r in t['trust.csv']}.get('formulary', '')
     if fid:
         listed = {r['medicine_id'] for r in t['formulary.csv']}
@@ -118,6 +123,20 @@ def check(t, trust):
 
 
 DMD_MAX_AGE, LEGAL_MAX_AGE = 90, 365  # days
+
+
+def ai_section(rows):
+    if not rows:
+        return ''
+    n = lambda k: sum(r['source_region'] == k for r in rows)
+    return f"""<h2 id="ai">AI summaries</h2>
+<p>{len(rows)} medicines have a short summary written by an AI model, mostly on how the medicine works. <b>No clinician has checked them.</b> They are not part of a scope, its link or its fingerprint. Each one says where it came from:</p>
+<ul>
+<li><b>{n('EU')} from EU product information</b> (European Medicines Agency) and <b>{n('US')} from US product information</b> (FDA labels). The AI was given the manufacturer's text and wrote a line in its own words; a second AI checked all but one of the full set against that text. Each links to its source. EU and US information can differ from the UK's, so check the SPC.</li>
+<li><b>{n('')} from the AI model's general knowledge</b>, with no source. They say so, and there is nothing to check them against.</li>
+</ul>
+
+"""
 
 
 def staleness(t, today=None):
@@ -156,7 +175,27 @@ MODES = [('build', 'Build'), ('check', 'Check'), ('document', 'Document')]
 CLOSE_MENU = "document.addEventListener('click',e=>{const m=document.getElementById('more');if(m&&!e.target.closest('#more'))m.open=false});"
 
 
-THEME = '#005eb8'  # the header colour too, so it runs on from the browser's toolbar
+THEME, THEME_DARK = '#f6f2ea', '#171614'  # the page's paper, light and dark, so the browser's toolbar runs on into it
+
+# Casebook's type (SIL Open Font Licence, see src/fonts/): embedded, so the page stays one file and makes no requests.
+# Latin subsets only; anything else falls back to the system font.
+FONTS = [('Atkinson Hyperlegible Next', 400, 'normal', 'atkinson-hyperlegible-next-latin-400-normal'),
+         ('Atkinson Hyperlegible Next', 400, 'italic', 'atkinson-hyperlegible-next-latin-400-italic'),
+         ('Atkinson Hyperlegible Next', 700, 'normal', 'atkinson-hyperlegible-next-latin-700-normal'),
+         ('Source Serif 4', 400, 'normal', 'source-serif-4-latin-400-normal'),
+         ('Source Serif 4', 600, 'normal', 'source-serif-4-latin-600-normal'),
+         ('Atkinson Hyperlegible Mono', 400, 'normal', 'atkinson-hyperlegible-mono-latin-400-normal')]
+def page_css():
+    faces = ''.join(f"@font-face{{font-family:'{fam}';font-style:{style};font-weight:{w};font-display:swap;"
+                    f"src:url(data:font/woff2;base64,{base64.b64encode((ROOT / 'src' / 'fonts' / (f + '.woff2')).read_bytes()).decode()}) format('woff2')}}\n"
+                    for fam, w, style, f in FONTS)
+    return faces + (ROOT / 'src' / 'style.css').read_text(encoding='utf-8')
+
+# The Scope Builder mark, Casebook's sibling: a page (the agreed scope) with a tick, drawn on Casebook's grid and
+# strokes. Inline, so it takes the theme's colours (.logo rules in style.css); src/icons/icon.svg draws the same paths.
+LOGO = ('<svg class="logo" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
+        '<path class="logo__page" d="M7 4 H19 L25 10 V28 H7 Z"/><path class="logo__fold" d="M19 4 V10 H25"/>'
+        '<path class="logo__tick" d="M10.5 18.5 L14.5 22.5 L21.5 14.5"/></svg>')
 REPO = 'https://github.com/transilluminate/scope-builder'
 
 
@@ -168,8 +207,22 @@ def head_links(icons, manifest=''):
             f'<link rel="icon" type="image/svg+xml" href="{data}">'
             f'<link rel="apple-touch-icon" href="{icons}apple-touch-icon.png">'
             + (f'<link rel="manifest" href="{manifest}">' if manifest else '')
-            + f'<meta name="theme-color" content="{THEME}">')
+            + f'<meta name="theme-color" content="{THEME}" media="(prefers-color-scheme: light)">'
+            + f'<meta name="theme-color" content="{THEME_DARK}" media="(prefers-color-scheme: dark)">')
 
+
+# Content-Security-Policy, as a meta tag so it travels with the file (emailed, saved, on a shared drive; GitHub
+# Pages can't send headers). Only the page's own inline scripts run, named by their SHA-256; anything injected
+# into the page is refused. It does not prove a file is genuine: whoever edits a script can edit its hash too.
+SCRIPT_RE = re.compile(r'<script(?![^>]*\btype="application/json")[^>]*>(.*?)</script>', re.S)
+def with_csp(page_html):
+    hashes = ' '.join(f"'sha256-{base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()}'"
+                      for m in SCRIPT_RE.finditer(page_html))
+    policy = (f"default-src 'none'; script-src {hashes or chr(39) + 'none' + chr(39)}; style-src 'unsafe-inline'; font-src data:; "
+              "img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'")
+    tag = f'<meta http-equiv="Content-Security-Policy" content="{policy}">'
+    assert page_html.count('<meta charset="utf-8">') == 1, 'page needs exactly one charset meta'
+    return page_html.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + tag, 1)
 
 def page(title, body, css, current, trust_short, script=''):
     """An information page, with the builder's header: the three modes take you back to your scope, as you left it."""
@@ -178,7 +231,7 @@ def page(title, body, css, current, trust_short, script=''):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · Prescribing Scope Builder</title>{head_links('../icons/', 'manifest.webmanifest')}<style>{css}</style></head>
-<body><header class="appbar"><div class="in"><a class="brand" href="index.html"><img src="../icons/icon.svg" alt="" width="28" height="28">Prescribing Scope Builder<span>{esc(trust_short)}</span></a>
+<body><header class="appbar"><div class="in"><a class="brand" href="index.html">{LOGO}Prescribing Scope Builder<span>{esc(trust_short)}</span></a>
 <nav class="modes" aria-label="Your scope">{modes}</nav><details class="more" id="more"><summary>Menu</summary><div class="menu">{menu}</div></details></div></header>
 <main class="wrap prose">{body}</main><script>{CLOSE_MENU}{script}</script></body></html>
 """
@@ -220,7 +273,8 @@ def about_body(t, built):
 <div class="card notice"><h3>This is a mapping tool, not a prescribing guide</h3>
 <ul>
 <li><b>This is a proof of concept, for demonstration only.</b> The menu and profiles are rough drafts made for the demo and have not been clinically reviewed, and no Trust has adopted it. Do not use a scope made with it to prescribe.</li>
-<li>It shows <b>no doses</b> and gives <b>no clinical guidance</b>. Always use the BNF, the SPC and local guidelines.</li>
+<li>It shows <b>no doses</b> and gives <b>no clinical guidance</b>. Always check the BNF, the SPC and local guidelines. (<a href="#bnf">Why there's no link to the BNF</a>)</li>
+{'<li>The <b>AI summaries</b> are background to help you recognise a medicine. No clinician has checked them, so do not use them for clinical decisions. (<a href="#ai">How they were made</a>)</li>' if t.get('one_liners') else ''}
 <li>It <b>does not grant prescribing authority</b>. A scope of practice is agreed with your clinical supervisor or designated prescribing practitioner and your non-medical prescribing lead, under Trust policy.</li>
 <li>The legal check covers <b>controlled drugs by profession</b> (Misuse of Drugs Regulations 2001). Other legal points, such as unlicensed medicines and profession-specific scope, are shown as information. See <a href="legal.html">Legal basis</a>.</li>
 <li>Your own competence, local governance and the formulary remain your responsibility.</li>
@@ -228,13 +282,19 @@ def about_body(t, built):
 </ul></div>
 
 <h2>Privacy</h2>
-<p>The builder runs entirely in your browser. Nothing you enter is sent anywhere. Your draft and your details are kept in this browser's storage on your device as you go, so a refresh or a visit to another page loses nothing; <b>Menu → Start over</b> discards the draft and <b>Forget my details</b> clears your details. <b>Menu → Save to a file</b> downloads everything to your own device, to open later or elsewhere. If you choose <b>Keep on this device</b> for a finished scope, its link is kept too, so the page can open straight to it from your home screen; <b>Remove from this device</b> deletes it. Formulary badges link to the formulary's own website, and SPC links open emc's search for that medicine's name.</p>
+<p>The builder runs entirely in your browser. Nothing you enter is sent anywhere. Your draft and your details are kept in this browser's storage on your device as you go, so a refresh or a visit to another page loses nothing; <b>Menu → Start over</b> discards the draft and <b>Forget my details</b> clears your details. <b>Menu → Save to a file</b> downloads everything to your own device, to open later or elsewhere. If you choose <b>Keep on this device</b> for a finished scope, its link is kept too, so the page can open straight to it from your home screen; <b>Remove from this device</b> deletes it. Formulary badges link to the formulary's own website, and SPC links open emc's search for that medicine's name. AI summaries link to the EMA or DailyMed page they were written from.</p>
+
+{ai_section(t.get('one_liners'))}<h2 id="bnf">Why there's no link to the BNF</h2>
+<p>Check the BNF as you normally would. The builder names it but doesn't link to it, and doesn't arrange medicines by its chapters.</p>
+<p>In December 2026 we asked Pharmaceutical Press, which publishes the BNF, for permission to link to BNF pages. They told us that the BNF's licence gives no permission to link to it, whether from inside the NHS or outside, so linking needs a licence. The way the BNF's chapters are ordered and structured is also their intellectual property, so arranging medicines by those chapters needs a second licence. Each licence normally costs £15,450 a year, £30,900 for both, before any NHS discount. We have neither, so we do neither.</p>
+<p>For comparison: the BNF website's <code>robots.txt</code> file names a sitemap (<code>bnf.nice.org.uk/sitemap/sitemap-index.xml</code>). A sitemap is how a website tells search engines which of its pages to crawl and index, so that search results can link to them. The BNF's sitemap lists the site's pages, including each drug's own page, and marks them as changing daily (checked 27 December 2026).</p>
+<p>The SPC links go to the <a href="https://www.medicines.org.uk/emc">electronic medicines compendium</a> (emc), whose publisher, Datapharm, gave permission for them.</p>
 
 <h2>How it works</h2>
 <ol>
 <li><b>Professional background</b> sets the legal rules. Anything your profession cannot legally prescribe is greyed out, with the regulation.</li>
 <li><b>Profiles</b> are agreed sets of medicines for a role or area, such as Core, ED general or ED Resus. Pick any combination, or All medicines.</li>
-<li><b>Decide on each medicine by route</b>: include, include with restriction, continuation only, specialist advice only, emergency use only, developmental, or exclude.</li>
+<li><b>Decide on each medicine by route</b>: include, include with restriction, continuation only, specialist advice only, exceptional circumstances only, developmental, or exclude.</li>
 <li><b>Scope document</b> gathers your decisions into a document to print and sign, with a development plan.</li>
 <li><b>Scope link and fingerprint.</b> In <i>Check</i>, <i>Copy link</i> gives a link that opens the scope read-only, with a <i>Can I prescribe…?</i> search. The scope travels in the part of the link after <code>#</code>, which browsers never send to a server. The link also records the Trust and data versions it was made with, for context.</li>
 </ol>
@@ -433,7 +493,7 @@ def landing(css):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prescribing Scope Builder</title>{head_links('icons/')}<style>{css}</style></head>
-<body><header class="appbar"><div class="in"><a class="brand" href="index.html"><img src="icons/icon.svg" alt="" width="28" height="28">Prescribing Scope Builder</a></div></header>
+<body><header class="appbar"><div class="in"><a class="brand" href="index.html">{LOGO}Prescribing Scope Builder</a></div></header>
 <main class="wrap prose" style="max-width:1160px">
 <h1>Choose your Trust</h1>
 <p class="muted">Build a non-medical prescribing scope of practice from the law, your Trust's formulary and agreed profiles. Each Trust keeps its own menu and profiles; the legal rules and medicine codes are shared.</p>
@@ -449,6 +509,20 @@ q.oninput = () => {{ const v = q.value.trim().toLowerCase(); let n = 0;
   document.getElementById('tnone').hidden = n > 0; }};
 </script></body></html>
 """
+
+
+def one_liner_errors(rows, meds):
+    """A published summary must link to its EU or US source, or say that it has none."""
+    errs, seen = [], set()
+    for i, r in enumerate(rows, 2):
+        sourced = r['source_url'].startswith('https://') and r['source_region'] in ('EU', 'US') and r['source_credit']
+        unsourced = r['status'] == 'ai-unsourced' and not r['source_url'] and 'No source' in r['source_credit']
+        for ok, why in ((r['medicine_id'] in meds, 'unknown medicine'), (r['medicine_id'] not in seen, 'duplicate medicine'),
+                        (r['one_liner'].strip(), 'empty text'), (sourced or unsourced, 'needs a source link, region and credit, or the no-source label')):
+            if not ok:
+                errs.append(f"one_liners.csv line {i} ({r['medicine_id']}): {why}")
+        seen.add(r['medicine_id'])
+    return errs
 
 
 def build(trust):
@@ -486,32 +560,57 @@ def build(trust):
     if errs:
         print('\n'.join(errs), file=sys.stderr)
         return False
+    # AI-written summaries. Published pages take only data/one_liners.csv (see tools/publish_one_liners.py);
+    # SCOPE_ONELINERS swaps in a full export for a local build. Display only: not part of the scope, link or fingerprint.
+    ol = os.environ.get('SCOPE_ONELINERS')
+    if ol and not DIST.is_relative_to(ROOT / 'local'):  # a stray export in the shell must not publish them
+        print('SCOPE_ONELINERS ignored: it only applies to a local build (SCOPE_DIST under local/)', file=sys.stderr); ol = ''
+    tables['one_liners'] = []
+    if not ol and (DATA / 'one_liners.csv').exists():
+        ol = DATA / 'one_liners.csv'
+        tables['one_liners'] = read(ol)[1]
+        bad = one_liner_errors(tables['one_liners'], {m['medicine_id'] for m in tables['medicines.csv']})
+        if bad:
+            print('\n'.join(bad), file=sys.stderr)
+            return False
+    if ol and Path(ol).exists():
+        meds = {m['medicine_id'] for m in tables['medicines.csv']}
+        by_vtm = {m['dmd_vtm']: m['medicine_id'] for m in tables['medicines.csv'] if m.get('dmd_vtm')}
+        raw['__oneliners'] = {}
+        for r in read(Path(ol))[1]:  # match on our id, else on the dm+d VTM (the drafts may use another id)
+            mid = r['medicine_id'] if r['medicine_id'] in meds else by_vtm.get(r.get('dmd_vtm', ''))
+            if mid and r.get('one_liner', '').strip() and (mid == r['medicine_id'] or mid not in raw['__oneliners']):
+                url = (r.get('source_url') or '').strip()
+                raw['__oneliners'][mid] = {'text': r['one_liner'], 'status': r.get('status', ''), 'sources': r.get('sources', ''),
+                                           # a line rewritten from the manufacturer's EU or US product information links to it
+                                           'url': url if url.startswith('https://') else '', 'region': (r.get('source_region') or '').strip(),
+                                           'credit': (r.get('source_credit') or '').strip()}
     raw['__trust'] = trust
     raw['__commit'] = git_commit()
     built = raw['__built'] = datetime.date.today().isoformat()
-    css = (ROOT / 'src' / 'style.css').read_text(encoding='utf-8')
+    css = page_css()
     short = {r['key']: r['value'] for r in tables['trust.csv']}.get('trust_short', '')
-    payload = json.dumps(raw, ensure_ascii=False).replace('</', '<\\/')
+    payload = json.dumps(raw, ensure_ascii=False).replace('<', '\\u003c')
     out = DIST / trust
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'index.html').write_text((ROOT / 'src' / 'template.html').read_text(encoding='utf-8')
-                                    .replace('<!--__HEAD__-->', head_links('../icons/', 'manifest.webmanifest'))
-                                    .replace('/*__CSS__*/', css).replace('/*__DATA__*/', payload), encoding='utf-8')
+    (out / 'index.html').write_text(with_csp((ROOT / 'src' / 'template.html').read_text(encoding='utf-8')
+                                    .replace('<!--__HEAD__-->', head_links('../icons/', 'manifest.webmanifest')).replace('<!--__LOGO__-->', LOGO)
+                                    .replace('/*__CSS__*/', css).replace('/*__DATA__*/', payload)), encoding='utf-8')
     # installable: "Add to Home Screen" opens this Trust's builder full screen, with its own icon
     icon = lambda name, n, purpose: {'src': f'../icons/{name}-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png', 'purpose': purpose}
     (out / 'manifest.webmanifest').write_text(json.dumps({
         'name': f'Prescribing scope ({short or trust})', 'short_name': f'{short} scope'.strip() if len(f'{short} scope') <= 12 else 'Scope',
         'description': 'Build, carry and check a non-medical prescribing scope of practice.',
         'id': './', 'start_url': './', 'scope': './', 'display': 'standalone',
-        'background_color': '#f2f4f7', 'theme_color': THEME,
+        'background_color': THEME, 'theme_color': THEME,
         'icons': [icon('icon', 192, 'any'), icon('icon', 512, 'any'), icon('maskable', 192, 'maskable'), icon('maskable', 512, 'maskable')]}, indent=1), encoding='utf-8')
-    (out / 'about.html').write_text(page('About & disclaimer', about_body(tables, built), css, 'about.html', short), encoding='utf-8')
-    (out / 'legal.html').write_text(page('Legal basis', legal_body(tables), css, 'legal.html', short), encoding='utf-8')
+    (out / 'about.html').write_text(with_csp(page('About & disclaimer', about_body(tables, built), css, 'about.html', short)), encoding='utf-8')
+    (out / 'legal.html').write_text(with_csp(page('Legal basis', legal_body(tables), css, 'legal.html', short)), encoding='utf-8')
     template = (ROOT / 'src' / 'template.html').read_text(encoding='utf-8')
     crypto = template[template.index('// crypto:begin'):template.index('// crypto:end') + len('// crypto:end')]
-    script = ('const SAMPLE = ' + json.dumps(fingerprint_sample(tables), ensure_ascii=False).replace('</', '<\\/') + ';\n'
+    script = ('const SAMPLE = ' + json.dumps(fingerprint_sample(tables), ensure_ascii=False).replace('<', '\\u003c') + ';\n'
               + crypto + '\n' + (ROOT / 'src' / 'fingerprint.js').read_text(encoding='utf-8'))
-    (out / 'fingerprint.html').write_text(page('Scope fingerprints', fingerprint_body(), css, 'fingerprint.html', short, script), encoding='utf-8')
+    (out / 'fingerprint.html').write_text(with_csp(page('Scope fingerprints', fingerprint_body(), css, 'fingerprint.html', short, script)), encoding='utf-8')
     T = {r['key']: r['value'] for r in tables['trust.csv']}
     MANIFEST.append({'id': trust, 'name': T.get('trust_name', trust), 'short': short, 'region': T.get('region', ''),
                      'formulary': T.get('formulary_name', ''), 'formulary_id': T.get('formulary', ''), 'formulary_full': T.get('formulary_source', ''), 'formulary_imported': T.get('formulary_imported', ''),
@@ -525,8 +624,8 @@ if __name__ == '__main__':
     trusts = sys.argv[1:] or sorted(p.name for p in (DATA / 'trusts').iterdir() if p.is_dir())
     ok = all([build(t) for t in trusts])
     # site root for GitHub Pages: a searchable Trust picker plus a machine-readable manifest
-    css = (ROOT / 'src' / 'style.css').read_text(encoding='utf-8')
-    (DIST / 'index.html').write_text(landing(css), encoding='utf-8')
+    css = page_css()
+    (DIST / 'index.html').write_text(with_csp(landing(css)), encoding='utf-8')
     icons = DIST / 'icons'
     icons.mkdir(parents=True, exist_ok=True)
     for f in (ROOT / 'src' / 'icons').iterdir():
