@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Download the latest dm+d release (and its supplementary file, used for BNF codes) from NHS TRUD.
+"""Download the latest dm+d release from NHS TRUD.
 
-Needs a TRUD account subscribed to items 24 (NHSBSA dm+d) and 25 (NHSBSA dm+d supplementary).
+Needs a TRUD account subscribed to item 24 (NHSBSA dm+d).
 Give the API key in an environment variable or a file; it is never written anywhere:
 
     TRUD_API_KEY=... python3 tools/fetch_dmd.py
@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / '.cache' / 'dmd'
-ITEMS = {24: 'dmd', 25: 'dmdbonus'}
+ITEMS = {24: 'dmd'}
 UA = {'User-Agent': 'scope-builder/0.1 (dm+d download)'}
 
 
@@ -29,7 +29,7 @@ def get(url, key):
 
 
 def unzip_all(data, dest):
-    """Unpack a zip, including zips nested inside it (the bonus file has these)."""
+    """Unpack a zip, including zips nested inside it."""
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         for name in z.namelist():
             if name.endswith('/'):

@@ -7,8 +7,7 @@ For each medicine in data/medicines.csv it:
   - finds the dm+d VTM (virtual therapeutic moiety: the drug itself, e.g. "Morphine").
     An existing dmd_vtm value is kept, so a human can fix a mapping once and it sticks.
     A VTM that dm+d has since replaced is updated to its successor.
-  - records the most common BNF section across that VTM's products (VMPs). ATC codes are not
-    imported: the builder does not need them, and they carry the WHO's own copyright terms.
+  - imports no drug classification (no BNF or ATC codes): the builder groups medicines by its own menu.
   - writes data/dmd/medicine_routes.csv: for each medicine and route, how many dm+d
     products exist and which controlled-drug schedules they carry (e.g. morphine oral: 2 and 5).
   - writes data/dmd/dmd_release.csv with the release used.
@@ -65,7 +64,7 @@ def one(folder, pattern):
 
 
 def main():
-    dmd, bonus = release_dir('nhsbsa_dmd'), release_dir('nhsbsa_dmdbonus')
+    dmd = release_dir('nhsbsa_dmd')
     rel = json.loads((dmd / '.complete').read_text())
 
     vtms, successor, previous = {}, {}, {}
@@ -87,9 +86,6 @@ def main():
     for r in root.find('DRUG_ROUTE'):
         vmp_routes[r.findtext('VPID')].add(r.findtext('ROUTECD'))
     vmp_cd = {c.findtext('VPID'): CD_CATEGORY.get(c.findtext('CATCD'), '') for c in root.find('CONTROL_DRUG_INFO')}
-    vmp_codes = {}
-    for v in one(bonus, 'f_bnf1_*.xml').find('VMPS'):
-        vmp_codes[v.findtext('VPID')] = v.findtext('BNF') or ''
 
     by_vtm = collections.defaultdict(list)
     for vpid, vid in vmp_vtm.items():
@@ -98,7 +94,7 @@ def main():
     routes = list(csv.DictReader(open(DATA / 'legal' / 'routes.csv', encoding='utf-8-sig')))
     meds_path = DATA / 'medicines.csv'
     meds = list(csv.DictReader(open(meds_path, encoding='utf-8-sig')))
-    fields = ['medicine_id', 'name', 'cd_schedule', 'cd_ingredient', 'dmd_vtm', 'dmd_vtm_prev', 'dmd_name', 'bnf', 'note']
+    fields = ['medicine_id', 'name', 'cd_schedule', 'cd_ingredient', 'dmd_vtm', 'dmd_vtm_prev', 'dmd_name', 'note']
 
     out_routes, missing, moved = [], [], []
     for m in meds:
@@ -119,8 +115,6 @@ def main():
         # earlier codes for the same drug, so scope links made before a dm+d re-coding still resolve
         m['dmd_vtm_prev'] = ' '.join(sorted({previous[v] for v in vids if v in previous} | set(m.get('dmd_vtm_prev', '').split())))
         vpids = [p for v in vids for p in by_vtm.get(v, [])]
-        bnfs = collections.Counter(vmp_codes[p][:6] for p in vpids if vmp_codes.get(p))
-        m['bnf'] = '.'.join(re.findall('..', bnfs.most_common(1)[0][0])) if bnfs else ''
         for r in routes:
             codes = set(r['dmd_routes'].split())
             hits = [p for p in vpids if vmp_routes[p] & codes]

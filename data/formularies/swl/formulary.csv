@@ -1,332 +1,332 @@
-medicine_id,route,status,bnf_chapter,note,url
-acetazolamide,,Y,4 Central nervous system,SWL: Acetazolamide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E06&SubSectionID=E100
-acetylcysteine,,Y,3 Respiratory system,SWL: Acetylcysteine; Acetylcysteine 5%; Acetylcysteine 5% & 10% (preservative free),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E08%2E01&SubSectionID=A100
-aciclovir,,Y,5 Infections,SWL: Aciclovir,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E10%2E03&SubSectionID=A100
-activated_charcoal,,Y,18 Emergency Treatment of Poisoning,"SWL: Activated charcoal Granules, oral suspension",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B160
-adenosine,,Y,2 Cardiovascular system,SWL: Adenosine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E03%2E02&SubSectionID=B100
-adrenaline,,Y,3 Respiratory system,"SWL: Adrenaline; Adrenaline / Epinephrine 1 in 10,000 (dilute); Adrenaline / epinephrine 1 in 1,000; Adrenaline / epinephrine IM for self-administration",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E05&SubSectionID=A100
-alginate_preparation,,Y,1 Gastro-intestinal system,SWL: Alginate raft-forming; Gaviscon advance; Gaviscon infant,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E01%2E02&SubSectionID=B100
-alteplase,,Y,2 Cardiovascular system,SWL: Alteplase; Alteplase [restricted]; Alteplase intravitreal injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E99%2E99%2E99&SubSectionID=D100
-amiodarone,,Y,2 Cardiovascular system,SWL: Amiodarone,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E03%2E02&SubSectionID=C100
-amoxicillin,,Y,5 Infections,SWL: Amoxicillin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E01%2E03&SubSectionID=A100
-andexanet_alfa,,Y,2 Cardiovascular system,SWL: Andexanet alfa,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08&SubSectionID=A100
-apixaban,,Y,2 Cardiovascular system,SWL: Apixaban,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E02&SubSectionID=A100
-aspirin,,Y,2 Cardiovascular system,SWL: Aspirin; Aspirin (antiplatelet),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E01&SubSectionID=B100
-atropine,,Y,15 Anaesthesia,SWL: Atropine 600mcg/ml; Atropine sulphate; Atropine sulphate injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E05&SubSectionID=B100
-benzydamine,,Y,"12 Ear, nose and oropharynx",SWL: Benzydamine 0.15% oral rinse & spray,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E03%2E01&SubSectionID=A100
-benzylpenicillin,,Y,5 Infections,SWL: Benzylpenicillin; Benzylpenicillin 0.3%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-bisoprolol,,Y,2 Cardiovascular system,SWL: Bisoprolol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E04&SubSectionID=A100
-bupivacaine,,,,Not found in the imported formulary reports (18 chapters),
-calcium_carbonate,,Y,9 Nutrition and blood,SWL: Calcium Carbonate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E05%2E02%2E02&SubSectionID=A100
-calcium_gluconate,,Y,18 Emergency Treatment of Poisoning,SWL: Calcium gluconate; Calcium gluconate 10%; Calcium gluconate gel,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
-cefalexin,,Y,5 Infections,SWL: Cefalexin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E02%2E01&SubSectionID=A100
-ceftriaxone,,Y,5 Infections,SWL: Ceftriaxone,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E02%2E01&SubSectionID=A100
-cefuroxime,,Y,5 Infections,SWL: Cefuroxime; Cefuroxime 5% preservative free eye drops; Cefuroxime intracameral injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-cetirizine,,Y,3 Respiratory system,SWL: Cetirizine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E04%2E01&SubSectionID=B100
-chloramphenicol,,Y,11 Eye,SWL: Chloramphenicol; Chloramphenicol (systemic),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-chlordiazepoxide,,Y,4 Central nervous system,SWL: Chlordiazepoxide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E01%2E02&SubSectionID=B100
-chlorphenamine,,Y,3 Respiratory system,SWL: Chlorphenamine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E04%2E01&SubSectionID=C100
-ciprofloxacin,,Y,5 Infections,SWL: Ciprofloxacin; Ciprofloxacin 0.3% eye drops; Ciprofloxacin 2mg/ml ear drops,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-clarithromycin,,Y,5 Infections,SWL: Clarithromycin; Clarithromycin (acne),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E06%2E02&SubSectionID=B100
-clindamycin,,Y,5 Infections,SWL: Clindamycin; Clindamycin 1%; Clindamycin 2%; Clindamycin/ tretinoin gel,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E06%2E01&SubSectionID=C100
-clopidogrel,,Y,2 Cardiovascular system,SWL: Clopidogrel,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E09&SubSectionID=A100
-clotrimazole,,Y,13 Skin,SWL: Clotrimazole; Clotrimazole 1%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E01%2E01&SubSectionID=D100
-co_amoxiclav,,Y,5 Infections,SWL: Co-Amoxiclav,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E01%2E03&SubSectionID=A100
-co_codamol,,Y,4 Central nervous system,SWL: Paracetamol and codeine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E01&SubSectionID=B100
-codeine_phosphate,,Y,4 Central nervous system,SWL: Codeine; Codeine Phosphate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E04%2E02&SubSectionID=A100
-colchicine,,Y,10 Musculoskeletal and joint diseases,SWL: Colchicine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E04&SubSectionID=B100
-crystalloid_fluids,,,,Not found in the imported formulary reports (18 chapters),
-cyclizine,,Y,4 Central nervous system,SWL: Cyclizine; Cyclizine (Palliative care use),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=I100
-cyclopentolate,,R,11 Eye,SWL: Cyclopentolate Hydrochloride [restricted],https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E05&SubSectionID=B100
-dalteparin,,Y,2 Cardiovascular system,SWL: Dalteparin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E01&SubSectionID=C100
-dexamethasone,,Y,6 Endocrine system,SWL: Dexamethasone; Dexamethasone 0.05% with framycetin 0.5% and gramicidin 0.005%; Dexamethasone 0.1% with neomycin 3250 units/ml and glacial acetic acid 2% ear spray; Dexamethasone 1mg/ml with ciprofloxacin 3mg/ml ear drops (+4 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E02%2E02&SubSectionID=A100
-diazepam,,Y,4 Central nervous system,SWL: Diazepam; Diazepam injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04%2E01&SubSectionID=A100
-diclofenac,,Y,10 Musculoskeletal and joint diseases,SWL: Diclofenac; Diclofenac 3%; Diclofenac Sodium 0.1% (preservative free),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E01&SubSectionID=A100
-digoxin,,Y,2 Cardiovascular system,SWL: Digoxin; Digoxin specific antibody fragments; Digoxin specific antibody fragments Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
-digoxin_antibody,,Y,2 Cardiovascular system,SWL: Digoxin specific antibody fragments; Digoxin specific antibody fragments Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
-dihydrocodeine,,Y,4 Central nervous system,SWL: Dihydrocodeine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E02&SubSectionID=A100
-doxycycline,,Y,5 Infections,SWL: Doxycycline; Doxycycline (acne); Doxycycline (malaria prophylaxis); Doxycycline (malaria treatment),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E06%2E02&SubSectionID=B100
-ear_drops_antimicrobial_steroid,,Y,"12 Ear, nose and oropharynx",SWL: Dexamethasone 0.05% with framycetin 0.5% and gramicidin 0.005%; Dexamethasone 1mg/ml with ciprofloxacin 3mg/ml ear drops,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E01%2E01&SubSectionID=C100
-entonox,,Y,15 Anaesthesia,SWL: Nitrous oxide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E02&SubSectionID=A100
-fentanyl,,Y,4 Central nervous system,SWL: Fentanyl (analgesia); Fentanyl (non malignant pain); Fentanyl (palliative care); Fentanyl Immediate Release (Palliative Care) (+2 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04%2E03&SubSectionID=A100
-ferric_carboxymaltose,,R,9 Nutrition and blood,SWL: Ferric Carboxymaltose [restricted],https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E01%2E01%2E02&SubSectionID=A100
-ferrous_sulfate,,Y,9 Nutrition and blood,SWL: Ferrous Sulfate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E01%2E01%2E01&SubSectionID=A100
-flucloxacillin,,Y,5 Infections,SWL: Flucloxacillin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E01%2E02&SubSectionID=A100
-fluconazole,,Y,5 Infections,SWL: Fluconazole,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E02&SubSectionID=A100
-fluorescein,,Y,11 Eye,SWL: Fluorescein Sodium; Fluorescein Sodium [restricted],https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E08%2E02&SubSectionID=B100
-folic_acid,,Y,9 Nutrition and blood,SWL: Folic Acid,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E01%2E02&SubSectionID=A100
-fomepizole,,Y,18 Emergency Treatment of Poisoning,SWL: Fomepizole,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B200
-fondaparinux,,Y,2 Cardiovascular system,SWL: Fondaparinux,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E01&SubSectionID=H100
-furosemide,,Y,2 Cardiovascular system,SWL: Furosemide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E02%2E02&SubSectionID=A100
-fusidic_acid,,Y,13 Skin,SWL: Fusidic Acid 1% viscous eye drops; Fusidic acid (sodium fusidate) 2%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-gentamicin,,Y,5 Infections,SWL: Gentamicin; Gentamicin 0.3%; Gentamicin 0.3% eye drops; Gentamicin 1.5% eye drops (+1 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-glucagon,,Y,6 Endocrine system,SWL: Glucagon; Glucagon Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
-glucose,,Y,6 Endocrine system,SWL: Glucose,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E01%2E04&SubSectionID=A100
-glyceryl_trinitrate,,Y,2 Cardiovascular system,SWL: Glyceryl Trinitrate; Glyceryl Trinitrate 0.4% rectal ointment,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E07%2E04&SubSectionID=A100
-glycopyrronium,,Y,15 Anaesthesia,SWL: Glycopyrronium; Glycopyrronium Bromide; Glycopyrronium bromide; Glycopyrronium injection (palliative care use) (+1 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E02&SubSectionID=B100
-haloperidol,,Y,4 Central nervous system,SWL: Haloperidol; Haloperidol [restricted]; Haloperidol decanoate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02%2E01&SubSectionID=A100
-hepatitis_b_immunoglobulin,,Y,14 Immunological products and vaccines,SWL: Hepatitis B immunoglobulin (solution for infusion); Hepatitis B immunoglobulin (vaccine),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=14&SubSectionRef=14%2E05%2E02&SubSectionID=A100
-hepatitis_b_vaccine,,Y,14 Immunological products and vaccines,SWL: Hepatitis B vaccine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=14&SubSectionRef=14%2E04&SubSectionID=A100
-hiv_post_exposure_prophylaxis,,Y,5 Infections,SWL: Raltegravir,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E03%2E01&SubSectionID=D100
-human_tetanus_immunoglobulin,,Y,14 Immunological products and vaccines,SWL: Tetanus Immunoglobulin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=14&SubSectionRef=14%2E05%2E02&SubSectionID=A100
-hydrocortisone,,Y,6 Endocrine system,SWL: Hydrocortisone; Hydrocortisone 0.25% Crotamiton 10%; Hydrocortisone 0.5% & 1%; Hydrocortisone 1% and oxytetracycline 3% (+12 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E02%2E02&SubSectionID=A100
-hydroxocobalamin,,Y,9 Nutrition and blood,SWL: Hydroxocobalamin; Hydroxocobalamin Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B340
-hyoscine_butylbromide,,Y,1 Gastro-intestinal system,SWL: Hyoscine Butylbromide; Hyoscine butylbromide (Palliative care use); Hyoscine butylbromide injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E02&SubSectionID=B100
-ibuprofen,,Y,10 Musculoskeletal and joint diseases,SWL: Ibuprofen; Ibuprofen 5% gel,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E01&SubSectionID=A100
-idarucizumab,,Y,18 Emergency Treatment of Poisoning,SWL: Idarucizumab Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
-insulin_soluble,,Y,6 Endocrine system,SWL: Insulin soluble (Actrapid®); Insulin soluble (Humulin S®),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E01%2E01%2E01&SubSectionID=A100
-ipratropium_bromide,,Y,3 Respiratory system,SWL: Ipratropium Bromide 21 micrograms per metered dose; Ipratropium bromide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E02%2E02&SubSectionID=C100
-ketamine,,Y,15 Anaesthesia,SWL: Ketamine injection; Ketamine oral solution,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E01&SubSectionID=C100
-labetalol,,Y,2 Cardiovascular system,SWL: Labetalol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E04&SubSectionID=A100
-lansoprazole,,Y,1 Gastro-intestinal system,SWL: Lansoprazole,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E03%2E05&SubSectionID=A100
-laxatives,,Y,1 Gastro-intestinal system,SWL: Bisacodyl; Docusate; Glycerol (Glycerin); Ispaghula Husk (+5 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E01&SubSectionID=A100
-levetiracetam,,Y,4 Central nervous system,SWL: Levetiracetam; Levetiracetam (palliative care),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E08%2E01&SubSectionID=G100
-levofloxacin,,Y,5 Infections,SWL: Levofloxacin; Levofloxacin 0.5% eyedrops,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-levomepromazine,,Y,4 Central nervous system,SWL: Levomepromazine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02%2E01&SubSectionID=A100
-levonorgestrel,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Levonorgestrel 1.5mg Tablets; Levonorgestrel 13.5mg; Levonorgestrel 19.5mg; Levonorgestrel 20mcg/24hrs (+1 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E04%2E01%2E02&SubSectionID=A100
-lidocaine,,Y,15 Anaesthesia,"SWL: Lidocaine 0.2% in 5% glucose; Lidocaine 0.5%, 1% & 2%; Lidocaine 1% & 2%; Lidocaine 10% spray (+10 more)",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E02&SubSectionID=D150
-lipid_emulsion,,Y,9 Nutrition and blood,SWL: Intralipid 20%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
-loperamide,,Y,1 Gastro-intestinal system,SWL: Loperamide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E04%2E02&SubSectionID=A100
-lorazepam,,Y,4 Central nervous system,SWL: Lorazepam,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04%2E01&SubSectionID=A100
-magnesium_sulfate,,Y,9 Nutrition and blood,SWL: Magnesium Sulphate 50%; Magnesium Sulphate Paste BP,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E10%2E05&SubSectionID=A100
-mannitol,,Y,2 Cardiovascular system,SWL: Mannitol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E02%2E05&SubSectionID=A100
-meropenem,,Y,5 Infections,SWL: Meropenem; Meropenem and Vaborbactam [restricted],https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E02%2E02&SubSectionID=A100
-metaraminol,,Y,2 Cardiovascular system,SWL: Metaraminol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E07%2E02&SubSectionID=A100
-methoxyflurane,,Y,15 Anaesthesia,SWL: Methoxyflurane (Penthrox),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E02&SubSectionID=A100
-metoclopramide,,Y,4 Central nervous system,SWL: Metoclopramide; Metoclopramide (Palliative Care Use),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=K100
-metoprolol,,Y,2 Cardiovascular system,SWL: Metoprolol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E04&SubSectionID=A100
-metronidazole,,Y,5 Infections,SWL: Metronidazole; Metronidazole gel; Metronidazole topical 0.75%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E10%2E01%2E02&SubSectionID=A100
-midazolam,,Y,4 Central nervous system,SWL: Midazolam; Midazolam (Palliative care use); Midazolam 5mg/ml oral liquid,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04%2E01&SubSectionID=A100
-morphine_sulfate,,Y,4 Central nervous system,SWL: Morphine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E02&SubSectionID=A100
-naloxone,,Y,18 Emergency Treatment of Poisoning,SWL: Naloxone Hydrochloride; Naloxone Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E07&SubSectionID=A100
-naproxen,,Y,10 Musculoskeletal and joint diseases,SWL: Naproxen,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E01&SubSectionID=A100
-naseptin,,Y,"12 Ear, nose and oropharynx",SWL: Chlorhexidine 0.1% and neomycin 0.5% nasal cream,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E02%2E03&SubSectionID=B100
-nicotine,,Y,4 Central nervous system,SWL: Nicotine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E10%2E02&SubSectionID=A100
-nitrofurantoin,,Y,5 Infections,SWL: Nitrofurantoin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E13&SubSectionID=A100
-noradrenaline,,Y,2 Cardiovascular system,SWL: Noradrenaline / Norepinephrine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E07%2E02&SubSectionID=A100
-olanzapine,,Y,4 Central nervous system,SWL: Olanzapine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02%2E01&SubSectionID=B100
-omeprazole,,Y,1 Gastro-intestinal system,SWL: Omeprazole; Omeprazole (IV); Omeprazole [restricted],https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E03%2E05&SubSectionID=A100
-ondansetron,,Y,4 Central nervous system,SWL: Ondansetron,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=L100
-oral_rehydration_salts,,Y,1 Gastro-intestinal system,SWL: Dioralyte ®; Dioralyte®; Oral Rehydration Salts,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E04&SubSectionID=A100
-oseltamivir,,Y,5 Infections,SWL: Oseltamivir,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E03%2E04&SubSectionID=A100
-oxycodone,,Y,4 Central nervous system,SWL: Oxycodone; Oxycodone Hydrochloride; Oxycodone Hydrochloride (Palliative care),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04%2E03&SubSectionID=A100
-oxygen,,,,Not found in the imported formulary reports (18 chapters),
-pabrinex,,Y,9 Nutrition and blood,SWL: Pabrinex intravenous high potency,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E06%2E02&SubSectionID=A100
-paracetamol,,Y,4 Central nervous system,SWL: Paracetamol; Paracetamol and codeine; Paracetamol and dihydrocodeine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E01&SubSectionID=B100
-phenobarbital,,Y,4 Central nervous system,SWL: Phenobarbital; Phenobarbital injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E08%2E01&SubSectionID=H100
-phenoxymethylpenicillin,,Y,5 Infections,SWL: Phenoxymethylpenicillin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E01%2E01&SubSectionID=A100
-phenytoin,,Y,4 Central nervous system,SWL: Phenytoin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E08%2E01&SubSectionID=P100
-phosphate_replacement,,Y,9 Nutrition and blood,SWL: Phosphate Polyfusor®; Phosphate supplement,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E05%2E02%2E01&SubSectionID=A100
-phytomenadione,,Y,9 Nutrition and blood,SWL: Phytomenadione,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
-pilocarpine,,Y,11 Eye,"SWL: Pilocarpine 1%,2%,4%; Pilocarpine 2% (preservative free); Pilocarpine 4% (preservative free); Pilocarpine hydrochloride",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E06&SubSectionID=F100
-piperacillin_tazobactam,,Y,5 Infections,SWL: Piperacillin and Tazobactam,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E01%2E04&SubSectionID=A100
-pivmecillinam,,Y,5 Infections,SWL: Pivmecillinam,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E01%2E05&SubSectionID=A100
-potassium_chloride,,Y,9 Nutrition and blood,SWL: Potassium Chloride,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E02%2E01%2E01&SubSectionID=A100
-prednisolone,,Y,6 Endocrine system,"SWL: Prednisolone; Prednisolone 0.01%, 0.03%; Prednisolone 0.5%, 1%; Prednisolone sodium phosphate 0.5%",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E05%2E02&SubSectionID=A100
-prochlorperazine,,Y,4 Central nervous system,SWL: Prochlorperazine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02%2E01&SubSectionID=A100
-promethazine,,Y,4 Central nervous system,SWL: Promethazine Hydrochloride,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=I100
-propofol,,Y,15 Anaesthesia,SWL: Propofol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E01&SubSectionID=A100
-prothrombin_complex_concentrate,,Y,2 Cardiovascular system,SWL: Prothrombin Complex Concentrate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E11&SubSectionID=B100
-proxymetacaine,,R,11 Eye,SWL: Proxymetacaine [restricted],https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E07&SubSectionID=A100
-rabies_immunoglobulin,,,,Not found in the imported formulary reports (18 chapters),
-rabies_vaccine,,Y,14 Immunological products and vaccines,SWL: Rabies vaccine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=14&SubSectionRef=14%2E04&SubSectionID=A100
-rivaroxaban,,Y,2 Cardiovascular system,SWL: Rivaroxaban,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E02&SubSectionID=A100
-salbutamol,,Y,3 Respiratory system,SWL: Salbutamol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E01%2E01%2E01&SubSectionID=B100
-sodium_bicarbonate,,Y,9 Nutrition and blood,SWL: Sodium Bicarbonate; Sodium bicarbonate; Sodium bicarbonate 5% ear drops; Sodium bicarbonate Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E01&SubSectionID=B100
-sodium_chloride_hypertonic,,,,Not found in the imported formulary reports (18 chapters),
-sodium_valproate,,Y,4 Central nervous system,SWL: Sodium Valproate; Sodium Valproate (Epilepsy); Sodium valproate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02&SubSectionID=A100
-sumatriptan,,Y,4 Central nervous system,SWL: Sumatriptan,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E04%2E01&SubSectionID=C100
-teicoplanin,,Y,5 Infections,SWL: Teicoplanin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E07&SubSectionID=D100
-temazepam,,Y,4 Central nervous system,"SWL: Temazepam; Temazepam tablets, oral solution.",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04%2E01&SubSectionID=A100
-tenecteplase,,Y,2 Cardiovascular system,SWL: Tenecteplase,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E10%2E02&SubSectionID=A100
-terlipressin,,Y,6 Endocrine system,SWL: Terlipressin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E05%2E02&SubSectionID=B100
-tetanus_diphtheria_polio_vaccine,,Y,14 Immunological products and vaccines,"SWL: Diphtheria, tetanus and pertussis vaccine; Diphtheria, tetanus and poliomyelitis (Revaxis); Diphtheria, tetanus, pertussis, and poliomyelitis (Boostrix-IPV, Repevax); Diphtheria, tetanus, pertussis, poliomyelitis and haemophilus influenzae type b vaccine (Infanrix-IPV + Hib)",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=14&SubSectionRef=14%2E04&SubSectionID=A100
-tetracaine,,Y,11 Eye,"SWL: Tetracaine 0.5%,1%; Tetracaine 4%",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E07&SubSectionID=A100
-thiamine,,Y,9 Nutrition and blood,SWL: Thiamine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E06%2E02&SubSectionID=A100
-ticagrelor,,Y,2 Cardiovascular system,SWL: Ticagrelor,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E09&SubSectionID=A100
-tramadol,,Y,4 Central nervous system,SWL: Tramadol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E02&SubSectionID=A100
-tranexamic_acid,,Y,2 Cardiovascular system,SWL: Tranexamic Acid; Tranexamic acid,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E11&SubSectionID=A100
-trimethoprim,,Y,5 Infections,SWL: Trimethoprim,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E08&SubSectionID=A100
-ulipristal,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Ulipristal; Ulipristal Tablets,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E04%2E01%2E02&SubSectionID=A100
-vancomycin,,Y,5 Infections,"SWL: Vancomycin; Vancomycin eye drops 1.4%, 5%; Vancomycin intravitreal injection",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-verapamil,,Y,2 Cardiovascular system,SWL: Verapamil; Verapamil (Tablets),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E06%2E02&SubSectionID=A100
-zoledronic_acid,,Y,6 Endocrine system,SWL: Zoledronic Acid Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E06%2E02&SubSectionID=B100
-acetic_acid,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Acetic acid 2% ear spray; Acetic acid 3% Bladder irrigation; Acetic acid 5% solution,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E01%2E01&SubSectionID=A100
-alfuzosin,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Alfuzosin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E04%2E01&SubSectionID=B100
-allopurinol,,Y,10 Musculoskeletal and joint diseases,SWL: Allopurinol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E04&SubSectionID=C100
-alprostadil,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Alprostadil 3mg/g cream; Alprostadil Infusion; Alprostadil Injection; Alprostadil Intracavernous Injection (+1 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E04%2E05&SubSectionID=B100
-amikacin,,Y,5 Infections,SWL: Amikacin; Amikacin eye drops 2.5%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-aminophylline,,Y,3 Respiratory system,SWL: Aminophylline IV,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E01%2E03&SubSectionID=A100
-amitriptyline,,Y,4 Central nervous system,SWL: Amitriptyline,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E03%2E01&SubSectionID=B100
-amlodipine,,Y,2 Cardiovascular system,SWL: Amlodipine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E06%2E02&SubSectionID=A100
-ampicillin,,,,Not found in the saved SWL formulary items,
-anti_d_immunoglobulin,,,,Not found in the saved SWL formulary items,
-apomorphine,,Y,4 Central nervous system,SWL: Apomorphine (APO-GO Pen); Apomorphine (Solution for Infusion),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E09%2E01&SubSectionID=B100
-apraclonidine,,Y,11 Eye,SWL: Apraclonidine 0.5%; Apraclonidine 1%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E06&SubSectionID=D100
-arachis_oil,,Y,1 Gastro-intestinal system,SWL: Arachis Oil,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E03&SubSectionID=A100
-artemether_lumefantrine,,Y,5 Infections,SWL: Artemether with lumefantrine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E04%2E01&SubSectionID=G100
-artesunate,,Y,5 Infections,SWL: Artesunate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E04%2E01&SubSectionID=A100
-atenolol,,Y,2 Cardiovascular system,SWL: Atenolol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E04&SubSectionID=A100
-atovaquone,,Y,5 Infections,SWL: Atovaquone,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E04%2E08&SubSectionID=A100
-azithromycin,,Y,5 Infections,SWL: Azithromycin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-baclofen,,Y,10 Musculoskeletal and joint diseases,SWL: Baclofen,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E02%2E02&SubSectionID=A100
-benzatropine,,,,Not found in the saved SWL formulary items,
-betamethasone,,Y,13 Skin,SWL: Betamethasone; Betamethasone (as Dipropionate) 0.05%; Betamethasone (as Dipropionate) 0.05% with Salicylic Acid 3%; Betamethasone (as Valerate) 0.025% (+10 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E04%2E01&SubSectionID=A100
-bisacodyl,,Y,1 Gastro-intestinal system,SWL: Bisacodyl,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E02&SubSectionID=A100
-botulism_antitoxin,,Y,18 Emergency Treatment of Poisoning,SWL: Botulism antitoxin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
-brimonidine,,Y,11 Eye,SWL: Brimonidine Tartrate; Brimonidine Tartrate 2mg/ml with Timolol 5mg/ml,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E06&SubSectionID=D100
-budesonide,,Y,3 Respiratory system,SWL: Budesonide; Budesonide and formoterol; Budesonide/ formoterol fumurate dihydrate / glycopyrronium bromide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E05%2E02&SubSectionID=A100
-budesonide_formoterol,,Y,3 Respiratory system,SWL: Budesonide; Budesonide and formoterol; Budesonide/ formoterol fumurate dihydrate / glycopyrronium bromide; Formoterol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E05%2E02&SubSectionID=A100
-c1_esterase_inhibitor_human,,,,Not found in the saved SWL formulary items,
-calamine,,Y,13 Skin,SWL: Calamine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E03&SubSectionID=A100
-calcium_chloride,,Y,9 Nutrition and blood,SWL: Calcium Chloride 10%; Calcium chloride Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B260
-calcium_lactate_gluconate_calcium_carbonate,,Y,9 Nutrition and blood,SWL: Calcium Carbonate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E05%2E02%2E02&SubSectionID=A100
-capsaicin,,Y,10 Musculoskeletal and joint diseases,SWL: Capsaicin; Capsaicin (Zacin®) 0.025% Cream; Capsaicin 0.075%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E03%2E02&SubSectionID=C100
-carbamazepine,,Y,4 Central nervous system,SWL: Carbamazepine; Carbamazepine Tablets,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02&SubSectionID=A100
-carbetocin,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Carbetocin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
-carbimazole,,Y,6 Endocrine system,SWL: Carbimazole,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E02%2E02&SubSectionID=A100
-carboprost,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Carboprost,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
-carmellose,,Y,11 Eye,SWL: Carmellose 0.5% & glycerin 0.9%; Carmellose sodium 0.5% & 1%; Carmellose sodium 0.5% & 1% (preservative free),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E08%2E01&SubSectionID=A100
-cefotaxime,,Y,5 Infections,SWL: Cefotaxime,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E02%2E01&SubSectionID=A100
-chlorhexidine,,Y,"12 Ear, nose and oropharynx",SWL: Chlorhexidine 0.1% and neomycin 0.5% nasal cream; Chlorhexidine 0.5% (Aqueous); Chlorhexidine 4% cleansing solution; Chlorhexidine gel 1% for MRSA decolonisation (+3 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-chlorpromazine,,Y,4 Central nervous system,SWL: Chlorpromazine; Chlorpromazine (Palliative Care); Chlorpromazine Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04&SubSectionID=A100
-cinnarizine,,Y,4 Central nervous system,SWL: Cinnarizine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=I100
-ciprofloxacin_dexamethasone,,Y,11 Eye,SWL: Ciprofloxacin; Ciprofloxacin 0.3% eye drops; Ciprofloxacin 2mg/ml ear drops; Dexamethasone (+7 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E02%2E02&SubSectionID=A100
-clobazam,,Y,4 Central nervous system,SWL: Clobazam,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E08%2E01&SubSectionID=O100
-clobetasol,,Y,13 Skin,"SWL: Clobetasol Propionate 0.05%; Clobetasol propionate (Betnovate®) 1 in 4 with 5% Coal tar solution in White Soft Paraffin; Clobetasol propionate 0.05%, neomycin sulphate 0.5% and nystatin 100 000 units/g",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E04&SubSectionID=A100
-clobetasone,,Y,13 Skin,"SWL: Clobetasone Butyrate 0.05%; Clobetasone butyrate 0.05%, oxytetracycline 3% and nystatin 100 000 units/g",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E04&SubSectionID=A100
-co_beneldopa,,Y,4 Central nervous system,SWL: Co-Beneldopa,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E09%2E01&SubSectionID=C100
-co_trimoxazole,,Y,5 Infections,SWL: Co-trimoxazole,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E08&SubSectionID=A100
-conestat_alfa,,Y,3 Respiratory system,SWL: Conestat alfa,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E04%2E03&SubSectionID=C100
-crotamiton,,Y,13 Skin,SWL: Crotamiton,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E03&SubSectionID=A100
-cyproheptadine,,Y,3 Respiratory system,SWL: Cyproheptadine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
-dantrolene,,Y,10 Musculoskeletal and joint diseases,SWL: Dantrolene; Dantrolene Injection; Dantrolene sodium injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E02%2E02&SubSectionID=A100
-desferrioxamine,,Y,9 Nutrition and blood,SWL: Desferrioxamine Injection; Desferrioxamine Mesilate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B280
-desmopressin,,Y,6 Endocrine system,SWL: Desmopressin; Desmopressin 15micrograms/ml,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E05%2E02&SubSectionID=B100
-diamorphine,,Y,4 Central nervous system,SWL: Diamorphine; Diamorphine (palliative care),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E02&SubSectionID=A100
-dicobalt_edetate,,,,Not found in the saved SWL formulary items,
-diltiazem,,Y,1 Gastro-intestinal system,SWL: Diltiazem; Diltiazem 2%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E07%2E04&SubSectionID=A100
-dimeticone,,Y,13 Skin,SWL: Dimeticone (Hedrin®),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E10%2E04&SubSectionID=A100
-dinoprostone,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Dinoprostone; Dinoprostone 10mg,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
-diphenhydramine,,,,Not found in the saved SWL formulary items,
-dobutamine,,Y,2 Cardiovascular system,SWL: Dobutamine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E07%2E01&SubSectionID=A100
-docusate,,Y,1 Gastro-intestinal system,SWL: Docusate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E02&SubSectionID=A100
-domperidone,,Y,4 Central nervous system,SWL: Domperidone; Domperidone (use as galactagogue - off-label),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=K100
-dopamine,,Y,2 Cardiovascular system,SWL: Dopamine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E07%2E01&SubSectionID=A100
-dorzolamide,,Y,11 Eye,SWL: Dorzolamide 20mg/\ml; Dorzolamide 20mg/ml (preservative free); Dorzolamide 20mg/ml with Timolol 5mg/ml (preservative free),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E06&SubSectionID=E100
-doxylamine_pyridoxine,,Y,4 Central nervous system,SWL: Doxylamine succinate 10mg and pyridoxine hydrochloride 10mg; Pyridoxine (high dose injection); Pyridoxine Hydrochloride,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
-droperidol,,Y,4 Central nervous system,SWL: Droperidol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=J100
-duloxetine,,Y,4 Central nervous system,SWL: Duloxetine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E03%2E04&SubSectionID=A100
-edoxaban,,Y,2 Cardiovascular system,SWL: Edoxaban,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E02&SubSectionID=A100
-enoxaparin,,Y,2 Cardiovascular system,SWL: Enoxaparin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E01&SubSectionID=C100
-epoprostenol,,Y,2 Cardiovascular system,SWL: Epoprostenol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E01&SubSectionID=G100
-ergometrine,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Ergometrine Maleate; Ergometrine Maleate and Oxytocin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
-ergometrine_oxytocin,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Ergometrine Maleate; Ergometrine Maleate and Oxytocin; Oxytocin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
-erythromycin,,Y,13 Skin,SWL: Erythromycin; Erythromycin 0.5% eye ointment; Erythromycin 40mg with Zinc Acetate 12mg/mL,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-esmolol,,Y,2 Cardiovascular system,SWL: Esmolol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E04&SubSectionID=A100
-ethanol,,Y,6 Endocrine system,SWL: Ethanol; Ethanol (alcohol) injection; Ethanol 18% (preservative free),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E08%2E02&SubSectionID=A100
-etilefrine,,,,Not found in the saved SWL formulary items,
-etomidate,,Y,15 Anaesthesia,SWL: Etomidate injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E01&SubSectionID=A100
-european_viper_snake_venom_antiserum,,,,Not found in the saved SWL formulary items,
-febuxostat,,Y,10 Musculoskeletal and joint diseases,SWL: Febuxostat,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E04&SubSectionID=C100
-ferrous_fumarate,,Y,9 Nutrition and blood,SWL: Ferrous Fumarate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E01%2E01%2E01&SubSectionID=A100
-ferrous_gluconate,,Y,9 Nutrition and blood,SWL: Ferrous Gluconate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E01%2E01%2E01&SubSectionID=A100
-fexofenadine,,Y,3 Respiratory system,SWL: Fexofenadine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E04%2E01&SubSectionID=B100
-fidaxomicin,,Y,5 Infections,SWL: Fidaxomicin; Fidaxomicin For patients with enteral tubes,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E07&SubSectionID=J100
-flecainide,,Y,2 Cardiovascular system,SWL: Flecainide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E03%2E02&SubSectionID=A100
-flumazenil,,Y,15 Anaesthesia,SWL: Flumazenil Injection; Flumazenil injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E07&SubSectionID=A100
-fluorometholone,,Y,11 Eye,SWL: Fluorometholone 0.1%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E04%2E01&SubSectionID=A100
-folinic_acid,,Y,18 Emergency Treatment of Poisoning,SWL: Folinic acid Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
-gabapentin,,Y,4 Central nervous system,SWL: Gabapentin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E03&SubSectionID=A100
-glycerol,,Y,1 Gastro-intestinal system,SWL: Glycerol (Glycerin),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E02&SubSectionID=A100
-heparin,,Y,2 Cardiovascular system,SWL: Heparin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E01&SubSectionID=B100
-hydralazine,,Y,2 Cardiovascular system,SWL: Hydralazine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E05%2E01&SubSectionID=A100
-hydromorphone,,,,Not found in the saved SWL formulary items,
-hyoscine_hydrobromide,,Y,15 Anaesthesia,SWL: Hyoscine Hydrobromide (Motion sickness); Hyoscine hydrobromide (Pallitative care use); Hyoscine hydrobromide injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E03&SubSectionID=A100
-icatibant,,R,3 Respiratory system,SWL: Icatibant,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E04%2E03&SubSectionID=C100
-iodine,,Y,6 Endocrine system,SWL: Iodine and Iodide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E02%2E02&SubSectionID=A100
-isoprenaline,,Y,2 Cardiovascular system,SWL: Isoprenaline,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E07%2E01&SubSectionID=A100
-isopropyl_alcohol,,,,Not found in the saved SWL formulary items,
-ivermectin,,Y,13 Skin,SWL: Ivermectin; Ivermectin cream,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E06&SubSectionID=A100
-lactulose,,Y,1 Gastro-intestinal system,SWL: Lactulose,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E04&SubSectionID=A100
-levodopa,,R,4 Central nervous system,SWL: Levodopa-Carbidopa Intestinal Gel (LCIG),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E09%2E01&SubSectionID=C100
-levodopa_carbidopa_entacapone,,Y,4 Central nervous system,SWL: Entacapone; Levodopa-Carbidopa Intestinal Gel (LCIG),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E09%2E01&SubSectionID=E100
-levothyroxine,,Y,6 Endocrine system,SWL: Levothyroxine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E02%2E01&SubSectionID=A100
-lidocaine_adrenaline,,Y,15 Anaesthesia,"SWL: Adrenaline; Adrenaline / Epinephrine 1 in 10,000 (dilute); Adrenaline / epinephrine 1 in 1,000; Adrenaline / epinephrine IM for self-administration (+14 more)",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E05&SubSectionID=A100
-lidocaine_chlorhexidine,,Y,15 Anaesthesia,SWL: Chlorhexidine 0.1% and neomycin 0.5% nasal cream; Chlorhexidine 0.5% (Aqueous); Chlorhexidine 4% cleansing solution; Chlorhexidine gel 1% for MRSA decolonisation (+17 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-lidocaine_phenylephrine,,Y,15 Anaesthesia,"SWL: Lidocaine 0.2% in 5% glucose; Lidocaine 0.5%, 1% & 2%; Lidocaine 1% & 2%; Lidocaine 10% spray (+13 more)",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E05&SubSectionID=C100
-linezolid,,Y,5 Infections,SWL: Linezolid,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E07&SubSectionID=F100
-liothyronine,,Y,6 Endocrine system,SWL: Liothyronine (IV); Liothyronine (oral),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E02%2E01&SubSectionID=A100
-liquid_paraffin,,,,Not found in the saved SWL formulary items,
-loratadine,,Y,3 Respiratory system,SWL: Loratadine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E04%2E01&SubSectionID=B100
-magnesium_aspartate,,Y,9 Nutrition and blood,SWL: Magnesium Aspartate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E05%2E01%2E03&SubSectionID=A100
-magnesium_citrate,,,,Not found in the saved SWL formulary items,
-malathion,,Y,13 Skin,SWL: Malathion 0.5% (Derbac-M®),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E10%2E04&SubSectionID=A100
-mefenamic_acid,,Y,10 Musculoskeletal and joint diseases,SWL: Mefenamic Acid,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E01&SubSectionID=A100
-menthol,,Y,13 Skin,SWL: Menthol in aqueous cream,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E03&SubSectionID=A100
-methadone,,Y,4 Central nervous system,SWL: Methadone,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E10%2E03&SubSectionID=B100
-methyldopa,,Y,2 Cardiovascular system,SWL: Methyldopa,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E05%2E02&SubSectionID=A100
-methylprednisolone,,Y,6 Endocrine system,SWL: Methylprednisolone; Methylprednisolone Acetate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E02%2E02&SubSectionID=A100
-miconazole,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Miconazole; Miconazole 2% oral gel,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E03%2E02&SubSectionID=B100
-misoprostol,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders","SWL: Misoprostol Tablets, Vaginal delivery system",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
-moxifloxacin,,Y,5 Infections,SWL: Moxifloxacin; Moxifloxacin 0.5% eye drops,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-mupirocin,,Y,"12 Ear, nose and oropharynx",SWL: Mupirocin 2%; Mupirocin 2% nasal ointment,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E02%2E03&SubSectionID=B100
-naldemedine,,Y,1 Gastro-intestinal system,SWL: Naldemedine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E06&SubSectionID=A100
-naloxegol,,Y,1 Gastro-intestinal system,SWL: Naloxegol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E06&SubSectionID=A100
-neomycin,,R,5 Infections,SWL: Neomycin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E04&SubSectionID=A100
-nicardipine,,Y,2 Cardiovascular system,SWL: Nicardipine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E06%2E02&SubSectionID=A100
-nifedipine,,Y,2 Cardiovascular system,SWL: Nifedipine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E06%2E02&SubSectionID=A100
-nimodipine,,Y,2 Cardiovascular system,SWL: Nimodipine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E06%2E02&SubSectionID=A100
-normal_immunoglobulin_human,,,,Not found in the saved SWL formulary items,
-octreotide,,Y,8 Malignant disease and immunosuppression,SWL: Octreotide; Octreotide Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
-ofloxacin,,Y,5 Infections,SWL: Ofloxacin; Ofloxacin 0.3%; Ofloxacin 0.3% Eye drops,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
-oxybuprocaine,,R,11 Eye,SWL: Oxybuprocaine 0.4%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E07&SubSectionID=A100
-oxytocin,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Oxytocin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
-pamidronate,,Y,6 Endocrine system,SWL: Pamidronate disodium,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E06%2E02&SubSectionID=B100
-patiromer,,Y,9 Nutrition and blood,SWL: Patiromer calcium,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E02%2E01%2E01&SubSectionID=B100
-peppermint,,Y,1 Gastro-intestinal system,SWL: Peppermint Oil; Peppermint water,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E02&SubSectionID=C100
-permethrin,,Y,13 Skin,SWL: Permethrin 1% (Lyclear®); Permethrin 5% (Lyclear®),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E10%2E04&SubSectionID=A100
-phenazone_lidocaine,,Y,15 Anaesthesia,"SWL: Lidocaine 0.2% in 5% glucose; Lidocaine 0.5%, 1% & 2%; Lidocaine 1% & 2%; Lidocaine 10% spray (+11 more)",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E01%2E02&SubSectionID=A100
-phenothrin,,,,Not found in the saved SWL formulary items,
-phentolamine,,Y,2 Cardiovascular system,SWL: Phentolamine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E05%2E04&SubSectionID=B100
-phenylephrine,,Y,11 Eye,SWL: Phenylephrine; Phenylephrine Hydrochloride Preservative free; Phenylephrine Hydrochloride and Tropicamide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E05&SubSectionID=C100
-phosphate,,Y,9 Nutrition and blood,SWL: Phosphate Polyfusor®; Phosphate supplement,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E05%2E02%2E01&SubSectionID=A100
-physostigmine,,,,Not found in the saved SWL formulary items,
-potassium_iodide,,Y,6 Endocrine system,SWL: Potassium Iodide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E02%2E02&SubSectionID=A100
-povidone_iodine,,Y,13 Skin,SWL: Povidone-Iodine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E11%2E04&SubSectionID=A100
-pralidoxime_chloride,,Y,18 Emergency Treatment of Poisoning,SWL: Pralidoxime chloride,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
-prednisone,,,,Not found in the saved SWL formulary items,
-pregabalin,,Y,4 Central nervous system,"SWL: Pregabalin; Pregabalin (Epilepsy); Pregabalin capsules, tablets, oral solution",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02%2E03&SubSectionID=A100
-procainamide,,Y,2 Cardiovascular system,SWL: Procainamide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E03%2E02&SubSectionID=C100
-procyclidine,,Y,4 Central nervous system,SWL: Procyclidine Injection; Procyclidine hydrochloride,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
-proguanil,,Y,5 Infections,SWL: Proguanil Hydrochloride (malaria prophylaxis); Proguanil Hydrochloride (malaria treatment); Proguanil Hydrochloride with Atovaquone (malaria prophylaxis); Proguanil Hydrochloride with Atovaquone (malaria treatment),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E04%2E01&SubSectionID=K100
-promethazine_teoclate,,,,Not found in the saved SWL formulary items,
-propranolol,,Y,4 Central nervous system,SWL: Propranolol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E04&SubSectionID=A100
-propylthiouracil,,Y,6 Endocrine system,SWL: Propylthiouracil,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E02%2E02&SubSectionID=A100
-protamine,,Y,2 Cardiovascular system,SWL: Protamine Sulphate; Protamine Sulphate Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
-quetiapine,,Y,4 Central nervous system,SWL: Quetiapine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02%2E01&SubSectionID=B100
-quinine_dihydrochloride,,R,10 Musculoskeletal and joint diseases,SWL: Quinine dihydrochloride,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E02%2E02&SubSectionID=C100
-raltegravir,,Y,5 Infections,SWL: Raltegravir,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E03%2E01&SubSectionID=D100
-reteplase,,Y,2 Cardiovascular system,SWL: Reteplase,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E10%2E02&SubSectionID=A100
-rifampicin,,Y,5 Infections,"SWL: Rifampicin; Rifampicin and Isoniazid; Rifampicin, Isoniazid and Pyrazinamide; Rifampicin, Isoniazid, Pyrazinamide and Ethambutol",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E09&SubSectionID=A100
-romiplostim,,Y,9 Nutrition and blood,SWL: Romiplostim,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E01%2E04&SubSectionID=A100
-rotigotine,,Y,4 Central nervous system,SWL: Rotigotine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E09%2E01&SubSectionID=B100
-senna,,Y,1 Gastro-intestinal system,SWL: Senna,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E02&SubSectionID=A100
-silver_nitrate,,,,Not found in the saved SWL formulary items,
-simeticone,,Y,1 Gastro-intestinal system,SWL: Simeticone,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E01%2E01&SubSectionID=E100
-sodium_citrate,,Y,1 Gastro-intestinal system,SWL: Sodium Citrate; Sodium Citrate 10.11%; Sodium citrate 0.3M,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E01%2E02&SubSectionID=B100
-sodium_nitroprusside,,Y,2 Cardiovascular system,SWL: Sodium nitroprusside,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E05%2E01&SubSectionID=A100
-sodium_thiosulfate,,Y,18 Emergency Treatment of Poisoning,SWL: Sodium thiosulfate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B340
-sodium_zirconium_cyclosilicate,,Y,9 Nutrition and blood,SWL: Sodium zirconium cyclosilicate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E02%2E01%2E01&SubSectionID=B100
-tamsulosin,,Y,"7 Obstetrics, Gynaecology, and urinary-tract disorders",SWL: Tamsulosin M/R,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E04%2E01&SubSectionID=B100
-tenofovir_disoproxil,,,,Not found in the saved SWL formulary items,
-terbutaline,,Y,3 Respiratory system,SWL: Terbutaline,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E01%2E01%2E01&SubSectionID=B100
-tetanus_vaccine,,,,Not found in the saved SWL formulary items,
-timolol,,Y,11 Eye,"SWL: Timolol 0.1%; Timolol 0.25%, 0.5%; Timolol 0.25%,0.5%",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E06&SubSectionID=B100
-tinzaparin,,Y,2 Cardiovascular system,SWL: Tinzaparin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E01&SubSectionID=C100
-tropicamide,,Y,11 Eye,"SWL: Tropicamide; Tropicamide 0.2mg, phenylephrine hydrochloride 3.1mg and lidocaine hydrochloride 10mg",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E01&SubSectionID=A100
-valaciclovir,,Y,5 Infections,SWL: Valaciclovir,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E03%2E02%2E01&SubSectionID=A100
-warfarin,,Y,2 Cardiovascular system,SWL: Warfarin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E02&SubSectionID=A100
-white_soft_paraffin,,,,Not found in the saved SWL formulary items,
-xylometazoline,,Y,"12 Ear, nose and oropharynx",SWL: Xylometazoline 0.05% child nasal drops; Xylometazoline 0.1% adult nasal drops,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E02%2E02&SubSectionID=B100
-zanamivir,,Y,5 Infections,SWL: Zanamivir Injection; Zanamivir inhalation,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E03%2E04&SubSectionID=A100
+medicine_id,route,status,note,url
+acetazolamide,,Y,SWL: Acetazolamide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E06&SubSectionID=E100
+acetylcysteine,,Y,SWL: Acetylcysteine; Acetylcysteine 5%; Acetylcysteine 5% & 10% (preservative free),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E08%2E01&SubSectionID=A100
+aciclovir,,Y,SWL: Aciclovir,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E10%2E03&SubSectionID=A100
+activated_charcoal,,Y,"SWL: Activated charcoal Granules, oral suspension",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B160
+adenosine,,Y,SWL: Adenosine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E03%2E02&SubSectionID=B100
+adrenaline,,Y,"SWL: Adrenaline; Adrenaline / Epinephrine 1 in 10,000 (dilute); Adrenaline / epinephrine 1 in 1,000; Adrenaline / epinephrine IM for self-administration",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E05&SubSectionID=A100
+alginate_preparation,,Y,SWL: Alginate raft-forming; Gaviscon advance; Gaviscon infant,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E01%2E02&SubSectionID=B100
+alteplase,,Y,SWL: Alteplase; Alteplase [restricted]; Alteplase intravitreal injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E99%2E99%2E99&SubSectionID=D100
+amiodarone,,Y,SWL: Amiodarone,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E03%2E02&SubSectionID=C100
+amoxicillin,,Y,SWL: Amoxicillin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E01%2E03&SubSectionID=A100
+andexanet_alfa,,Y,SWL: Andexanet alfa,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08&SubSectionID=A100
+apixaban,,Y,SWL: Apixaban,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E02&SubSectionID=A100
+aspirin,,Y,SWL: Aspirin; Aspirin (antiplatelet),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E01&SubSectionID=B100
+atropine,,Y,SWL: Atropine 600mcg/ml; Atropine sulphate; Atropine sulphate injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E05&SubSectionID=B100
+benzydamine,,Y,SWL: Benzydamine 0.15% oral rinse & spray,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E03%2E01&SubSectionID=A100
+benzylpenicillin,,Y,SWL: Benzylpenicillin; Benzylpenicillin 0.3%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+bisoprolol,,Y,SWL: Bisoprolol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E04&SubSectionID=A100
+bupivacaine,,,Not found in the imported formulary reports (18 chapters),
+calcium_carbonate,,Y,SWL: Calcium Carbonate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E05%2E02%2E02&SubSectionID=A100
+calcium_gluconate,,Y,SWL: Calcium gluconate; Calcium gluconate 10%; Calcium gluconate gel,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
+cefalexin,,Y,SWL: Cefalexin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E02%2E01&SubSectionID=A100
+ceftriaxone,,Y,SWL: Ceftriaxone,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E02%2E01&SubSectionID=A100
+cefuroxime,,Y,SWL: Cefuroxime; Cefuroxime 5% preservative free eye drops; Cefuroxime intracameral injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+cetirizine,,Y,SWL: Cetirizine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E04%2E01&SubSectionID=B100
+chloramphenicol,,Y,SWL: Chloramphenicol; Chloramphenicol (systemic),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+chlordiazepoxide,,Y,SWL: Chlordiazepoxide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E01%2E02&SubSectionID=B100
+chlorphenamine,,Y,SWL: Chlorphenamine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E04%2E01&SubSectionID=C100
+ciprofloxacin,,Y,SWL: Ciprofloxacin; Ciprofloxacin 0.3% eye drops; Ciprofloxacin 2mg/ml ear drops,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+clarithromycin,,Y,SWL: Clarithromycin; Clarithromycin (acne),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E06%2E02&SubSectionID=B100
+clindamycin,,Y,SWL: Clindamycin; Clindamycin 1%; Clindamycin 2%; Clindamycin/ tretinoin gel,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E06%2E01&SubSectionID=C100
+clopidogrel,,Y,SWL: Clopidogrel,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E09&SubSectionID=A100
+clotrimazole,,Y,SWL: Clotrimazole; Clotrimazole 1%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E01%2E01&SubSectionID=D100
+co_amoxiclav,,Y,SWL: Co-Amoxiclav,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E01%2E03&SubSectionID=A100
+co_codamol,,Y,SWL: Paracetamol and codeine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E01&SubSectionID=B100
+codeine_phosphate,,Y,SWL: Codeine; Codeine Phosphate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E04%2E02&SubSectionID=A100
+colchicine,,Y,SWL: Colchicine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E04&SubSectionID=B100
+crystalloid_fluids,,,Not found in the imported formulary reports (18 chapters),
+cyclizine,,Y,SWL: Cyclizine; Cyclizine (Palliative care use),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=I100
+cyclopentolate,,R,SWL: Cyclopentolate Hydrochloride [restricted],https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E05&SubSectionID=B100
+dalteparin,,Y,SWL: Dalteparin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E01&SubSectionID=C100
+dexamethasone,,Y,SWL: Dexamethasone; Dexamethasone 0.05% with framycetin 0.5% and gramicidin 0.005%; Dexamethasone 0.1% with neomycin 3250 units/ml and glacial acetic acid 2% ear spray; Dexamethasone 1mg/ml with ciprofloxacin 3mg/ml ear drops (+4 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E02%2E02&SubSectionID=A100
+diazepam,,Y,SWL: Diazepam; Diazepam injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04%2E01&SubSectionID=A100
+diclofenac,,Y,SWL: Diclofenac; Diclofenac 3%; Diclofenac Sodium 0.1% (preservative free),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E01&SubSectionID=A100
+digoxin,,Y,SWL: Digoxin; Digoxin specific antibody fragments; Digoxin specific antibody fragments Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
+digoxin_antibody,,Y,SWL: Digoxin specific antibody fragments; Digoxin specific antibody fragments Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
+dihydrocodeine,,Y,SWL: Dihydrocodeine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E02&SubSectionID=A100
+doxycycline,,Y,SWL: Doxycycline; Doxycycline (acne); Doxycycline (malaria prophylaxis); Doxycycline (malaria treatment),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E06%2E02&SubSectionID=B100
+ear_drops_antimicrobial_steroid,,Y,SWL: Dexamethasone 0.05% with framycetin 0.5% and gramicidin 0.005%; Dexamethasone 1mg/ml with ciprofloxacin 3mg/ml ear drops,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E01%2E01&SubSectionID=C100
+entonox,,Y,SWL: Nitrous oxide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E02&SubSectionID=A100
+fentanyl,,Y,SWL: Fentanyl (analgesia); Fentanyl (non malignant pain); Fentanyl (palliative care); Fentanyl Immediate Release (Palliative Care) (+2 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04%2E03&SubSectionID=A100
+ferric_carboxymaltose,,R,SWL: Ferric Carboxymaltose [restricted],https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E01%2E01%2E02&SubSectionID=A100
+ferrous_sulfate,,Y,SWL: Ferrous Sulfate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E01%2E01%2E01&SubSectionID=A100
+flucloxacillin,,Y,SWL: Flucloxacillin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E01%2E02&SubSectionID=A100
+fluconazole,,Y,SWL: Fluconazole,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E02&SubSectionID=A100
+fluorescein,,Y,SWL: Fluorescein Sodium; Fluorescein Sodium [restricted],https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E08%2E02&SubSectionID=B100
+folic_acid,,Y,SWL: Folic Acid,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E01%2E02&SubSectionID=A100
+fomepizole,,Y,SWL: Fomepizole,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B200
+fondaparinux,,Y,SWL: Fondaparinux,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E01&SubSectionID=H100
+furosemide,,Y,SWL: Furosemide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E02%2E02&SubSectionID=A100
+fusidic_acid,,Y,SWL: Fusidic Acid 1% viscous eye drops; Fusidic acid (sodium fusidate) 2%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+gentamicin,,Y,SWL: Gentamicin; Gentamicin 0.3%; Gentamicin 0.3% eye drops; Gentamicin 1.5% eye drops (+1 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+glucagon,,Y,SWL: Glucagon; Glucagon Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
+glucose,,Y,SWL: Glucose,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E01%2E04&SubSectionID=A100
+glyceryl_trinitrate,,Y,SWL: Glyceryl Trinitrate; Glyceryl Trinitrate 0.4% rectal ointment,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E07%2E04&SubSectionID=A100
+glycopyrronium,,Y,SWL: Glycopyrronium; Glycopyrronium Bromide; Glycopyrronium bromide; Glycopyrronium injection (palliative care use) (+1 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E02&SubSectionID=B100
+haloperidol,,Y,SWL: Haloperidol; Haloperidol [restricted]; Haloperidol decanoate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02%2E01&SubSectionID=A100
+hepatitis_b_immunoglobulin,,Y,SWL: Hepatitis B immunoglobulin (solution for infusion); Hepatitis B immunoglobulin (vaccine),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=14&SubSectionRef=14%2E05%2E02&SubSectionID=A100
+hepatitis_b_vaccine,,Y,SWL: Hepatitis B vaccine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=14&SubSectionRef=14%2E04&SubSectionID=A100
+hiv_post_exposure_prophylaxis,,Y,SWL: Raltegravir,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E03%2E01&SubSectionID=D100
+human_tetanus_immunoglobulin,,Y,SWL: Tetanus Immunoglobulin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=14&SubSectionRef=14%2E05%2E02&SubSectionID=A100
+hydrocortisone,,Y,SWL: Hydrocortisone; Hydrocortisone 0.25% Crotamiton 10%; Hydrocortisone 0.5% & 1%; Hydrocortisone 1% and oxytetracycline 3% (+12 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E02%2E02&SubSectionID=A100
+hydroxocobalamin,,Y,SWL: Hydroxocobalamin; Hydroxocobalamin Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B340
+hyoscine_butylbromide,,Y,SWL: Hyoscine Butylbromide; Hyoscine butylbromide (Palliative care use); Hyoscine butylbromide injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E02&SubSectionID=B100
+ibuprofen,,Y,SWL: Ibuprofen; Ibuprofen 5% gel,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E01&SubSectionID=A100
+idarucizumab,,Y,SWL: Idarucizumab Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
+insulin_soluble,,Y,SWL: Insulin soluble (Actrapid®); Insulin soluble (Humulin S®),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E01%2E01%2E01&SubSectionID=A100
+ipratropium_bromide,,Y,SWL: Ipratropium Bromide 21 micrograms per metered dose; Ipratropium bromide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E02%2E02&SubSectionID=C100
+ketamine,,Y,SWL: Ketamine injection; Ketamine oral solution,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E01&SubSectionID=C100
+labetalol,,Y,SWL: Labetalol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E04&SubSectionID=A100
+lansoprazole,,Y,SWL: Lansoprazole,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E03%2E05&SubSectionID=A100
+laxatives,,Y,SWL: Bisacodyl; Docusate; Glycerol (Glycerin); Ispaghula Husk (+5 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E01&SubSectionID=A100
+levetiracetam,,Y,SWL: Levetiracetam; Levetiracetam (palliative care),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E08%2E01&SubSectionID=G100
+levofloxacin,,Y,SWL: Levofloxacin; Levofloxacin 0.5% eyedrops,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+levomepromazine,,Y,SWL: Levomepromazine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02%2E01&SubSectionID=A100
+levonorgestrel,,Y,SWL: Levonorgestrel 1.5mg Tablets; Levonorgestrel 13.5mg; Levonorgestrel 19.5mg; Levonorgestrel 20mcg/24hrs (+1 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E04%2E01%2E02&SubSectionID=A100
+lidocaine,,Y,"SWL: Lidocaine 0.2% in 5% glucose; Lidocaine 0.5%, 1% & 2%; Lidocaine 1% & 2%; Lidocaine 10% spray (+10 more)",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E02&SubSectionID=D150
+lipid_emulsion,,Y,SWL: Intralipid 20%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
+loperamide,,Y,SWL: Loperamide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E04%2E02&SubSectionID=A100
+lorazepam,,Y,SWL: Lorazepam,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04%2E01&SubSectionID=A100
+magnesium_sulfate,,Y,SWL: Magnesium Sulphate 50%; Magnesium Sulphate Paste BP,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E10%2E05&SubSectionID=A100
+mannitol,,Y,SWL: Mannitol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E02%2E05&SubSectionID=A100
+meropenem,,Y,SWL: Meropenem; Meropenem and Vaborbactam [restricted],https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E02%2E02&SubSectionID=A100
+metaraminol,,Y,SWL: Metaraminol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E07%2E02&SubSectionID=A100
+methoxyflurane,,Y,SWL: Methoxyflurane (Penthrox),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E02&SubSectionID=A100
+metoclopramide,,Y,SWL: Metoclopramide; Metoclopramide (Palliative Care Use),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=K100
+metoprolol,,Y,SWL: Metoprolol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E04&SubSectionID=A100
+metronidazole,,Y,SWL: Metronidazole; Metronidazole gel; Metronidazole topical 0.75%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E10%2E01%2E02&SubSectionID=A100
+midazolam,,Y,SWL: Midazolam; Midazolam (Palliative care use); Midazolam 5mg/ml oral liquid,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04%2E01&SubSectionID=A100
+morphine_sulfate,,Y,SWL: Morphine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E02&SubSectionID=A100
+naloxone,,Y,SWL: Naloxone Hydrochloride; Naloxone Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E07&SubSectionID=A100
+naproxen,,Y,SWL: Naproxen,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E01&SubSectionID=A100
+naseptin,,Y,SWL: Chlorhexidine 0.1% and neomycin 0.5% nasal cream,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E02%2E03&SubSectionID=B100
+nicotine,,Y,SWL: Nicotine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E10%2E02&SubSectionID=A100
+nitrofurantoin,,Y,SWL: Nitrofurantoin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E13&SubSectionID=A100
+noradrenaline,,Y,SWL: Noradrenaline / Norepinephrine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E07%2E02&SubSectionID=A100
+olanzapine,,Y,SWL: Olanzapine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02%2E01&SubSectionID=B100
+omeprazole,,Y,SWL: Omeprazole; Omeprazole (IV); Omeprazole [restricted],https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E03%2E05&SubSectionID=A100
+ondansetron,,Y,SWL: Ondansetron,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=L100
+oral_rehydration_salts,,Y,SWL: Dioralyte ®; Dioralyte®; Oral Rehydration Salts,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E04&SubSectionID=A100
+oseltamivir,,Y,SWL: Oseltamivir,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E03%2E04&SubSectionID=A100
+oxycodone,,Y,SWL: Oxycodone; Oxycodone Hydrochloride; Oxycodone Hydrochloride (Palliative care),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04%2E03&SubSectionID=A100
+oxygen,,,Not found in the imported formulary reports (18 chapters),
+pabrinex,,Y,SWL: Pabrinex intravenous high potency,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E06%2E02&SubSectionID=A100
+paracetamol,,Y,SWL: Paracetamol; Paracetamol and codeine; Paracetamol and dihydrocodeine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E01&SubSectionID=B100
+phenobarbital,,Y,SWL: Phenobarbital; Phenobarbital injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E08%2E01&SubSectionID=H100
+phenoxymethylpenicillin,,Y,SWL: Phenoxymethylpenicillin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E01%2E01&SubSectionID=A100
+phenytoin,,Y,SWL: Phenytoin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E08%2E01&SubSectionID=P100
+phosphate_replacement,,Y,SWL: Phosphate Polyfusor®; Phosphate supplement,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E05%2E02%2E01&SubSectionID=A100
+phytomenadione,,Y,SWL: Phytomenadione,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
+pilocarpine,,Y,"SWL: Pilocarpine 1%,2%,4%; Pilocarpine 2% (preservative free); Pilocarpine 4% (preservative free); Pilocarpine hydrochloride",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E06&SubSectionID=F100
+piperacillin_tazobactam,,Y,SWL: Piperacillin and Tazobactam,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E01%2E04&SubSectionID=A100
+pivmecillinam,,Y,SWL: Pivmecillinam,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E01%2E05&SubSectionID=A100
+potassium_chloride,,Y,SWL: Potassium Chloride,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E02%2E01%2E01&SubSectionID=A100
+prednisolone,,Y,"SWL: Prednisolone; Prednisolone 0.01%, 0.03%; Prednisolone 0.5%, 1%; Prednisolone sodium phosphate 0.5%",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E05%2E02&SubSectionID=A100
+prochlorperazine,,Y,SWL: Prochlorperazine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02%2E01&SubSectionID=A100
+promethazine,,Y,SWL: Promethazine Hydrochloride,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=I100
+propofol,,Y,SWL: Propofol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E01&SubSectionID=A100
+prothrombin_complex_concentrate,,Y,SWL: Prothrombin Complex Concentrate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E11&SubSectionID=B100
+proxymetacaine,,R,SWL: Proxymetacaine [restricted],https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E07&SubSectionID=A100
+rabies_immunoglobulin,,,Not found in the imported formulary reports (18 chapters),
+rabies_vaccine,,Y,SWL: Rabies vaccine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=14&SubSectionRef=14%2E04&SubSectionID=A100
+rivaroxaban,,Y,SWL: Rivaroxaban,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E02&SubSectionID=A100
+salbutamol,,Y,SWL: Salbutamol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E01%2E01%2E01&SubSectionID=B100
+sodium_bicarbonate,,Y,SWL: Sodium Bicarbonate; Sodium bicarbonate; Sodium bicarbonate 5% ear drops; Sodium bicarbonate Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E01&SubSectionID=B100
+sodium_chloride_hypertonic,,,Not found in the imported formulary reports (18 chapters),
+sodium_valproate,,Y,SWL: Sodium Valproate; Sodium Valproate (Epilepsy); Sodium valproate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02&SubSectionID=A100
+sumatriptan,,Y,SWL: Sumatriptan,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E04%2E01&SubSectionID=C100
+teicoplanin,,Y,SWL: Teicoplanin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E07&SubSectionID=D100
+temazepam,,Y,"SWL: Temazepam; Temazepam tablets, oral solution.",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04%2E01&SubSectionID=A100
+tenecteplase,,Y,SWL: Tenecteplase,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E10%2E02&SubSectionID=A100
+terlipressin,,Y,SWL: Terlipressin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E05%2E02&SubSectionID=B100
+tetanus_diphtheria_polio_vaccine,,Y,"SWL: Diphtheria, tetanus and pertussis vaccine; Diphtheria, tetanus and poliomyelitis (Revaxis); Diphtheria, tetanus, pertussis, and poliomyelitis (Boostrix-IPV, Repevax); Diphtheria, tetanus, pertussis, poliomyelitis and haemophilus influenzae type b vaccine (Infanrix-IPV + Hib)",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=14&SubSectionRef=14%2E04&SubSectionID=A100
+tetracaine,,Y,"SWL: Tetracaine 0.5%,1%; Tetracaine 4%",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E07&SubSectionID=A100
+thiamine,,Y,SWL: Thiamine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E06%2E02&SubSectionID=A100
+ticagrelor,,Y,SWL: Ticagrelor,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E09&SubSectionID=A100
+tramadol,,Y,SWL: Tramadol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E02&SubSectionID=A100
+tranexamic_acid,,Y,SWL: Tranexamic Acid; Tranexamic acid,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E11&SubSectionID=A100
+trimethoprim,,Y,SWL: Trimethoprim,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E08&SubSectionID=A100
+ulipristal,,Y,SWL: Ulipristal; Ulipristal Tablets,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E04%2E01%2E02&SubSectionID=A100
+vancomycin,,Y,"SWL: Vancomycin; Vancomycin eye drops 1.4%, 5%; Vancomycin intravitreal injection",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+verapamil,,Y,SWL: Verapamil; Verapamil (Tablets),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E06%2E02&SubSectionID=A100
+zoledronic_acid,,Y,SWL: Zoledronic Acid Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E06%2E02&SubSectionID=B100
+acetic_acid,,Y,SWL: Acetic acid 2% ear spray; Acetic acid 3% Bladder irrigation; Acetic acid 5% solution,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E01%2E01&SubSectionID=A100
+alfuzosin,,Y,SWL: Alfuzosin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E04%2E01&SubSectionID=B100
+allopurinol,,Y,SWL: Allopurinol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E04&SubSectionID=C100
+alprostadil,,Y,SWL: Alprostadil 3mg/g cream; Alprostadil Infusion; Alprostadil Injection; Alprostadil Intracavernous Injection (+1 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E04%2E05&SubSectionID=B100
+amikacin,,Y,SWL: Amikacin; Amikacin eye drops 2.5%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+aminophylline,,Y,SWL: Aminophylline IV,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E01%2E03&SubSectionID=A100
+amitriptyline,,Y,SWL: Amitriptyline,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E03%2E01&SubSectionID=B100
+amlodipine,,Y,SWL: Amlodipine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E06%2E02&SubSectionID=A100
+ampicillin,,,Not found in the saved SWL formulary items,
+anti_d_immunoglobulin,,,Not found in the saved SWL formulary items,
+apomorphine,,Y,SWL: Apomorphine (APO-GO Pen); Apomorphine (Solution for Infusion),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E09%2E01&SubSectionID=B100
+apraclonidine,,Y,SWL: Apraclonidine 0.5%; Apraclonidine 1%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E06&SubSectionID=D100
+arachis_oil,,Y,SWL: Arachis Oil,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E03&SubSectionID=A100
+artemether_lumefantrine,,Y,SWL: Artemether with lumefantrine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E04%2E01&SubSectionID=G100
+artesunate,,Y,SWL: Artesunate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E04%2E01&SubSectionID=A100
+atenolol,,Y,SWL: Atenolol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E04&SubSectionID=A100
+atovaquone,,Y,SWL: Atovaquone,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E04%2E08&SubSectionID=A100
+azithromycin,,Y,SWL: Azithromycin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+baclofen,,Y,SWL: Baclofen,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E02%2E02&SubSectionID=A100
+benzatropine,,,Not found in the saved SWL formulary items,
+betamethasone,,Y,SWL: Betamethasone; Betamethasone (as Dipropionate) 0.05%; Betamethasone (as Dipropionate) 0.05% with Salicylic Acid 3%; Betamethasone (as Valerate) 0.025% (+10 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E04%2E01&SubSectionID=A100
+bisacodyl,,Y,SWL: Bisacodyl,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E02&SubSectionID=A100
+botulism_antitoxin,,Y,SWL: Botulism antitoxin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
+brimonidine,,Y,SWL: Brimonidine Tartrate; Brimonidine Tartrate 2mg/ml with Timolol 5mg/ml,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E06&SubSectionID=D100
+budesonide,,Y,SWL: Budesonide; Budesonide and formoterol; Budesonide/ formoterol fumurate dihydrate / glycopyrronium bromide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E05%2E02&SubSectionID=A100
+budesonide_formoterol,,Y,SWL: Budesonide; Budesonide and formoterol; Budesonide/ formoterol fumurate dihydrate / glycopyrronium bromide; Formoterol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E05%2E02&SubSectionID=A100
+c1_esterase_inhibitor_human,,,Not found in the saved SWL formulary items,
+calamine,,Y,SWL: Calamine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E03&SubSectionID=A100
+calcium_chloride,,Y,SWL: Calcium Chloride 10%; Calcium chloride Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B260
+calcium_lactate_gluconate_calcium_carbonate,,Y,SWL: Calcium Carbonate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E05%2E02%2E02&SubSectionID=A100
+capsaicin,,Y,SWL: Capsaicin; Capsaicin (Zacin®) 0.025% Cream; Capsaicin 0.075%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E03%2E02&SubSectionID=C100
+carbamazepine,,Y,SWL: Carbamazepine; Carbamazepine Tablets,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02&SubSectionID=A100
+carbetocin,,Y,SWL: Carbetocin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
+carbimazole,,Y,SWL: Carbimazole,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E02%2E02&SubSectionID=A100
+carboprost,,Y,SWL: Carboprost,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
+carmellose,,Y,SWL: Carmellose 0.5% & glycerin 0.9%; Carmellose sodium 0.5% & 1%; Carmellose sodium 0.5% & 1% (preservative free),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E08%2E01&SubSectionID=A100
+cefotaxime,,Y,SWL: Cefotaxime,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E02%2E01&SubSectionID=A100
+chlorhexidine,,Y,SWL: Chlorhexidine 0.1% and neomycin 0.5% nasal cream; Chlorhexidine 0.5% (Aqueous); Chlorhexidine 4% cleansing solution; Chlorhexidine gel 1% for MRSA decolonisation (+3 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+chlorpromazine,,Y,SWL: Chlorpromazine; Chlorpromazine (Palliative Care); Chlorpromazine Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E04&SubSectionID=A100
+cinnarizine,,Y,SWL: Cinnarizine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=I100
+ciprofloxacin_dexamethasone,,Y,SWL: Ciprofloxacin; Ciprofloxacin 0.3% eye drops; Ciprofloxacin 2mg/ml ear drops; Dexamethasone (+7 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E02%2E02&SubSectionID=A100
+clobazam,,Y,SWL: Clobazam,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E08%2E01&SubSectionID=O100
+clobetasol,,Y,"SWL: Clobetasol Propionate 0.05%; Clobetasol propionate (Betnovate®) 1 in 4 with 5% Coal tar solution in White Soft Paraffin; Clobetasol propionate 0.05%, neomycin sulphate 0.5% and nystatin 100 000 units/g",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E04&SubSectionID=A100
+clobetasone,,Y,"SWL: Clobetasone Butyrate 0.05%; Clobetasone butyrate 0.05%, oxytetracycline 3% and nystatin 100 000 units/g",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E04&SubSectionID=A100
+co_beneldopa,,Y,SWL: Co-Beneldopa,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E09%2E01&SubSectionID=C100
+co_trimoxazole,,Y,SWL: Co-trimoxazole,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E08&SubSectionID=A100
+conestat_alfa,,Y,SWL: Conestat alfa,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E04%2E03&SubSectionID=C100
+crotamiton,,Y,SWL: Crotamiton,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E03&SubSectionID=A100
+cyproheptadine,,Y,SWL: Cyproheptadine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
+dantrolene,,Y,SWL: Dantrolene; Dantrolene Injection; Dantrolene sodium injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E02%2E02&SubSectionID=A100
+desferrioxamine,,Y,SWL: Desferrioxamine Injection; Desferrioxamine Mesilate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B280
+desmopressin,,Y,SWL: Desmopressin; Desmopressin 15micrograms/ml,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E05%2E02&SubSectionID=B100
+diamorphine,,Y,SWL: Diamorphine; Diamorphine (palliative care),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E02&SubSectionID=A100
+dicobalt_edetate,,,Not found in the saved SWL formulary items,
+diltiazem,,Y,SWL: Diltiazem; Diltiazem 2%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E07%2E04&SubSectionID=A100
+dimeticone,,Y,SWL: Dimeticone (Hedrin®),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E10%2E04&SubSectionID=A100
+dinoprostone,,Y,SWL: Dinoprostone; Dinoprostone 10mg,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
+diphenhydramine,,,Not found in the saved SWL formulary items,
+dobutamine,,Y,SWL: Dobutamine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E07%2E01&SubSectionID=A100
+docusate,,Y,SWL: Docusate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E02&SubSectionID=A100
+domperidone,,Y,SWL: Domperidone; Domperidone (use as galactagogue - off-label),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=K100
+dopamine,,Y,SWL: Dopamine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E07%2E01&SubSectionID=A100
+dorzolamide,,Y,SWL: Dorzolamide 20mg/\ml; Dorzolamide 20mg/ml (preservative free); Dorzolamide 20mg/ml with Timolol 5mg/ml (preservative free),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E06&SubSectionID=E100
+doxylamine_pyridoxine,,Y,SWL: Doxylamine succinate 10mg and pyridoxine hydrochloride 10mg; Pyridoxine (high dose injection); Pyridoxine Hydrochloride,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
+droperidol,,Y,SWL: Droperidol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E06&SubSectionID=J100
+duloxetine,,Y,SWL: Duloxetine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E03%2E04&SubSectionID=A100
+edoxaban,,Y,SWL: Edoxaban,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E02&SubSectionID=A100
+enoxaparin,,Y,SWL: Enoxaparin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E01&SubSectionID=C100
+epoprostenol,,Y,SWL: Epoprostenol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E01&SubSectionID=G100
+ergometrine,,Y,SWL: Ergometrine Maleate; Ergometrine Maleate and Oxytocin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
+ergometrine_oxytocin,,Y,SWL: Ergometrine Maleate; Ergometrine Maleate and Oxytocin; Oxytocin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
+erythromycin,,Y,SWL: Erythromycin; Erythromycin 0.5% eye ointment; Erythromycin 40mg with Zinc Acetate 12mg/mL,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+esmolol,,Y,SWL: Esmolol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E04&SubSectionID=A100
+ethanol,,Y,SWL: Ethanol; Ethanol (alcohol) injection; Ethanol 18% (preservative free),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E08%2E02&SubSectionID=A100
+etilefrine,,,Not found in the saved SWL formulary items,
+etomidate,,Y,SWL: Etomidate injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E01&SubSectionID=A100
+european_viper_snake_venom_antiserum,,,Not found in the saved SWL formulary items,
+febuxostat,,Y,SWL: Febuxostat,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E04&SubSectionID=C100
+ferrous_fumarate,,Y,SWL: Ferrous Fumarate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E01%2E01%2E01&SubSectionID=A100
+ferrous_gluconate,,Y,SWL: Ferrous Gluconate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E01%2E01%2E01&SubSectionID=A100
+fexofenadine,,Y,SWL: Fexofenadine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E04%2E01&SubSectionID=B100
+fidaxomicin,,Y,SWL: Fidaxomicin; Fidaxomicin For patients with enteral tubes,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E07&SubSectionID=J100
+flecainide,,Y,SWL: Flecainide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E03%2E02&SubSectionID=A100
+flumazenil,,Y,SWL: Flumazenil Injection; Flumazenil injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E07&SubSectionID=A100
+fluorometholone,,Y,SWL: Fluorometholone 0.1%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E04%2E01&SubSectionID=A100
+folinic_acid,,Y,SWL: Folinic acid Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
+gabapentin,,Y,SWL: Gabapentin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E07%2E03&SubSectionID=A100
+glycerol,,Y,SWL: Glycerol (Glycerin),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E02&SubSectionID=A100
+heparin,,Y,SWL: Heparin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E01&SubSectionID=B100
+hydralazine,,Y,SWL: Hydralazine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E05%2E01&SubSectionID=A100
+hydromorphone,,,Not found in the saved SWL formulary items,
+hyoscine_hydrobromide,,Y,SWL: Hyoscine Hydrobromide (Motion sickness); Hyoscine hydrobromide (Pallitative care use); Hyoscine hydrobromide injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=15&SubSectionRef=15%2E01%2E03&SubSectionID=A100
+icatibant,,R,SWL: Icatibant,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E04%2E03&SubSectionID=C100
+iodine,,Y,SWL: Iodine and Iodide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E02%2E02&SubSectionID=A100
+isoprenaline,,Y,SWL: Isoprenaline,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E07%2E01&SubSectionID=A100
+isopropyl_alcohol,,,Not found in the saved SWL formulary items,
+ivermectin,,Y,SWL: Ivermectin; Ivermectin cream,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E06&SubSectionID=A100
+lactulose,,Y,SWL: Lactulose,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E04&SubSectionID=A100
+levodopa,,R,SWL: Levodopa-Carbidopa Intestinal Gel (LCIG),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E09%2E01&SubSectionID=C100
+levodopa_carbidopa_entacapone,,Y,SWL: Entacapone; Levodopa-Carbidopa Intestinal Gel (LCIG),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E09%2E01&SubSectionID=E100
+levothyroxine,,Y,SWL: Levothyroxine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E02%2E01&SubSectionID=A100
+lidocaine_adrenaline,,Y,"SWL: Adrenaline; Adrenaline / Epinephrine 1 in 10,000 (dilute); Adrenaline / epinephrine 1 in 1,000; Adrenaline / epinephrine IM for self-administration (+14 more)",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E05&SubSectionID=A100
+lidocaine_chlorhexidine,,Y,SWL: Chlorhexidine 0.1% and neomycin 0.5% nasal cream; Chlorhexidine 0.5% (Aqueous); Chlorhexidine 4% cleansing solution; Chlorhexidine gel 1% for MRSA decolonisation (+17 more),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+lidocaine_phenylephrine,,Y,"SWL: Lidocaine 0.2% in 5% glucose; Lidocaine 0.5%, 1% & 2%; Lidocaine 1% & 2%; Lidocaine 10% spray (+13 more)",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E05&SubSectionID=C100
+linezolid,,Y,SWL: Linezolid,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E07&SubSectionID=F100
+liothyronine,,Y,SWL: Liothyronine (IV); Liothyronine (oral),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E02%2E01&SubSectionID=A100
+liquid_paraffin,,,Not found in the saved SWL formulary items,
+loratadine,,Y,SWL: Loratadine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E04%2E01&SubSectionID=B100
+magnesium_aspartate,,Y,SWL: Magnesium Aspartate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E05%2E01%2E03&SubSectionID=A100
+magnesium_citrate,,,Not found in the saved SWL formulary items,
+malathion,,Y,SWL: Malathion 0.5% (Derbac-M®),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E10%2E04&SubSectionID=A100
+mefenamic_acid,,Y,SWL: Mefenamic Acid,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E01&SubSectionID=A100
+menthol,,Y,SWL: Menthol in aqueous cream,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E03&SubSectionID=A100
+methadone,,Y,SWL: Methadone,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E10%2E03&SubSectionID=B100
+methyldopa,,Y,SWL: Methyldopa,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E05%2E02&SubSectionID=A100
+methylprednisolone,,Y,SWL: Methylprednisolone; Methylprednisolone Acetate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E01%2E02%2E02&SubSectionID=A100
+miconazole,,Y,SWL: Miconazole; Miconazole 2% oral gel,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E03%2E02&SubSectionID=B100
+misoprostol,,Y,"SWL: Misoprostol Tablets, Vaginal delivery system",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
+moxifloxacin,,Y,SWL: Moxifloxacin; Moxifloxacin 0.5% eye drops,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+mupirocin,,Y,SWL: Mupirocin 2%; Mupirocin 2% nasal ointment,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E02%2E03&SubSectionID=B100
+naldemedine,,Y,SWL: Naldemedine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E06&SubSectionID=A100
+naloxegol,,Y,SWL: Naloxegol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E06&SubSectionID=A100
+neomycin,,R,SWL: Neomycin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E04&SubSectionID=A100
+nicardipine,,Y,SWL: Nicardipine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E06%2E02&SubSectionID=A100
+nifedipine,,Y,SWL: Nifedipine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E06%2E02&SubSectionID=A100
+nimodipine,,Y,SWL: Nimodipine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E06%2E02&SubSectionID=A100
+normal_immunoglobulin_human,,,Not found in the saved SWL formulary items,
+octreotide,,Y,SWL: Octreotide; Octreotide Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
+ofloxacin,,Y,SWL: Ofloxacin; Ofloxacin 0.3%; Ofloxacin 0.3% Eye drops,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E03%2E01&SubSectionID=A100
+oxybuprocaine,,R,SWL: Oxybuprocaine 0.4%,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E07&SubSectionID=A100
+oxytocin,,Y,SWL: Oxytocin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E01%2E01&SubSectionID=A100
+pamidronate,,Y,SWL: Pamidronate disodium,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E06%2E02&SubSectionID=B100
+patiromer,,Y,SWL: Patiromer calcium,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E02%2E01%2E01&SubSectionID=B100
+peppermint,,Y,SWL: Peppermint Oil; Peppermint water,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E02&SubSectionID=C100
+permethrin,,Y,SWL: Permethrin 1% (Lyclear®); Permethrin 5% (Lyclear®),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E10%2E04&SubSectionID=A100
+phenazone_lidocaine,,Y,"SWL: Lidocaine 0.2% in 5% glucose; Lidocaine 0.5%, 1% & 2%; Lidocaine 1% & 2%; Lidocaine 10% spray (+11 more)",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E01%2E02&SubSectionID=A100
+phenothrin,,,Not found in the saved SWL formulary items,
+phentolamine,,Y,SWL: Phentolamine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E05%2E04&SubSectionID=B100
+phenylephrine,,Y,SWL: Phenylephrine; Phenylephrine Hydrochloride Preservative free; Phenylephrine Hydrochloride and Tropicamide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E05&SubSectionID=C100
+phosphate,,Y,SWL: Phosphate Polyfusor®; Phosphate supplement,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E05%2E02%2E01&SubSectionID=A100
+physostigmine,,,Not found in the saved SWL formulary items,
+potassium_iodide,,Y,SWL: Potassium Iodide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E02%2E02&SubSectionID=A100
+povidone_iodine,,Y,SWL: Povidone-Iodine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13%2E11%2E04&SubSectionID=A100
+pralidoxime_chloride,,Y,SWL: Pralidoxime chloride,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
+prednisone,,,Not found in the saved SWL formulary items,
+pregabalin,,Y,"SWL: Pregabalin; Pregabalin (Epilepsy); Pregabalin capsules, tablets, oral solution",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02%2E03&SubSectionID=A100
+procainamide,,Y,SWL: Procainamide,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E03%2E02&SubSectionID=C100
+procyclidine,,Y,SWL: Procyclidine Injection; Procyclidine hydrochloride,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=A100
+proguanil,,Y,SWL: Proguanil Hydrochloride (malaria prophylaxis); Proguanil Hydrochloride (malaria treatment); Proguanil Hydrochloride with Atovaquone (malaria prophylaxis); Proguanil Hydrochloride with Atovaquone (malaria treatment),https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E04%2E01&SubSectionID=K100
+promethazine_teoclate,,,Not found in the saved SWL formulary items,
+propranolol,,Y,SWL: Propranolol,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E04&SubSectionID=A100
+propylthiouracil,,Y,SWL: Propylthiouracil,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=6&SubSectionRef=06%2E02%2E02&SubSectionID=A100
+protamine,,Y,SWL: Protamine Sulphate; Protamine Sulphate Injection,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B190
+quetiapine,,Y,SWL: Quetiapine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E02%2E01&SubSectionID=B100
+quinine_dihydrochloride,,R,SWL: Quinine dihydrochloride,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=10&SubSectionRef=10%2E02%2E02&SubSectionID=C100
+raltegravir,,Y,SWL: Raltegravir,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E03%2E01&SubSectionID=D100
+reteplase,,Y,SWL: Reteplase,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E10%2E02&SubSectionID=A100
+rifampicin,,Y,"SWL: Rifampicin; Rifampicin and Isoniazid; Rifampicin, Isoniazid and Pyrazinamide; Rifampicin, Isoniazid, Pyrazinamide and Ethambutol",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E01%2E09&SubSectionID=A100
+romiplostim,,Y,SWL: Romiplostim,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E01%2E04&SubSectionID=A100
+rotigotine,,Y,SWL: Rotigotine,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=4&SubSectionRef=04%2E09%2E01&SubSectionID=B100
+senna,,Y,SWL: Senna,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E06%2E02&SubSectionID=A100
+silver_nitrate,,,Not found in the saved SWL formulary items,
+simeticone,,Y,SWL: Simeticone,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E01%2E01&SubSectionID=E100
+sodium_citrate,,Y,SWL: Sodium Citrate; Sodium Citrate 10.11%; Sodium citrate 0.3M,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=1&SubSectionRef=01%2E01%2E02&SubSectionID=B100
+sodium_nitroprusside,,Y,SWL: Sodium nitroprusside,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E05%2E01&SubSectionID=A100
+sodium_thiosulfate,,Y,SWL: Sodium thiosulfate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=18&SubSectionRef=18&SubSectionID=B340
+sodium_zirconium_cyclosilicate,,Y,SWL: Sodium zirconium cyclosilicate,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=9&SubSectionRef=09%2E02%2E01%2E01&SubSectionID=B100
+tamsulosin,,Y,SWL: Tamsulosin M/R,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=7&SubSectionRef=07%2E04%2E01&SubSectionID=B100
+tenofovir_disoproxil,,,Not found in the saved SWL formulary items,
+terbutaline,,Y,SWL: Terbutaline,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=3&SubSectionRef=03%2E01%2E01%2E01&SubSectionID=B100
+tetanus_vaccine,,,Not found in the saved SWL formulary items,
+timolol,,Y,"SWL: Timolol 0.1%; Timolol 0.25%, 0.5%; Timolol 0.25%,0.5%",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E06&SubSectionID=B100
+tinzaparin,,Y,SWL: Tinzaparin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E01&SubSectionID=C100
+tropicamide,,Y,"SWL: Tropicamide; Tropicamide 0.2mg, phenylephrine hydrochloride 3.1mg and lidocaine hydrochloride 10mg",https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=11&SubSectionRef=11%2E01&SubSectionID=A100
+valaciclovir,,Y,SWL: Valaciclovir,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E03%2E02%2E01&SubSectionID=A100
+warfarin,,Y,SWL: Warfarin,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=2&SubSectionRef=02%2E08%2E02&SubSectionID=A100
+white_soft_paraffin,,,Not found in the saved SWL formulary items,
+xylometazoline,,Y,SWL: Xylometazoline 0.05% child nasal drops; Xylometazoline 0.1% adult nasal drops,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=12&SubSectionRef=12%2E02%2E02&SubSectionID=B100
+zanamivir,,Y,SWL: Zanamivir Injection; Zanamivir inhalation,https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=5&SubSectionRef=05%2E03%2E04&SubSectionID=A100

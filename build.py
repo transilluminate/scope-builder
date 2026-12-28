@@ -17,7 +17,7 @@ DIST = Path(os.environ.get('SCOPE_DIST') or ROOT / 'dist').resolve()
 SHARED = ['legal/professions.csv', 'legal/cd_named.csv', 'legal/routes.csv', 'legal/sources.csv', 'medicines.csv',
           'dmd/medicine_routes.csv', 'dmd/dmd_release.csv', 'frozen_ids.csv']
 TRUST = ['trust.csv', 'profiles.csv', 'menu.csv']
-FORMULARY_HEADER = 'medicine_id,route,status,bnf_chapter,note,url\n'
+FORMULARY_HEADER = 'medicine_id,route,status,note,url\n'
 # formulary details from data/formularies/<id>/about.csv, shown to the page as these trust.csv keys
 FORMULARY_KEYS = {'name': 'formulary_name', 'full_name': 'formulary_source', 'url': 'formulary_url', 'imported': 'formulary_imported',
                   'licence': 'formulary_licence', 'permission': 'formulary_permission'}
@@ -228,7 +228,7 @@ def about_body(t, built):
 </ul></div>
 
 <h2>Privacy</h2>
-<p>The builder runs entirely in your browser. Nothing you enter is sent anywhere. Your draft and your details are kept in this browser's storage on your device as you go, so a refresh or a visit to another page loses nothing; <b>Menu → Start over</b> discards the draft and <b>Forget my details</b> clears your details. <b>Menu → Save to a file</b> downloads everything to your own device, to open later or elsewhere. If you choose <b>Keep on this device</b> for a finished scope, its link is kept too, so the page can open straight to it from your home screen; <b>Remove from this device</b> deletes it. Formulary badges link to the formulary's own website.</p>
+<p>The builder runs entirely in your browser. Nothing you enter is sent anywhere. Your draft and your details are kept in this browser's storage on your device as you go, so a refresh or a visit to another page loses nothing; <b>Menu → Start over</b> discards the draft and <b>Forget my details</b> clears your details. <b>Menu → Save to a file</b> downloads everything to your own device, to open later or elsewhere. If you choose <b>Keep on this device</b> for a finished scope, its link is kept too, so the page can open straight to it from your home screen; <b>Remove from this device</b> deletes it. Formulary badges link to the formulary's own website, and SPC links open emc's search for that medicine's name.</p>
 
 <h2>How it works</h2>
 <ol>
@@ -245,8 +245,9 @@ def about_body(t, built):
 <h2 id="sources">Data sources and dates</h2>
 <div class="tbl"><table><thead><tr><th>Source</th><th>Used for</th><th>Version / checked</th></tr></thead><tbody>
 {legal_rows}
-<tr><td><a href="https://isd.digital.nhs.uk/trud">NHS dm+d</a> (NHSBSA, via TRUD)</td><td>Medicine codes, BNF codes, controlled-drug schedule of every product by route</td><td>{esc(D.get('dmd_release'))} ({esc(fmt_date(D.get('release_date')))})</td></tr>
+<tr><td><a href="https://isd.digital.nhs.uk/trud">NHS dm+d</a> (NHSBSA, via TRUD)</td><td>Medicine codes, controlled-drug schedule of every product by route</td><td>{esc(D.get('dmd_release'))} ({esc(fmt_date(D.get('release_date')))})</td></tr>
 <tr><td><a href="{esc(T.get('formulary_url'))}">{esc(T.get('formulary_source'))}</a></td><td>Formulary status (formulary, restricted, not found) and links. Licence: {esc(T.get('formulary_licence') or 'not recorded')}. Permission to republish: {esc(T.get('formulary_permission') or 'not recorded')}.</td><td>Imported {esc(fmt_date(T.get('formulary_imported')))}</td></tr>
+<tr><td><a href="https://www.medicines.org.uk/emc">emc</a> (Datapharm)</td><td>"SPC ↗" links to emc's search for each medicine, with Datapharm's permission. Nothing is copied from emc.</td><td>Links only</td></tr>
 <tr><td>Menu and profiles</td><td>Presentations, medicines and routes offered, and the profiles</td><td>{len(menu)} rows, {unrev} unreviewed; {len(profs)} profiles</td></tr>
 </tbody></table></div>
 <p class="small">Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>: medicine data from the NHS Dictionary of Medicines and Devices (NHS Business Services Authority, via NHS TRUD) and legislation from legislation.gov.uk. Formulary statuses belong to the formulary's owner. The builder's code is MIT licensed and its own content is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>

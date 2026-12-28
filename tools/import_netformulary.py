@@ -12,7 +12,7 @@ about.csv (copy data/formularies/swl/about.csv and edit it). Every Trust whose t
 formulary,<id> then uses it. Links to each medicine's formulary section use the url in about.csv.
 
 It writes into data/formularies/<id>/:
-  formulary.csv        one row per menu medicine: Y / R / N / blank, its BNF chapter, and the matched items as a note
+  formulary.csv        one row per menu medicine: Y / R / N / blank, a link, and the matched items as a note
 
 Status: a row on a formulary report is Y, or R if it shows the "Restricted" icon.
 A row on a non-formulary report is N. A medicine with no match keeps a blank status.
@@ -55,14 +55,6 @@ ALIASES = {
     'nicotine': ['nicotine'],
 }
 SKIP = set()  # classes that cannot match a single formulary entry
-# Where most matching entries sit in a topical chapter (eye, skin, ENT), name the chapter for the systemic use.
-CHAPTER = {
-    'prednisolone': '6', 'hydrocortisone': '6', 'diclofenac': '10', 'magnesium_sulfate': '9',
-    'sodium_bicarbonate': '9', 'alteplase': '2', 'atropine': '15',
-    'glycopyrronium': '15', 'ipratropium_bromide': '3', 'chloramphenicol': '11', 'aciclovir': '5',
-    'clotrimazole': '13', 'fusidic_acid': '13', 'doxycycline': '5', 'metronidazole': '5', 'mannitol': '2', 'ulipristal': '7',
-    'adrenaline': '3', 'aspirin': '2', 'codeine_phosphate': '4', 'lorazepam': '4', 'midazolam': '4', 'tetracaine': '11', 'naloxone': '18',
-}
 
 
 def parse(path):
@@ -122,7 +114,7 @@ def main(folder, fid):
     menu_ids = sorted(meds)  # every shared medicine, so the formulary serves every Trust that uses it
     rows, counts = [], {'Y': 0, 'R': 0, 'N': 0, '': 0}
     for mid in menu_ids:
-        status, note, chapter, url = '', '', '', ''
+        status, note, url = '', '', ''
         if mid not in SKIP:
             terms = ALIASES.get(mid) or [norm(re.sub(r'\(.*?\)', '', meds[mid]['name']))]
             hits = [i for i in items if any(re.match(re.escape(t) + r'\b', norm(i['name'])) or re.match(re.escape(t) + r'\b', norm(i['brand'])) for t in terms)]
@@ -132,17 +124,12 @@ def main(folder, fid):
                 url = next((base + h['url'] for h in hits if h['status'] == status and h['url']), '')
                 names = sorted({h['name'] + (' [restricted]' if h['status'] == 'R' else ' [non-formulary]' if h['status'] == 'N' else '') for h in hits})
                 note = f'{label}: ' + '; '.join(names[:4]) + (f' (+{len(names) - 4} more)' if len(names) > 4 else '')
-                chs = [h['chapter'] for h in hits]
-                want = [c for c in chs if c.split()[0] == CHAPTER.get(mid)]
-                exact = [h['chapter'] for h in hits if norm(h['name']) in terms]
-                pool = exact or chs  # most common chapter; a tie goes to the lower chapter number, so every run agrees
-                chapter = (want or sorted(set(pool), key=lambda c: (-pool.count(c), int(c.split()[0]))))[0]
             else:
                 note = f'Not found in the imported formulary reports ({len(chapters)} chapters)'
         counts[status] += 1
-        rows.append({'medicine_id': mid, 'route': '', 'status': status, 'bnf_chapter': chapter, 'note': note, 'url': url})
+        rows.append({'medicine_id': mid, 'route': '', 'status': status, 'note': note, 'url': url})
     with open(out_dir / 'formulary.csv', 'w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=['medicine_id', 'route', 'status', 'bnf_chapter', 'note', 'url'])
+        w = csv.DictWriter(f, fieldnames=['medicine_id', 'route', 'status', 'note', 'url'])
         w.writeheader(); w.writerows(rows)
 
     # record the import date so pages can show how current the formulary is

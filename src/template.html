@@ -338,9 +338,8 @@ function renderSetup() {
     `<span>Data: ${[D.dmd_release && `dm+d ${esc(D.dmd_release.replace('Release ', ''))}`, T.formulary_name && `${esc(T.formulary_name)} ${esc(fmtDate(T.formulary_imported))}`, `built ${esc(fmtDate(RAW.__built))}`].filter(Boolean).join(' · ')}${M.unreviewed ? ` · <b>${M.unreviewed}/${M.menuRows} rows unreviewed</b>` : ''} · <a href="about.html#sources">sources</a></span>`,
     ...(kept() ? [`<span><a href="#s=${esc(kept())}"><b>Open the scope kept on this device →</b></a></span>`] : []),
   ].join('');
-  // the formulary's own chapters and A-Z: no clinical grouping of ours for a pharmacist to dispute
-  const hasBnf = Object.values(M.form).some(f => f.bnf_chapter);
-  $('groupBy').innerHTML = [...(hasBnf ? [['bnf', 'Group by formulary chapter']] : []), ['az', 'Medicines A–Z'], ['profile', 'Group by profile']]
+  // the menu's own clinical areas, not the BNF's chapters
+  $('groupBy').innerHTML = [['system', 'Group by clinical area'], ['az', 'Medicines A–Z'], ['profile', 'Group by profile']]
     .map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
   if (![...$('groupBy').options].some(o => o.value === state.groupBy)) state.groupBy = $('groupBy').options[0].value;
   $('groupBy').value = state.groupBy;
@@ -372,14 +371,12 @@ function visibleItems() {
   });
 }
 // returns Map(groupName -> Map(medicine_id -> {med, items, uses}))
-// the formulary's chapter for a medicine; failing that, the chapter of its dm+d BNF code, named as the formulary names it
-function chapterOf(med) {
-  const f = M.form[med.medicine_id + '|*']?.bnf_chapter;
-  if (f) return f;
-  if (!M.chapterNames) { M.chapterNames = {}; Object.values(M.form).forEach(r => { const n = parseInt(r.bnf_chapter); if (n && !M.chapterNames[n]) M.chapterNames[n] = r.bnf_chapter; }); }
-  const n = parseInt(med.bnf);
-  return (n && M.chapterNames[n]) || 'Not yet matched to a chapter';
-}
+// a route's clinical area: the first of its menu areas, in the menu's own order
+const sysRank = s => { const i = M.systemOrder.indexOf(s); return i < 0 ? 999 : i; };
+const systemOf = it => it.uses.reduce((a, u) => sysRank(u.system) < sysRank(a) ? u.system : a, it.uses[0]?.system || 'Other');
+const bySystem = (a, c) => sysRank(a) - sysRank(c);
+// a plain link to emc's search for the medicine (permission to link given by Datapharm, Dec 2026); nothing is fetched or checked
+const emcHTML = med => !med.dmd_vtm ? '' : `<a class="badge b-mute no-print" href="https://www.medicines.org.uk/emc/search?q=${encodeURIComponent(med.name)}" target="_blank" rel="noopener noreferrer" title="Search emc for the SPC and patient leaflet of ${esc(med.name)}">SPC ↗</a>`;
 function grouped(items) {
   const g = new Map();
   const add = (gname, it, uses) => {
@@ -395,9 +392,8 @@ function grouped(items) {
     // profiles add up, so a route shows under the first ticked profile that has it (Core first)
     const ticked = M.profiles.filter(p => state.profiles.has(p.profile_id));
     items.forEach(it => { const p = ticked.find(p => it.prof[p.profile_id]); add(p ? p.name : 'Outside your profiles', it, it.uses); });
-  } else if (state.groupBy === 'bnf') {
-    const ch = it => chapterOf(it.med);
-    [...items].sort((a, b) => (parseInt(ch(a)) || 99) - (parseInt(ch(b)) || 99)).forEach(it => add(ch(it), it, it.uses));
+  } else if (state.groupBy === 'system') {
+    [...items].sort((a, b) => bySystem(systemOf(a), systemOf(b))).forEach(it => add(systemOf(it), it, it.uses));
   } else {
     items.forEach(it => add(it.med.name[0].toUpperCase(), it, it.uses));
   }
@@ -422,15 +418,11 @@ function routeRowHTML(it) {
     <div>${chips}${routeForm ? fBadge(F) : ''}${reason}</div>
     <div>${decision}</div>${note}</div>`;
 }
-function codes(med) {
-  const bits = [med.bnf && `BNF ${med.bnf.split('.').map(Number).join('.').replace(/(\.0)+$/, '')}`].filter(Boolean);
-  return bits.length ? `<span class="codes" title="dm+d: ${esc(med.dmd_name)} (${esc(med.dmd_vtm)})">${esc(bits.join(' · '))}</span>` : '';
-}
 function medCardHTML(m) {
   const F = formulary(m.med), sch = m.med.cd_schedule;
   const multi = m.items.filter(it => L(it).state !== 'blocked').length > 1;
   return `<article class="med" data-med="${esc(m.med.medicine_id)}">
-    <header><h3>${esc(m.med.name)}</h3>${sch ? `<span class="badge b-cd">CD Sch ${esc(sch.replace('-', ' pt '))}</span>` : ''}${fBadge(F)}${codes(m.med)}
+    <header><h3>${esc(m.med.name)}</h3>${sch ? `<span class="badge b-cd">CD Sch ${esc(sch.replace('-', ' pt '))}</span>` : ''}${fBadge(F)}${emcHTML(m.med)}
       ${F.f?.note ? `<span class="fnote">${esc(F.f.note)}</span>` : ''}
       ${multi ? `<span class="medall no-print"><select class="medbulk" aria-label="Set every route of ${esc(m.med.name)}"><option value="">All routes…</option>${DECISIONS.slice(1).map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></span>` : ''}</header>
     <div class="pres">${m.pres.size ? `Used for: ${[...m.pres].slice(0, 8).map(esc).join(' · ')}${m.pres.size > 8 ? ` <span class="small">+${m.pres.size - 8} more</span>` : ''}` : ''}${m.med.note && sch ? ` <span class="small">(${esc(m.med.note)})</span>` : ''}</div>
@@ -1075,8 +1067,7 @@ function mxSet(col, it, on) {
 const mxChanges = () => Object.values(MX.chg).reduce((n, c) => n + c.add.size + c.del.size, 0) + MX.extra.length;
 function mxOpen() {
   if (!MX) mxLoad();
-  const hasBnf = Object.values(M.form).some(f => f.bnf_chapter);
-  $('mxGroup').innerHTML = [...(hasBnf ? [['bnf', 'Formulary chapter']] : []), ['az', 'A–Z']].map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+  $('mxGroup').innerHTML = [['system', 'Clinical area'], ['az', 'A–Z']].map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
   if (![...$('mxGroup').options].some(o => o.value === MX.group)) MX.group = $('mxGroup').options[0].value;
   $('mxGroup').value = MX.group; $('mxQ').value = MX.q; $('mxShow').value = MX.show;
   $('mxNewFrom').innerHTML = '<option value="">nothing</option>' + mxCols().map(c => `<option value="${esc(c.id)}">${esc(c.short)}</option>`).join('');
@@ -1109,9 +1100,9 @@ function mxGroupCount(tb, cols) {
 }
 function mxRender() {
   const cols = mxCols(), items = mxVisible(cols);
-  const key = it => MX.group === 'bnf' ? chapterOf(it.med) : it.med.name[0].toUpperCase(), g = new Map();
+  const key = it => MX.group === 'system' ? systemOf(it) : it.med.name[0].toUpperCase(), g = new Map();
   items.forEach(it => { const k = key(it); g.has(k) ? g.get(k).push(it) : g.set(k, [it]); });
-  const order = [...g.keys()].sort(MX.group === 'bnf' ? (a, c) => (parseInt(a) || 99) - (parseInt(c) || 99) : (a, c) => a.localeCompare(c));
+  const order = [...g.keys()].sort(MX.group === 'system' ? bySystem : (a, c) => a.localeCompare(c));
   const sortIt = (a, c) => a.med.name.localeCompare(c.med.name) || M.items.indexOf(a) - M.items.indexOf(c);
   const row = it => `<tr data-k="${esc(it.key)}"><th scope="row"><span class="cmp-med">${esc(it.med.name)}</span> <span class="rp f-${esc(it.route.family)}" title="${esc(it.route.name)}">${esc(it.route.short)}</span>${it.med.cd_schedule ? ` <span class="badge b-cd">CD ${esc(it.med.cd_schedule.replace('-', ' pt '))}</span>` : ''}</th>${cols.map((c, ci) => mxCell(c, it, ci)).join('')}</tr>`;
   $('mxTable').innerHTML = items.length ? `<table class="cmp">
@@ -1154,8 +1145,8 @@ function mxWire() {
   $('mxDownload').onclick = () => {
     const cols = mxCols(), rows = M.items.filter(it => cols.some(c => c.has(it)));
     const q = v => /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
-    const lines = [['medicine_id', 'route', 'medicine', 'route_name', 'chapter', ...cols.map(c => c.id)].join(','),
-      ...rows.map(it => [it.med.medicine_id, it.route.route_id, it.med.name, it.route.name, chapterOf(it.med), ...cols.map(c => c.has(it) ? 'Y' : '')].map(v => q(String(v))).join(','))];
+    const lines = [['medicine_id', 'route', 'medicine', 'route_name', 'clinical_area', ...cols.map(c => c.id)].join(','),
+      ...rows.map(it => [it.med.medicine_id, it.route.route_id, it.med.name, it.route.name, systemOf(it), ...cols.map(c => c.has(it) ? 'Y' : '')].map(v => q(String(v))).join(','))];
     const f = `${RAW.__trust}-profiles.csv`;
     download(f, lines.join('\r\n') + '\r\n', 'text/csv');
     $('mxMsg').innerHTML = `Downloaded <b>${esc(f)}</b>: ${rows.length} rows, one Y column per profile. It opens in Excel. Column names are profile ids${MX.extra.length ? '; new profiles are named from their column' : ''}.`;

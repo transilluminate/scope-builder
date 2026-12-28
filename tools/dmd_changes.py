@@ -4,7 +4,7 @@
     python3 tools/dmd_changes.py [summary.md]
 
 Prints a Markdown summary (or writes it to the file given) and exits with status 0 if medicine
-codes, names, BNF sections, controlled-drug schedules or route coverage changed, or 1 if only the
+codes, names, controlled-drug schedules or route coverage changed, or 1 if only the
 release details did. Used by .github/workflows/refresh-dmd.yml. Standard library only.
 """
 import csv, io, subprocess, sys
@@ -48,7 +48,7 @@ def main(argv):
             lines += changes
             lines.append('')
     if not meaningful:
-        lines.append('No changes to medicine codes, names, BNF sections, schedules or routes.')
+        lines.append('No changes to medicine codes, names, schedules or routes.')
     text = '\n'.join(lines) + '\n'
     if argv:
         Path(argv[0]).write_text(text, encoding='utf-8')

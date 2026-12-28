@@ -133,7 +133,6 @@ a.badge{text-decoration:none}a.badge:hover{text-decoration:underline}
 .med>header{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:12px 14px 2px}
 .med .pres{padding:2px 14px 10px;font-size:13px;color:var(--muted)}
 .med .fnote{font-size:12px;color:var(--muted)}
-.med .codes{font-size:11.5px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
 .medall{margin-left:auto}.medall select{width:auto;font-size:12.5px;color:var(--muted)}
 .rr{display:grid;grid-template-columns:84px 1fr 230px;gap:6px 12px;align-items:center;padding:9px 14px;border-top:1px solid var(--line);border-left:5px solid transparent}
 .rr .reason{font-size:12px;color:var(--muted);display:block;margin-top:2px}

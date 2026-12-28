@@ -144,7 +144,7 @@ def main(trust='krft'):
         for v in vt:
             by_vtm[v] = mid
         new_meds.append({'medicine_id': mid, 'name': r['name'], 'cd_schedule': '', 'cd_ingredient': '', 'dmd_vtm': ' '.join(vt),
-                         'dmd_vtm_prev': '', 'dmd_name': '', 'bnf': '', 'note': SOURCE})
+                         'dmd_vtm_prev': '', 'dmd_name': '', 'note': SOURCE})
         return mid
 
     given = []
@@ -311,17 +311,16 @@ def main(trust='krft'):
         for m in new_meds:
             terms = [norm(re.sub(r'\(.*?\)', '', n)) for n in [m['name']] + [x for x in m['name'].split(' + ')]]
             hits = [i for i in items if any(re.match(re.escape(t) + r'\b', norm(i['name'])) or re.match(re.escape(t) + r'\b', norm(i['brand'])) for t in terms if t)]
-            row = {'medicine_id': m['medicine_id'], 'route': '', 'status': '', 'bnf_chapter': '', 'note': f'Not found in the saved {label} formulary items', 'url': ''}
+            row = {'medicine_id': m['medicine_id'], 'route': '', 'status': '', 'note': f'Not found in the saved {label} formulary items', 'url': ''}
             if hits:
                 ss = {h['status'] for h in hits}
                 st = 'Y' if 'Y' in ss else 'R' if 'R' in ss else 'N'
-                chs = [h['chapter'] for h in hits]
                 names = sorted({h['name'] for h in hits})
-                row.update(status=st, bnf_chapter=sorted(set(chs), key=lambda c: (-chs.count(c), int(c.split()[0])))[0],
+                row.update(status=st,
                            note=f'{label}: ' + '; '.join(names[:4]) + (f' (+{len(names) - 4} more)' if len(names) > 4 else ''),
                            url=next((base + h['url'] for h in hits if h['status'] == st and h['url']), ''))
             form.append(row)
-        write(DATA / 'formularies' / fid / 'formulary.csv', ['medicine_id', 'route', 'status', 'bnf_chapter', 'note', 'url'], form)
+        write(DATA / 'formularies' / fid / 'formulary.csv', ['medicine_id', 'route', 'status', 'note', 'url'], form)
 
     # 7. the review sheet
     names = {m['medicine_id']: m['name'] for m in meds}
