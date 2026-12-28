@@ -35,7 +35,9 @@ The build makes a small static site, ready for GitHub Pages:
 | `dist/index.html` | Trust picker, with search |
 | `dist/trusts.json` | Machine-readable list of the Trusts |
 | `dist/<trust>/index.html` | The builder: one self-contained file that also works offline, emailed or on a shared drive |
-| `dist/<trust>/about.html` | Disclaimer, privacy, data sources and dates |
+| `dist/<trust>/about.html` | What it is, disclaimer, how it works, privacy |
+| `dist/<trust>/sources.html` | Data sources, dates and licences, and what is taken from the formulary |
+| `dist/<trust>/accessibility.html` | Accessibility statement and display settings |
 | `dist/<trust>/legal.html` | Full legal basis: every profession, the named CD lists, route wording, open questions |
 
 Every page has the same header: **Build · Check · Document**, plus a **Menu** with the information pages, *Open a saved file*, *Save to a file*, *Start over*, and, for profile admins, the **Profiles matrix** and *Save my scope as a profile*. On a phone the three modes sit in a bar at the bottom of the screen.
@@ -62,7 +64,7 @@ What each hand-off keeps: a scope link carries the decisions, profession, profil
 - **Shortcuts:**
   - *All routes…* sets a whole medicine at once.
   - *Set all unreviewed here to…* sets a whole group at once.
-- **Grouping:** by the menu's own clinical areas, A–Z, or profile. Nothing is grouped or labelled by the BNF's chapters or sections: its owners don't permit use of its classification. The menu's presentations are shown only as "Used for" context: you decide on a medicine and route, not an indication.
+- **Grouping:** by the menu's own clinical areas, A–Z, or profile. The areas began as headings in the first draft menu and correspond to the clinical systems in RCEM's EM-ACP Adult Curriculum (2nd edition, 2025), shortened and merged, plus paediatrics; `SYSTEMS` in `tools/draft_profiles.py` holds the mapping. RCEM has not endorsed this tool. Nothing is grouped or labelled by the BNF's chapters or sections: its owners don't permit use of its classification. The menu's presentations are shown only as "Used for" context: you decide on a medicine and route, not an indication.
 
 ### Check
 
@@ -90,7 +92,7 @@ The menu is one master list of presentation, medicine and route. A **profile** i
 In Check, the **scope link** box shows the open scope's link and **Copy link** copies it (about 500 characters for a full ED scope). Opening it, or pasting it into that box, shows the scope in Check as a shared scope. Share the link; record the fingerprint on the Trust's signed copy.
 
 - **What the link holds:** the scope travels after the `#`, so browsers never send it to a server, GitHub Pages included. It carries the decisions, profession and profiles, but no name, dates or other personal details.
-- **What Check does:** it shows the fingerprint, a profession picker (the legal rules apply when the link is opened), and a **Can I prescribe…?** search. Each route gets a clear answer: in scope (with any restriction), developmental, excluded, not legally permitted, or not in your scope. It also warns about drift, such as routes now restricted or off the formulary, or no longer on the menu.
+- **What Check does:** it shows the fingerprint, a profession picker (the legal rules apply when the link is opened), and a **Can I prescribe…?** search. Each route gets a clear answer: in scope (with any restriction), developmental, excluded, not legally permitted, or not in your scope. It also warns about drift, such as medicines not found on the formulary, or routes no longer on the menu.
 - **The fingerprint** is a SHA-256 Merkle Tree Hash (RFC 6962) over one leaf per permission: `dmd:<VTM code>|<route>=<type>[:restriction]`. It is shown as a 64-digit value plus a 16-character check code for reading by eye.
   - **Record the full value:** a shortened hash can be forged by someone who prepares two scopes in advance.
   - **What it leaves out:** names, dates, profession, the Trust, developmental items, exclusions and data versions. So a team with the same permissions shares a fingerprint, and the same scope matches across Trusts.
@@ -132,7 +134,8 @@ data/
   formularies/           one folder per formulary, shared by every Trust that uses it
     swl/
       about.csv          name, owner's full name, region, system, URL, import date, licence, permission
-      formulary.csv      medicine -> Y / R(estricted) / N / blank, matched entries, link
+      formulary.csv      medicine -> Y (listed) or blank (not found), and nothing else
+      names.csv          our mapping, by hand: medicines the formulary lists under a different name
   trusts/
     krft/                everything local to one Trust; tools/new_trust.py makes another
       trust.csv          name, short name, region, formulary (an id from formularies/), status line
@@ -164,13 +167,13 @@ The statuses come from netFormulary's **A-Z of formulary items** and **A-Z of No
    python3 tools/import_netformulary.py ~/Downloads/swl swl
    ```
 
-It covers every medicine in `medicines.csv`, so the formulary serves every Trust that uses it. The full list of report entries, used for checking matches, is written to `.cache/formulary/<id>/` and never committed. After editing the script's matching, `python3 tools/import_netformulary.py --cache swl` re-matches those saved items without changing the import date.
+It covers every medicine in `medicines.csv`, so the formulary serves every Trust that uses it. The full list of report entries (`formulary_items.csv`) and what each medicine matched (`matches.csv`) are for checking, and are written to `.cache/formulary/<id>/` and never committed. After editing the script's matching, `python3 tools/import_netformulary.py --cache swl` re-matches those saved items without changing the import date.
 
 The script fetches nothing itself, so it respects the formulary site's `robots.txt`.
 
-- **Matching:** medicines are matched by name and brand. Edit `ALIASES` in the script when a medicine is listed under another name, and `ROUTES` when one route has its own entry (an ear drop, an infusion), which gives that route its own row. The matched entry names are kept, and show when you hover over the formulary badge.
-- **Links:** each matched medicine stores a link to its section on the live formulary (`url` in the formulary's `about.csv`), so the page can send people to the current entry.
-- **Ideal source:** a formulary export from the ICB's formulary team would replace this step.
+- **What is published:** a yes or no per medicine, listed or not found. Restrictions and links are left out, and names are given only where they differ, so a listed medicine may still be restricted: the page says to check the live formulary.
+- **Matching:** the entries we save from the reports hold no dm+d codes, so medicines are matched by name and brand. When a medicine is listed under another name, add it to `ALIASES` in the script so it is found, and to the formulary's `names.csv` (`medicine_id,listed_as`) so the badge says so: "On formulary as nitrous oxide". The dm+d codes in `medicines.csv` come from NHS dm+d, not from the formulary.
+- **Ideal source:** a formulary export from the ICB's formulary team would replace this step, best of all with dm+d codes, which would end matching by name.
 
 ### dm+d codes (NHS TRUD)
 
@@ -224,7 +227,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). `python3 tools/new_trust.py <id> "<name>
 - a route family the page can't colour
 - a duplicate row
 - a profile `suggested` value other than blank, `specialist` or `emergency`
-- a formulary `url` that is not `https`
+- anything in `formulary.csv` beyond a medicine and Y or blank
 - an AI summary in `one_liners.csv` with neither a source link nor the no-source label
 
 Three environment variables point the build elsewhere, for the local workshop below:
@@ -274,7 +277,7 @@ How a route is matched against these rules:
 ## Status and next steps
 
 - **Menu content:** 692 rows, adults only. Seeded from an earlier draft (v0.4), expanded with an AI-drafted top-of-licence pass for ED, Resus, UTC and SDEC, then with the medicines given in the EM-ACP knowledge base (Nov 2026). The three profiles were hand-picked from it by an ED ACP in the profiles matrix. **None of it is clinically reviewed yet.** Paediatrics is out of scope for now.
-- **Formulary:** statuses come from the SWL A-Z reports saved on 26 Nov 2026. Each formulary badge links to that medicine's section on the live formulary site.
+- **Formulary:** statuses come from the SWL A-Z reports saved on 26 Nov 2026. Only listed or not found is kept and shown: no restrictions or links. The 17 listed under a different name say which.
 - **dm+d:** release 11.4.0 (30 Nov 2026). 321 of 331 medicines are coded; the other 10 are classes or have no VTM.
 - **Next:** keying scopes on dm+d codes makes it possible to audit EPMA prescribing data against them.
 

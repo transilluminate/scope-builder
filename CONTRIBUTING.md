@@ -35,7 +35,7 @@ Thank you for helping. The aim is one shared tool, with each Trust keeping its o
 
    - then set `formulary,<id>` in your `trust.csv`.
 
-   Other formulary systems: fill in `formulary.csv` by hand, or leave `formulary` blank in `trust.csv` (the page then shows "not checked").
+   Other formulary systems: fill in `formulary.csv` by hand (`medicine_id,status`, with Y for listed and blank for not found; `names.csv` for any listed under a different name), or leave `formulary` blank in `trust.csv` (the page then shows "not checked").
 6. **Build and check:** `python3 build.py <your-trust>`, then open `dist/<your-trust>/index.html`.
 7. **Open a pull request.** The automatic check runs the same build. It must pass before merging.
 

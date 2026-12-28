@@ -1,8 +1,9 @@
 :root{
+  color-scheme:light;--text-scale:1;--leading:1.5; /* reader settings change these: see the end of this file */
   /* Casebook's palette (casebook/design/tokens.css): paper and ink, one accent; clinical colours only where they mean something */
   --bg:#f6f2ea;--paper:#fcfaf5;--ink:#1d1b18;--muted:#5a544b;--line:#d6cdbd;--soft:#ece6da;--rule-strong:#8a8173;
   --accent:#006f66;--accent-2:#00524b;--accent-ink:#fff;--accent-soft:#e0ece8;
-  --ctl:44px; /* the one height for every input, select, button and chip: Casebook's control height */
+  --ctl:calc(2.75rem*var(--text-scale)); /* the one height for every input, select, button and chip: Casebook's control height */
   --radius:3px;--radius-card:8px;
   --shadow:none;
   --font-ui:'Atkinson Hyperlegible Next',system-ui,sans-serif;--font-story:'Source Serif 4',Georgia,serif;--font-data:'Atkinson Hyperlegible Mono',ui-monospace,monospace;
@@ -12,7 +13,9 @@
   /* route families: deliberately not teal/purple/red, which mean decisions */
   --r-oral:#a65000;--r-injection:#1f5fbf;--r-inhaled:#2b6f8a;--r-mucosal:#a8306f;--r-topical:#7d6129;--r-rectal:#55606b;--r-ink:#fff;--on-dec:#fff;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+/* screens only: print is always light. page_css() in build.py repeats this block for the Dark setting. */
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;
   --bg:#171614;--paper:#201e1b;--ink:#ebe5d9;--muted:#ada594;--line:#3a3630;--soft:#0f0e0d;--rule-strong:#7d7567;
   --accent:#84c7bd;--accent-2:#a9dbd3;--accent-ink:#0d1f1d;--accent-soft:#1d2e2b;
   --in:#84c7bd;--in-bg:#1d2e2b;--in2-bg:#1a2422;--dev:#c3aef0;--dev-bg:#28213a;--ex:#ada594;--ex-bg:#2a2723;
@@ -21,7 +24,7 @@
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-ui)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/var(--leading) var(--font-ui)}
 a{color:var(--accent)}
 .wrap{max-width:1160px;margin:0 auto;padding:14px 16px 40px}
 h1{font-size:24px;margin:0;letter-spacing:-.01em}h2{font-size:19px;margin:0}h3{font-size:16px;margin:0}
@@ -132,15 +135,16 @@ select:focus,input:focus,button:focus-visible,a:focus-visible,summary:focus-visi
 a.badge{text-decoration:none}a.badge:hover{text-decoration:underline}
 
 /* groups and medicine cards */
-.group{margin:16px 0 6px}
+.group{margin:4px 0}
 .group>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:6px 2px}
 .group>summary::-webkit-details-marker{display:none}
 .group>summary h2::before{content:"▸ ";color:var(--muted)}
 .group[open]>summary h2::before{content:"▾ "}
 .bulkbar{display:flex;justify-content:flex-end;margin:0 0 6px}.bulkbar select{width:auto;font-size:13px}
-/* the "set all" picker sits on the group's title line, not a line of its own */
-.group{position:relative}.group>.bulkbar{position:absolute;top:0;right:0;margin:0}.group[open]>summary{padding-right:250px;min-height:calc(var(--ctl) + 6px);align-items:center}.group>.bulkbar{top:3px}
-@media (max-width:700px){.group>.bulkbar{position:static;margin:0 0 6px}.group[open]>summary{padding-right:2px}}
+/* the "set all" picker sits on the group's title line. The title row is laid out the same open or closed, so it doesn't move when tapped */
+.group{position:relative}.group>summary{padding-right:250px;min-height:calc(var(--ctl) + 6px);align-items:center}.group>.bulkbar{position:absolute;top:3px;right:0;margin:0}
+.group h2::before{display:inline-block;width:1em}
+@media (max-width:700px){.group>.bulkbar{position:static;margin:0 0 6px}.group>summary{padding-right:2px}}
 .med{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-card);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
 .med>header{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:12px 14px 2px}
 .med .pres{padding:2px 14px 10px;font-size:13px;color:var(--muted)}
@@ -329,7 +333,7 @@ details.tech{font-size:14px}details.tech summary{font-weight:600}
 .cmp thead th.cmp-corner{left:0;z-index:3;text-align:left}
 .cmp tbody th[scope=row]{position:sticky;left:0;z-index:1;text-align:left;font-weight:400;min-width:12em}
 .cmp-med{font-weight:600}
-.mxpills{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:6px;vertical-align:middle}.mxpills .badge{font-size:11px;margin:0}
+.mxpills{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:6px;vertical-align:middle}.mxpills .badge{font-size:11px;margin:0;white-space:normal}
 .cmp .aipop{position:fixed;text-align:left}
 .cmp tbody th[scope=row]:has(.aiw:hover),.cmp tbody th[scope=row]:has(.aibtn[aria-expanded="true"]),.cmp tbody th[scope=row]:has(.aibtn:focus-visible){z-index:6}
 .cmp tr.cmp-g th{text-align:left;background:var(--accent-soft);font-size:13.5px}
@@ -402,3 +406,32 @@ details.tech{font-size:14px}details.tech summary{font-weight:600}
 
 /* phones: the scope table and long links stay inside the page width */
 @media (max-width:600px){.scopetbl{display:block;overflow-x:auto;max-width:100%}.doc a{overflow-wrap:anywhere}}
+
+/* reader settings (src/settings.js), as Casebook has them; print keeps the standard size */
+@media screen{
+  :root[data-text=large]{--text-scale:1.15}:root[data-text=larger]{--text-scale:1.3}
+  :root[data-spacing=wide]{--leading:1.9;letter-spacing:.02em;word-spacing:.08em}
+}
+dialog.settings{border:1px solid var(--line);border-radius:var(--radius-card);background:var(--paper);color:var(--ink);padding:18px 20px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog.settings::backdrop{background:rgb(0 0 0/.45)}
+.settings fieldset{border:0;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 18px}
+.settings legend{font-weight:700;padding:0}
+.settings label{display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.settings input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.settings p{margin:14px 0}
+
+/* long codes, links and labels wrap instead of pushing a phone's page sideways, most of all with larger text */
+.prose,.doc,.vhead,code{overflow-wrap:anywhere}
+@media screen and (max-width:760px){
+  .badge,.docfp code.fp{white-space:normal}
+  .appbar .brand{white-space:normal;line-height:1.2;overflow-wrap:normal}
+  .prose dl,.pg,.pg-row{grid-template-columns:minmax(0,1fr)}
+  .kv div,.docfp{grid-template-columns:minmax(0,max-content) minmax(0,1fr)}
+}
+
+/* the footer on every page: Casebook's */
+.site-footer{max-width:1160px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:14px}
+.site-footer p{border-top:1px solid var(--line);margin:0;padding-top:14px}
+.site-footer a,.site-footer button{color:inherit;white-space:nowrap}
+.site-footer button{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
+@media print{.site-footer{display:none}}

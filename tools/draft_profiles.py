@@ -98,6 +98,8 @@ SYSTEMS = {
     'Pharmacology and poisoning': 'Toxicology', 'Environmental': 'Toxicology', 'Elderly care': 'Frailty & end of life',
     'Palliative care': 'Frailty & end of life', 'Musculoskeletal': 'Musculoskeletal', 'Trauma': 'Pain, injury & procedures',
     'Pain and sedation': 'Pain, injury & procedures', 'Procedures': 'Pain, injury & procedures',
+    # the vault files its procedures by training level, which is not a clinical area
+    'Foundation': 'Pain, injury & procedures', 'Core': 'Pain, injury & procedures', 'Additional': 'Pain, injury & procedures',
     'ENT': 'Minor illness, eye & ENT', 'Ophthalmology': 'Minor illness, eye & ENT', 'Maxillofacial and dental': 'Minor illness, eye & ENT',
     'Dermatology': 'Skin', 'Allergy': 'Resuscitation', 'Obstetrics and gynaecology': 'Obstetrics & gynaecology', 'Paediatrics': 'Paediatrics',
 }
@@ -403,11 +405,11 @@ def main(trust='krft'):
         about = {r['key']: r['value'] for r in rows(DATA / 'formularies' / fid / 'about.csv')}
         form = rows(DATA / 'formularies' / fid / 'formulary.csv')
         sys.path.insert(0, str(ROOT / 'tools'))
-        from import_netformulary import lookup  # the same matching as the importer, aliases included
+        from import_netformulary import lookup, published  # the same matching as the importer, aliases included
         for m in new_meds:
             row = lookup(m['medicine_id'], m['name'], items, about, fid)
-            form.append(row)
-        write(DATA / 'formularies' / fid / 'formulary.csv', ['medicine_id', 'route', 'status', 'note', 'url'], form)
+            form.append(published(row))
+        write(DATA / 'formularies' / fid / 'formulary.csv', ['medicine_id', 'status'], form)
 
     # 7. the review sheet
     names = {m['medicine_id']: m['name'] for m in meds}

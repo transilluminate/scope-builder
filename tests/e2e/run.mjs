@@ -257,6 +257,38 @@ async function suggestionLevels(P, K1, K2) {
   ok('matrix shows the suggestion letter', /[A-Z]/.test(cell.replace(/✓/g, '')), K1 + ': ' + cell);
 }
 
+// Opening a group must not move its own title
+test('group-titles', async P => {
+  await P.go(FILE + '#build'); await P.ev(chip('ed-general')); await wait(400);
+  const NAMES = `[...document.querySelectorAll('details.group')].map(d => d.dataset.g)`;
+  ok('no training levels among the clinical areas', !(await P.ev(NAMES)).some(n => ['Core', 'Foundation', 'Additional'].includes(n)));
+  const at = `(() => { const d = document.querySelectorAll('details.group')[2], r = document.createRange(), h = d.querySelector('h2'), t = d.getBoundingClientRect(), c = d.querySelector('.gcount').getBoundingClientRect(); r.selectNodeContents(h.firstChild); const b = r.getBoundingClientRect(); return [b.left - t.left, b.top - t.top, c.left - t.left, c.top - t.top].map(n => Math.round(n * 10) / 10).join(); })()`;
+  const gap = `(() => { const [a, b] = [...document.querySelectorAll('details.group')].slice(1, 3).map(d => d.getBoundingClientRect().top); return Math.round((b - a) * 10) / 10; })()`;
+  for (const w of [1100, 800, 390]) {
+    await P.viewport(w, 900); await P.ev(`document.querySelectorAll('details.group')[2].open = false`); await wait(100);
+    const before = await P.ev(at), g0 = await P.ev(gap);
+    await P.ev(`document.querySelectorAll('details.group')[2].open = true`); await wait(100);
+    const after = await P.ev(at), g1 = await P.ev(gap);
+    ok(`title stays put when opened at ${w}px`, before === after && g0 === g1, `${before} / ${g0} -> ${after} / ${g1}`);
+    await P.ev(`document.querySelectorAll('details.group')[0].scrollIntoView()`); await wait(100);
+    await P.shot(`group-${w}.png`);
+  }
+});
+
+// The formulary is a yes or no by medicine: no restrictions or links reach the page, and a name only where it differs
+test('formulary', async P => {
+  await P.go(FILE); await P.hash('#profiles'); await wait(400);
+  const labels = await P.ev(`[...new Set([...document.querySelectorAll('#mxTable .mxpills .badge')].map(b => b.textContent.trim()).filter(t => /formulary/i.test(t)))].sort().join('|')`);
+  ok('badges say only listed or not found', labels.split('|').every(l => l === 'Not found on formulary' || l === 'On formulary' || /^On formulary as \S/.test(l)), labels);
+  ok('a different name is given', await P.ev(`[...document.querySelectorAll('#mxTable tr[data-k^="entonox|"] .mxpills')].some(e => e.textContent.includes('On formulary as nitrous oxide'))`));
+  ok('badges are not links', await P.ev(`![...document.querySelectorAll('#mxTable a.badge')].some(a => /formulary/i.test(a.textContent + a.href))`));
+  const m = fs.readFileSync(PAGE, 'utf8').match(/"formulary\.csv":\s*("(?:[^"\\]|\\.)*")/), csv = m ? JSON.parse(m[1]).trim().split(/\r?\n/) : [];
+  ok('data is medicine, status and any different name only', csv.length > 300 && csv[0] === 'medicine_id,status,listed_as' && csv.slice(1).every(l => /^[a-z0-9_]+,(Y?,|Y,.+)$/.test(l)), csv[0]);
+  ok('no link to the formulary site', await P.ev(`!document.documentElement.outerHTML.includes('jointmedicinesformulary')`));
+  await P.go(FILE.replace('index.html', 'sources.html'));
+  ok('Sources explains it', await P.ev(`/may still be restricted/.test(document.getElementById('formulary').parentElement.textContent) && !document.querySelector('a[href*="jointmedicinesformulary"]')`));
+});
+
 // 4. Profiles matrix: columns, tapping cells, new columns, download, undo
 test('matrix', async P => {
   await P.viewport(1100, 1300);
@@ -461,12 +493,48 @@ test('csp', async P => {
   await P.send('Page.navigate', { url: 'file://' + PAGE }); await wait(1500);
   ok('opened from disk (file://), the page still runs', await P.ev(`document.getElementById('prof').options.length > 1`));
   P.missing.splice(0);
-  for (const f of ['about.html', 'legal.html', 'fingerprint.html', '../index.html']) {
+  for (const f of ['about.html', 'sources.html', 'accessibility.html', 'legal.html', 'fingerprint.html', '../index.html']) {
     await P.go(f); ok(`${f}: has a policy`, await P.ev(`!!document.querySelector('meta[http-equiv="Content-Security-Policy"]')`));
   }
 });
 
 // ---- run
+// display settings: apply at once, last, reach every page, keep Casebook's other settings, and never affect print
+test('settings', async P => {
+  await P.viewport(390, 800, true);
+  await P.go(FILE);
+  await P.ev(`localStorage.setItem('casebook:settings', JSON.stringify({ straight: true, textSize: 'nonsense' }))`);
+  await P.go(FILE);
+  const size = () => P.ev(`getComputedStyle(document.body).fontSize`), bg = () => P.ev(`getComputedStyle(document.body).backgroundColor`);
+  ok('an unknown saved value falls back to standard', await size() === '16px', await size());
+  await P.ev(`document.querySelector('.site-footer [data-settings]').click()`);
+  ok('the footer opens the settings', await P.ev(`document.querySelector('dialog.settings').open`));
+  await P.ev(`document.querySelector('[name=set-textSize][value=larger]').click(); document.querySelector('[name=set-theme][value=dark]').click(); document.querySelector('[name=set-spacing][value=wide]').click()`);
+  ok('larger text applies at once', await size() === '20.8px', await size());
+  ok('dark applies at once', await bg() === 'rgb(23, 22, 20)', await bg());
+  await P.shot('settings-phone.png');
+  await P.ev(`document.querySelector('dialog.settings .btn').click()`);
+  ok('Done closes it', !(await P.ev(`document.querySelector('dialog.settings').open`)));
+  const kept = await P.ev(`localStorage.getItem('casebook:settings')`);
+  ok("Casebook's other settings are kept", JSON.parse(kept).straight === true, kept);
+  ok('the title stays clear of the Menu button', await P.ev(`Math.max(...[...document.querySelector('.brand').getClientRects()].map(r => r.right), document.getElementById('trustShort').getBoundingClientRect().right) <= document.getElementById('more').getBoundingClientRect().left`));
+  await P.shot('header-phone.png');
+  await P.ev(chip('*')); await wait(400);
+  for (const h of ['#build', '#check', '#document', '#profiles']) {
+    await P.hash(h); await wait(300);
+    const w = await P.ev(`document.documentElement.scrollWidth`);
+    ok(`${h}: larger, wide text fits a phone`, w <= 390, String(w));
+  }
+  for (const f of ['about.html', 'sources.html', 'accessibility.html', 'legal.html', 'fingerprint.html', '../index.html']) {
+    await P.go(f);
+    const w = await P.ev(`document.documentElement.scrollWidth`);
+    ok(`${f}: settings carry over and it fits a phone`, await size() === '20.8px' && await bg() === 'rgb(23, 22, 20)' && w <= 390, `${await size()} ${w}`);
+    await P.shot(`large-${f.replace(/\W+/g, '-')}.png`);
+  }
+  await P.go('about.html');
+  ok('every section link on About resolves', await P.ev(`[...document.querySelectorAll('a[href^="#"]')].every(a => document.getElementById(a.hash.slice(1)))`));
+});
+
 console.log(`Page: ${PAGE}\nAI one-liner tests: ${AI ? 'on' : 'off (checking none are shown)'}\nScreenshots: ${OUT}\n`);
 for (const t of tests) {
   if (!t.when || (ONLY && !ONLY.includes(t.name))) continue;

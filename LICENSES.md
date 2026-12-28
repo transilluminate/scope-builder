@@ -59,13 +59,9 @@ Datapharm, which runs the [electronic medicines compendium](https://www.medicine
 
 Formulary statuses come from reports that a person saved from the formulary's public website. The import script never fetches anything itself.
 
-**What we use is deliberately small.** For each medicine in `data/medicines.csv` (331 rows for SWL), we keep:
+**What we use is deliberately small.** For each medicine in `data/medicines.csv` (331 for SWL) we keep one thing: whether the formulary lists it, as Y, or blank for not found. The build refuses anything more in `formulary.csv`. A second file, `names.csv`, is our own hand-made mapping for the 17 medicines listed under a different name (Entonox as nitrous oxide).
 
-- whether it is on the formulary, restricted, or not listed (Y, R or N);
-- the names of the formulary items it was matched to, in `note`, shown on hover so the match can be checked;
-- a link to its section on the formulary's own website, so people check the live entry there.
-
-We do not copy restriction wording, guidance, traffic-light ratings or any other content. The import also produces a full list of every item in the saved reports, so matches can be checked. That list stays on the importer's own computer (`.cache/`, which git ignores) and is never committed or published.
+We do not copy or show restrictions, guidance, traffic-light ratings, links, its full list or any other content. The entries we saved hold no dm+d codes, so we match by name; the codes in this repository come from NHS dm+d, not from any formulary. The import also produces a full list of the saved reports and what each medicine matched, for checking. That stays on the importer's own computer (`.cache/`, which git ignores) and is never committed or published. Versions of this repository before 28 December 2026 also held the matched entry names, a restricted flag and links; those remain in its git history.
 
 Each formulary records its licence and permission status in its `about.csv`, and the About page of every Trust using it shows them.
 

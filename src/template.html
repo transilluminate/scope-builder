@@ -16,7 +16,7 @@
     <a href="#document" data-mode="document">Document <span class="tcount" id="tabCount"></span></a>
   </nav>
   <details class="more" id="more"><summary>Menu</summary><div class="menu">
-    <a href="about.html">About</a><a href="legal.html">Legal basis</a><a href="fingerprint.html">Fingerprints</a><a href="../index.html">All Trusts</a>
+    <!--__NAV__-->
     <hr>
     <label class="mi">Open a saved file…<input type="file" id="load" accept=".json,application/json" hidden></label>
     <button type="button" class="mi" id="save">Save to a file</button>
@@ -236,7 +236,7 @@ function buildModel() {
   const profById = Object.fromEntries(profiles.map(p => [p.profile_id, p]));
   const trust = Object.fromEntries(t('trust.csv').rows.map(r => [r.key, r.value]));
   const form = {};
-  t('formulary.csv').rows.forEach(r => { form[r.medicine_id + '|' + (r.route || '*')] = r; });
+  t('formulary.csv').rows.forEach(r => { form[r.medicine_id] = r; });
   const dmdRoutes = Object.fromEntries(t('medicine_routes.csv').rows.map(r => [r.medicine_id + '|' + r.route, r]));
   const dmdRelease = Object.fromEntries(t('dmd_release.csv').rows.map(r => [r.key, r.value]));
   const menu = t('menu.csv');
@@ -291,20 +291,15 @@ function legal(prof, med, route) {
   }
   return { state: 'blocked', cd: true, reason: `${sch}: not permitted for this prescriber type` };
 }
-function fBadge(F) {
-  // which formulary entries were matched goes on hover, not in the header: it is for checking the match
-  const note = F.f?.note ? esc(F.f.note) : '';
-  return /^https:\/\//i.test(F.f?.url || '') ? `<a class="badge ${F.cls}" href="${esc(F.f.url)}" target="_blank" rel="noopener noreferrer" title="${note ? note + '&#10;' : ''}Open this section of the live formulary">${esc(F.label)} ↗</a>`
-    : `<span class="badge ${F.cls}"${note ? ` title="${note}"` : ''}>${esc(F.label)}</span>`;
-}
-function formulary(med, route) {
-  const f = (route && M.form[med.medicine_id + '|' + route.route_id]) || M.form[med.medicine_id + '|*'];
-  const s = (f?.status || '').toUpperCase();
-  if (s === 'Y') return { cls: 'b-ok', label: 'Formulary', f };
-  if (s === 'R') return { cls: 'b-warn', label: 'Formulary: restricted', f };
-  if (s === 'N') return { cls: 'b-warn', label: 'Not on formulary', f };
-  if (f?.note) return { cls: 'b-warn', label: 'Not found in formulary', f };
-  return { cls: 'b-mute', label: 'Formulary not checked', f };
+const fBadge = F => `<span class="badge ${F.cls}" title="${esc(F.tip)}">${esc(F.label)}</span>`;
+// listed or not found, by medicine: a missed name match looks the same as "not listed", so never say "not on formulary"
+function formulary(med) {
+  const f = M.form[med.medicine_id];
+  if (!f) return { cls: 'b-mute', label: 'Formulary not checked', tip: 'This medicine has not been checked against the formulary' };
+  const y = (f.status || '').trim().toUpperCase() === 'Y';
+  if (y && f.listed_as) return { cls: 'b-ok', label: `On formulary as ${f.listed_as}`, tip: 'Listed under a different name. Restrictions are not shown here: check the live formulary' };
+  if (y) return { cls: 'b-ok', label: 'On formulary', tip: 'Listed on the local formulary. Restrictions are not shown here: check the live formulary' };
+  return { cls: 'b-warn', label: 'Not found on formulary', tip: 'No entry matched by name. It may be listed under another name: check the live formulary', missing: true };
 }
 
 // ---------- state ----------
@@ -383,7 +378,7 @@ function renderSetup() {
     `<span><span class="warnmark">Proof of concept: not for live use.</span> Draft profiles, not clinically reviewed. No doses, no authority, nothing sent anywhere. <a href="about.html">Disclaimer</a></span>`,
     ...(D.release_date && (Date.now() - Date.parse(D.release_date)) / 864e5 > 90
       ? [`<span class="warnmark">Medicine data is over 3 months old (dm+d ${esc(fmtDate(D.release_date))}). Controlled-drug schedules may have changed since.</span>`] : []),
-    `<span>Data: ${[D.dmd_release && `dm+d ${esc(D.dmd_release.replace('Release ', ''))}`, T.formulary_name && `${esc(T.formulary_name)} ${esc(fmtDate(T.formulary_imported))}`, `built ${esc(fmtDate(RAW.__built))}`].filter(Boolean).join(' · ')}${M.unreviewed ? ` · <b>${M.unreviewed}/${M.menuRows} rows unreviewed</b>` : ''} · <a href="about.html#sources">sources</a></span>`,
+    `<span>Data: ${[D.dmd_release && `dm+d ${esc(D.dmd_release.replace('Release ', ''))}`, T.formulary_name && `${esc(T.formulary_name)} ${esc(fmtDate(T.formulary_imported))}`, `built ${esc(fmtDate(RAW.__built))}`].filter(Boolean).join(' · ')}${M.unreviewed ? ` · <b>${M.unreviewed}/${M.menuRows} rows unreviewed</b>` : ''} · <a href="sources.html">sources</a></span>`,
     ...(kept() ? [`<span><a href="#s=${esc(kept())}"><b>Open the scope kept on this device →</b></a></span>`] : []),
   ].join('');
   // the menu's own clinical areas (not the BNF's chapters: its owners do not permit use of their hierarchy)
@@ -457,13 +452,12 @@ function routeRowHTML(it) {
     || (state.profiles.size ? '<span class="small muted">Outside your profiles</span>' : '');
   const offLabel = it.med.dmd_vtm && !M.dmdRoutes[it.key] ? `<span class="reason">dm+d lists no product by this route, so use is likely off-label</span>` : '';
   const reason = (lg.reason ? `<span class="reason">${esc(lg.reason)}</span>` : (lg.state === 'unset' && lg.cd ? `<span class="reason">Controlled drug: choose a profession to check</span>` : '')) + offLabel + (blocked ? '' : suggestHTML(it, cur)) + (!blocked && DHELP[cur.d] ? `<span class="reason">${esc(DHELP[cur.d])}</span>` : '');
-  const F = formulary(it.med, it.route), routeForm = M.form[it.med.medicine_id + '|' + it.route.route_id];
   const decision = blocked ? `<span class="blockedtag">Not legally permitted</span>`
     : `<select class="dec ${cur.d ? 'v-' + esc(cur.d) : ''}" data-key="${esc(it.key)}" aria-label="Decision for ${esc(it.med.name)} ${esc(it.route.name)}">${DECISIONS.map(([v, l]) => `<option value="${v}"${DHELP[v] ? ` title="${esc(DHELP[v])}"` : ''} ${cur.d === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const note = !blocked && NOTE_FOR[cur.d] ? `<input type="text" class="note" data-key="${esc(it.key)}" placeholder="${esc(NOTE_FOR[cur.d])}" value="${esc(cur.note || '')}" aria-label="${esc(NOTE_FOR[cur.d])}">` : '';
   return `<div class="rr ${blocked ? 'blocked' : cur.d ? 'd-' + esc(cur.d) : ''}" data-key="${esc(it.key)}">
     <div><span class="rp f-${esc(it.route.family)}" title="${esc(it.route.name)}" aria-label="${esc(it.route.name)}">${esc(it.route.short)}</span></div>
-    <div>${chips}${routeForm ? fBadge(F) : ''}${reason}</div>
+    <div>${chips}${reason}</div>
     <div>${decision}</div>${note}</div>`;
 }
 const ONE = RAW.__oneliners || {};
@@ -834,8 +828,8 @@ function renderView() {
     const blocked = M.items.filter(it => IN_SCOPE.has(V.dec[it.key]?.d) && verdict(it).key === 'blocked');
     if (blocked.length) warn.push(`${blocked.length} route(s) in this scope are not legally permitted for your profession, so they don't apply to you.`);
   } else warn.push('Choose your professional background to apply the legal rules.');
-  const drift = M.items.filter(it => IN_SCOPE.has(V.dec[it.key]?.d) && ['R', 'N'].includes((M.form[it.med.medicine_id + '|*']?.status || '').toUpperCase()));
-  if (drift.length) warn.push(`${drift.length} route(s) in scope are restricted or not on the current formulary: check before prescribing.`);
+  const drift = M.items.filter(it => IN_SCOPE.has(V.dec[it.key]?.d) && formulary(it.med).missing);
+  if (drift.length) warn.push(`${drift.length} route(s) in scope are for medicines not found on the formulary list: check the live formulary before prescribing.`);
   $('vWarn').innerHTML = warn.map(w => `<p class="notice small">${w}</p>`).join('');
   renderViewResults();
 }
@@ -1205,7 +1199,7 @@ function mxRender() {
   items.forEach(it => { const k = key(it); g.has(k) ? g.get(k).push(it) : g.set(k, [it]); });
   const order = [...g.keys()].sort(MX.group === 'system' ? bySystem : (a, c) => a.localeCompare(c));
   const sortIt = (a, c) => a.med.name.localeCompare(c.med.name) || M.items.indexOf(a) - M.items.indexOf(c);
-  const row = it => `<tr data-k="${esc(it.key)}"><th scope="row"><span class="cmp-med">${esc(it.med.name)}</span> <span class="rp f-${esc(it.route.family)}" title="${esc(it.route.name)}">${esc(it.route.short)}</span>${it.med.cd_schedule ? ` <span class="badge b-cd">CD ${esc(it.med.cd_schedule.replace('-', ' pt '))}</span>` : ''}<span class="mxpills no-print">${fBadge(formulary(it.med, it.route))}${aiHTML(it.med)}${emcHTML(it.med)}</span></th>${cols.map((c, ci) => mxCell(c, it, ci)).join('')}</tr>`;
+  const row = it => `<tr data-k="${esc(it.key)}"><th scope="row"><span class="cmp-med">${esc(it.med.name)}</span> <span class="rp f-${esc(it.route.family)}" title="${esc(it.route.name)}">${esc(it.route.short)}</span>${it.med.cd_schedule ? ` <span class="badge b-cd">CD ${esc(it.med.cd_schedule.replace('-', ' pt '))}</span>` : ''}<span class="mxpills no-print">${fBadge(formulary(it.med))}${aiHTML(it.med)}${emcHTML(it.med)}</span></th>${cols.map((c, ci) => mxCell(c, it, ci)).join('')}</tr>`;
   $('mxTable').innerHTML = items.length ? `<table class="cmp">
     <thead><tr><th scope="col" class="cmp-corner">Medicine and route</th>${cols.map((c, ci) => `<th scope="col" title="${esc(c.name)}"${c.extra ? ' class="cmp-e"' : ''}>${esc(c.short)}${c.extra ? ` <button type="button" class="mxdel" data-c="${ci}" title="Remove this new column" aria-label="Remove ${esc(c.short)}">×</button>` : ''}</th>`).join('')}</tr></thead>
     ${order.map(k => { const its = g.get(k).sort(sortIt); return `<tbody><tr class="cmp-g"><th scope="rowgroup">${esc(k)} <span class="muted small">${its.length}</span></th>${cols.map((c, ci) => `<td><button type="button" class="mxg no-print" data-c="${ci}" title="${esc(c.short)}: tap to put every route shown in this group in, or take them all out">${its.filter(c.has).length}</button></td>`).join('')}</tr>${its.map(row).join('')}</tbody>`; }).join('')}
@@ -1275,5 +1269,6 @@ renderSetup(); wire(); mxWire(); renderPicker(); cryptoBanner();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
 })();
 </script>
+<!--__FOOTER__-->
 </body>
 </html>

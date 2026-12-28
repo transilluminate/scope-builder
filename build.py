@@ -17,9 +17,9 @@ DIST = Path(os.environ.get('SCOPE_DIST') or ROOT / 'dist').resolve()
 SHARED = ['legal/professions.csv', 'legal/cd_named.csv', 'legal/routes.csv', 'legal/sources.csv', 'medicines.csv',
           'dmd/medicine_routes.csv', 'dmd/dmd_release.csv', 'frozen_ids.csv']
 TRUST = ['trust.csv', 'profiles.csv', 'menu.csv']
-FORMULARY_HEADER = 'medicine_id,route,status,note,url\n'
+FORMULARY_HEADER = 'medicine_id,status,listed_as\n'
 # formulary details from data/formularies/<id>/about.csv, shown to the page as these trust.csv keys
-FORMULARY_KEYS = {'name': 'formulary_name', 'full_name': 'formulary_source', 'url': 'formulary_url', 'imported': 'formulary_imported',
+FORMULARY_KEYS = {'name': 'formulary_name', 'full_name': 'formulary_source', 'imported': 'formulary_imported',
                   'licence': 'formulary_licence', 'permission': 'formulary_permission'}
 FAMILIES = {'oral', 'mucosal', 'injection', 'inhaled', 'topical', 'rectal'}
 SCHEDULE_ORDER = ['1', '2', '3', '4-1', '4-2', '5']
@@ -109,9 +109,9 @@ def check(t, trust):
         need(f'| `{k}` |' in spec, f'route id {k!r} is not in the route table in SPEC.md, section 2.2')
     for i, r in enumerate(t['formulary.csv'], 2):
         need(r['medicine_id'] in meds, f"formulary.csv line {i}: unknown medicine {r['medicine_id']!r}")
-        need(not r['route'] or r['route'] in routes, f"formulary.csv line {i}: unknown route {r['route']!r}")
-        need(r['status'].upper() in {'', 'Y', 'N', 'R'}, f"formulary.csv line {i}: status must be Y, N, R or blank")
-        need(not r.get('url') or r['url'].startswith('https://'), f"formulary.csv line {i}: url must start with https://")
+        # listed or not found, and nothing else: no entry names, links, restrictions or guidance
+        need(set(r) == {'medicine_id', 'status', 'listed_as'}, f"formulary.csv line {i}: only medicine_id and status are published")
+        need(r['status'] in {'', 'Y'}, f"formulary.csv line {i}: status must be Y (listed) or blank (not found)")
     fid = {r['key']: r['value'] for r in t['trust.csv']}.get('formulary', '')
     if fid:
         listed = {r['medicine_id'] for r in t['formulary.csv']}
@@ -170,8 +170,18 @@ def fmt_date(d):
         return d or ''
 
 
-NAV = [('about.html', 'About'), ('legal.html', 'Legal basis'), ('fingerprint.html', 'Fingerprints'), ('../index.html', 'All Trusts')]
+NAV = [('about.html', 'About'), ('legal.html', 'Legal basis'), ('fingerprint.html', 'Fingerprints'),
+       ('sources.html', 'Sources and licences'), ('../index.html', 'All Trusts')]
 MODES = [('build', 'Build'), ('check', 'Check'), ('document', 'Document')]
+def nav(current=''):
+    return (''.join(f'<a href="{h}"{' aria-current="page"' if h == current else ''}>{t}</a>' for h, t in NAV)
+            + '<button type="button" class="mi" data-settings>Display settings</button>')
+
+# At the foot of every page, as in Casebook
+def footer(links=(('about.html', 'Not clinical guidance'), ('accessibility.html', 'Accessibility'), ('sources.html', 'Sources and licences'))):
+    items = [f'<a href="{h}">{t}</a>' for h, t in links] + ['<button type="button" data-settings>Display settings</button>']
+    return f'<footer class="site-footer no-print"><p>{'<span aria-hidden="true"> · </span>'.join(items)}</p></footer>'
+
 CLOSE_MENU = "document.addEventListener('click',e=>{const m=document.getElementById('more');if(m&&!e.target.closest('#more'))m.open=false});"
 
 
@@ -189,7 +199,16 @@ def page_css():
     faces = ''.join(f"@font-face{{font-family:'{fam}';font-style:{style};font-weight:{w};font-display:swap;"
                     f"src:url(data:font/woff2;base64,{base64.b64encode((ROOT / 'src' / 'fonts' / (f + '.woff2')).read_bytes()).decode()}) format('woff2')}}\n"
                     for fam, w, style, f in FONTS)
-    return faces + (ROOT / 'src' / 'style.css').read_text(encoding='utf-8')
+    css = (ROOT / 'src' / 'style.css').read_text(encoding='utf-8')
+    # the Dark setting: the same colours as a dark device
+    dark = re.search(r':root:not\(\[data-theme=light\]\)(\{[^}]*\})', css).group(1)
+    css = css.replace('*{box-sizing', f'@media screen{{:root[data-theme=dark]{dark}}}\n*{{box-sizing', 1)
+    # type is written in px at the standard size; make it follow the browser's text size and the reader's setting
+    rem = lambda m: f'{m[1]}calc({float(m[2]) / 16:g}rem*var(--text-scale))'
+    screen, at, printed = css.partition('@media print{\n')
+    end = printed.index('\n}\n')
+    scale = lambda c: re.sub(r'(font-size:|font:(?:\d+ )?)([\d.]+)px', rem, c)
+    return faces + scale(screen) + at + printed[:end] + scale(printed[end:])
 
 # The Scope Builder mark, Casebook's sibling: a page (the agreed scope) with a tick, drawn on Casebook's grid and
 # strokes. Inline, so it takes the theme's colours (.logo rules in style.css); src/icons/icon.svg draws the same paths.
@@ -208,7 +227,8 @@ def head_links(icons, manifest=''):
             f'<link rel="apple-touch-icon" href="{icons}apple-touch-icon.png">'
             + (f'<link rel="manifest" href="{manifest}">' if manifest else '')
             + f'<meta name="theme-color" content="{THEME}" media="(prefers-color-scheme: light)">'
-            + f'<meta name="theme-color" content="{THEME_DARK}" media="(prefers-color-scheme: dark)">')
+            + f'<meta name="theme-color" content="{THEME_DARK}" media="(prefers-color-scheme: dark)">'
+            + '<script>' + (ROOT / 'src' / 'settings.js').read_text(encoding='utf-8') + '</script>')
 
 
 # Content-Security-Policy, as a meta tag so it travels with the file (emailed, saved, on a shared drive; GitHub
@@ -226,14 +246,13 @@ def with_csp(page_html):
 
 def page(title, body, css, current, trust_short, script=''):
     """An information page, with the builder's header: the three modes take you back to your scope, as you left it."""
-    menu = ''.join(f'<a href="{h}"{' aria-current="page"' if h == current else ''}>{t}</a>' for h, t in NAV)
     modes = ''.join(f'<a href="index.html#{m}">{t}</a>' for m, t in MODES)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · Prescribing Scope Builder</title>{head_links('../icons/', 'manifest.webmanifest')}<style>{css}</style></head>
 <body><header class="appbar"><div class="in"><a class="brand" href="index.html">{LOGO}Prescribing Scope Builder<span>{esc(trust_short)}</span></a>
-<nav class="modes" aria-label="Your scope">{modes}</nav><details class="more" id="more"><summary>Menu</summary><div class="menu">{menu}</div></details></div></header>
-<main class="wrap prose">{body}</main><script>{CLOSE_MENU}{script}</script></body></html>
+<nav class="modes" aria-label="Your scope">{modes}</nav><details class="more" id="more"><summary>Menu</summary><div class="menu">{nav(current)}</div></details></div></header>
+<main class="wrap prose">{body}</main>{footer()}<script>{CLOSE_MENU}{script}</script></body></html>
 """
 
 
@@ -258,37 +277,19 @@ def about_body(t, built):
                         f'{"reviewed " + esc(p["reviewed"]) if p["reviewed"] else "not yet reviewed"})</span></li>' for p in profs)
     commit = git_commit()
     return f"""
-<h1>About &amp; disclaimer</h1>
-<p class="muted">{esc(T.get('trust_name'))}</p>
+<h1>About</h1>
+<p class="lead">Prescribing Scope Builder helps a non-medical prescriber set out what they prescribe, by medicine and route. A team agrees a profile as the starting point. Each prescriber then keeps only what they are competent in, and gets a document to sign and a link to carry.</p>
 
-<h2>Why it's different</h2>
-<ul>
-<li><b>Reproducible.</b> Scopes are keyed on NHS dm+d codes and fixed route ids, with an open specification, so anyone can check a scope without this app.</li>
-<li><b>Provable.</b> The fingerprint (a Merkle root, RFC 6962) is the same for the same permissions and different after any change.</li>
-<li><b>Joined up.</b> Profession, formulary and profile meet in one place: a clear yes, no or why for the prescriber, shared profiles for the department, and a fingerprint on the signed record for governance.</li>
-<li><b>Auditable.</b> dm+d codes let EPMA prescribing data be checked against a scope, to spot learning needs.</li>
-<li><b>Not just for ED.</b> It fits any service whose profiles are agreed centrally.</li>
-</ul>
-
-<div class="card notice"><h3>This is a mapping tool, not a prescribing guide</h3>
+<div class="card notice"><h2>Not clinical guidance</h2>
 <ul>
 <li><b>This is a proof of concept, for demonstration only.</b> The menu and profiles are rough drafts made for the demo and have not been clinically reviewed, and no Trust has adopted it. Do not use a scope made with it to prescribe.</li>
-<li>It shows <b>no doses</b> and gives <b>no clinical guidance</b>. Always check the BNF, the SPC and local guidelines. (<a href="#bnf">Why there's no link to the BNF</a>)</li>
-{'<li>The <b>AI summaries</b> are background to help you recognise a medicine. No clinician has checked them, so do not use them for clinical decisions. (<a href="#ai">How they were made</a>)</li>' if t.get('one_liners') else ''}
+<li>It shows <b>no doses</b> and gives <b>no clinical guidance</b>. Always check the BNF, the SPC and local guidelines. (<a href="sources.html#bnf">Why there's no link to the BNF</a>)</li>
+{'<li>The <b>AI summaries</b> are background to help you recognise a medicine. No clinician has checked them, so do not use them for clinical decisions. (<a href="sources.html#ai">How they were made</a>)</li>' if t.get('one_liners') else ''}
 <li>It <b>does not grant prescribing authority</b>. A scope of practice is agreed with your clinical supervisor or designated prescribing practitioner and your non-medical prescribing lead, under Trust policy.</li>
 <li>The legal check covers <b>controlled drugs by profession</b> (Misuse of Drugs Regulations 2001). Other legal points, such as unlicensed medicines and profession-specific scope, are shown as information. See <a href="legal.html">Legal basis</a>.</li>
 <li>Your own competence, local governance and the formulary remain your responsibility.</li>
 <li>The menu and profiles are <b>drafts</b>. {unrev} of {len(menu)} menu rows have not yet been clinically reviewed.</li>
 </ul></div>
-
-<h2>Privacy</h2>
-<p>The builder runs entirely in your browser. Nothing you enter is sent anywhere. Your draft and your details are kept in this browser's storage on your device as you go, so a refresh or a visit to another page loses nothing; <b>Menu → Start over</b> discards the draft and <b>Forget my details</b> clears your details. <b>Menu → Save to a file</b> downloads everything to your own device, to open later or elsewhere. If you choose <b>Keep on this device</b> for a finished scope, its link is kept too, so the page can open straight to it from your home screen; <b>Remove from this device</b> deletes it. Formulary badges link to the formulary's own website, and SPC links open emc's search for that medicine's name. AI summaries link to the EMA or DailyMed page they were written from.</p>
-
-{ai_section(t.get('one_liners'))}<h2 id="bnf">Why there's no link to the BNF</h2>
-<p>Check the BNF as you normally would. The builder names it but doesn't link to it, and doesn't arrange medicines by its chapters.</p>
-<p>In December 2026 we asked Pharmaceutical Press, which publishes the BNF, for permission to link to BNF pages. They told us that the BNF's licence gives no permission to link to it, whether from inside the NHS or outside, so linking needs a licence. The way the BNF's chapters are ordered and structured is also their intellectual property, so arranging medicines by those chapters needs a second licence. Each licence normally costs £15,450 a year, £30,900 for both, before any NHS discount. We have neither, so we do neither.</p>
-<p>For comparison: the BNF website's <code>robots.txt</code> file names a sitemap (<code>bnf.nice.org.uk/sitemap/sitemap-index.xml</code>). A sitemap is how a website tells search engines which of its pages to crawl and index, so that search results can link to them. The BNF's sitemap lists the site's pages, including each drug's own page, and marks them as changing daily (checked 27 December 2026).</p>
-<p>The SPC links go to the <a href="https://www.medicines.org.uk/emc">electronic medicines compendium</a> (emc), whose publisher, Datapharm, gave permission for them.</p>
 
 <h2>How it works</h2>
 <ol>
@@ -302,25 +303,102 @@ def about_body(t, built):
 <h2>Scope fingerprint</h2>
 <p>Every scope has a <b>fingerprint</b>: a 64-character code worked out from exactly what the scope permits. The same permissions always give the same fingerprint, and any change to them gives a different one. Record it with the signed scope, and anyone can later check that a scope link is the one that was agreed. See <a href="fingerprint.html">Fingerprints</a> for a plain-English explanation and a playground to try it.</p>
 
-<h2 id="sources">Data sources and dates</h2>
-<div class="tbl"><table><thead><tr><th>Source</th><th>Used for</th><th>Version / checked</th></tr></thead><tbody>
-{legal_rows}
-<tr><td><a href="https://isd.digital.nhs.uk/trud">NHS dm+d</a> (NHSBSA, via TRUD)</td><td>Medicine codes, controlled-drug schedule of every product by route</td><td>{esc(D.get('dmd_release'))} ({esc(fmt_date(D.get('release_date')))})</td></tr>
-<tr><td><a href="{esc(T.get('formulary_url'))}">{esc(T.get('formulary_source'))}</a></td><td>Formulary status (formulary, restricted, not found) and links. Licence: {esc(T.get('formulary_licence') or 'not recorded')}. Permission to republish: {esc(T.get('formulary_permission') or 'not recorded')}.</td><td>Imported {esc(fmt_date(T.get('formulary_imported')))}</td></tr>
-<tr><td><a href="https://www.medicines.org.uk/emc">emc</a> (Datapharm)</td><td>"SPC ↗" links to emc's search for each medicine, with Datapharm's permission. Nothing is copied from emc.</td><td>Links only</td></tr>
-<tr><td>Menu and profiles</td><td>Presentations, medicines and routes offered, and the profiles</td><td>{len(menu)} rows, {unrev} unreviewed; {len(profs)} profiles</td></tr>
-</tbody></table></div>
-<p class="small">Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>: medicine data from the NHS Dictionary of Medicines and Devices (NHS Business Services Authority, via NHS TRUD) and legislation from legislation.gov.uk. Formulary statuses belong to the formulary's owner. The builder's code is MIT licensed and its own content is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-<p class="small muted">{esc(T.get('menu_status'))}. Page built {esc(fmt_date(built))}{f', version <a href="{REPO}/commit/{esc(commit)}">{esc(commit)}</a>' if commit and not commit.endswith('-dirty') else f', version {esc(commit)}' if commit else ''}.</p>
-
-<h2 id="source">Source code</h2>
-<p>The builder is open source: <a href="{REPO}">{REPO.removeprefix('https://')}</a>. That holds the code, every CSV of data (legal rules, medicines, menus and profiles), the open <a href="{REPO}/blob/main/SPEC.md">scope link and fingerprint specification</a> with a reference implementation, and the tests. Suggestions and corrections are welcome as issues or pull requests; changes to the legal rules and medicine data are reviewed by a maintainer.</p>
+<h2>Why it's different</h2>
+<ul>
+<li><b>Reproducible.</b> Scopes are keyed on NHS dm+d codes and fixed route ids, with an open specification, so anyone can check a scope without this app.</li>
+<li><b>Provable.</b> The fingerprint (a Merkle root, RFC 6962) is the same for the same permissions and different after any change.</li>
+<li><b>Joined up.</b> Profession, formulary and profile meet in one place: a clear yes, no or why for the prescriber, shared profiles for the department, and a fingerprint on the signed record for governance.</li>
+<li><b>Auditable.</b> dm+d codes let EPMA prescribing data be checked against a scope, to spot learning needs.</li>
+<li><b>Not just for ED.</b> It fits any service whose profiles are agreed centrally.</li>
+</ul>
 
 <h2>Profiles</h2>
 <ul>{prof_rows}</ul>
+
+<h2>Privacy</h2>
+<p>The builder runs entirely in your browser. Nothing you enter is sent anywhere. Your draft and your details are kept in this browser's storage on your device as you go, so a refresh or a visit to another page loses nothing; <b>Menu → Start over</b> discards the draft and <b>Forget my details</b> clears your details. <b>Menu → Save to a file</b> downloads everything to your own device, to open later or elsewhere. If you choose <b>Keep on this device</b> for a finished scope, its link is kept too, so the page can open straight to it from your home screen; <b>Remove from this device</b> deletes it. SPC links open emc's search for that medicine's name. AI summaries link to the EMA or DailyMed page they were written from. Your display settings are kept in this browser too, and shared with Casebook on the same site.</p>
+
+<h2>Licence</h2>
+<p>The code is MIT licensed and the builder's own content is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="{REPO}">Source on GitHub</a>. What it draws on from others, and on what terms, is in <a href="sources.html">Sources and licences</a>.</p>
 {f'<h2>Contact</h2><p>{esc(T["contact"])}</p>' if T.get('contact') else ''}
+<p class="small muted">{esc(T.get('menu_status'))}. Page built {esc(fmt_date(built))}{f', version <a href="{REPO}/commit/{esc(commit)}">{esc(commit)}</a>' if commit and not commit.endswith('-dirty') else f', version {esc(commit)}' if commit else ''}.</p>
 """
 
+
+def sources_body(t, built):
+    """Where everything comes from and on what terms, linked from every page's footer."""
+    T = {r['key']: r['value'] for r in t['trust.csv']}
+    D = {r['key']: r['value'] for r in t['dmd_release.csv']}
+    menu = t['menu.csv']
+    unrev = sum(1 for r in menu if not r['reviewed'])
+    profs = t['profiles.csv']
+    legal_rows = ''.join(f'<tr><td><a href="{esc(r["url"])}">{esc(r["source"])}</a></td><td>{esc(r["covers"])}</td><td>{esc(fmt_date(r["checked"]))}</td></tr>'
+                         for r in t['sources.csv'])
+    prof_rows = ''.join(f'<li><b>{esc(p["name"])}</b>: {esc(p["description"])} <span class="muted">({esc(p["source"])}; '
+                        f'{"reviewed " + esc(p["reviewed"]) if p["reviewed"] else "not yet reviewed"})</span></li>' for p in profs)
+    commit = git_commit()
+    form = t['formulary.csv']
+    formulary = f"""<h2 id="formulary">Formulary: {esc(T.get('formulary_source'))}</h2>
+<p>We use the formulary for one thing: whether each medicine in this tool is listed on it. The badge says <b>On formulary</b> or <b>Not found on formulary</b>, for {len({r['medicine_id'] for r in form})} medicines. For the {sum(1 for r in form if r['listed_as'])} it lists under a different name, the badge says which, such as <b>On formulary as nitrous oxide</b> for Entonox. That mapping is ours, made by hand.</p>
+<p><b>What we don't show or copy:</b> restrictions, guidance, traffic-light ratings, links to its entries, or its full list of medicines. So <b>a listed medicine may still be restricted</b>, for example to a specialty or an indication. Check the live formulary before prescribing.</p>
+<p><b>How it is matched:</b> by name. The entries we saved hold no dm+d codes, so we compared each medicine's name and brands with the formulary's A–Z reports, saved by hand on {esc(fmt_date(T.get('formulary_imported')))}. Nothing is collected automatically. A match can be missed or wrong, and the formulary may have changed since. It covers the medicine as a whole, not each route or product.</p>
+<p>The medicine codes in this tool come from <a href="#dmd">NHS dm+d</a>, not from the formulary and not from the BNF.</p>
+<p>The formulary belongs to its owner, who has not endorsed this tool. Licence: {esc(T.get('formulary_licence') or 'not recorded')}. Permission to republish: {esc(T.get('formulary_permission') or 'not recorded')}.</p>
+""" if form else ''
+    return f"""
+<h1>Sources and licences</h1>
+<p class="lead">What the builder draws on, how current it is, and the terms it is used under.</p>
+<h2>At a glance</h2>
+<div class="tbl"><table><thead><tr><th>Source</th><th>Used for</th><th>Version / checked</th></tr></thead><tbody>
+{legal_rows}
+<tr><td><a href="https://isd.digital.nhs.uk/trud">NHS dm+d</a> (NHSBSA, via TRUD)</td><td>Medicine codes, controlled-drug schedule of every product by route</td><td>{esc(D.get('dmd_release'))} ({esc(fmt_date(D.get('release_date')))})</td></tr>
+<tr><td>{esc(T.get('formulary_source'))}</td><td>Whether each medicine is listed on the local formulary: yes, or not found (<a href="#formulary">what we use</a>)</td><td>Imported {esc(fmt_date(T.get('formulary_imported')))}</td></tr>
+<tr><td><a href="https://www.medicines.org.uk/emc">emc</a> (Datapharm)</td><td>"SPC ↗" links to emc's search for each medicine, with Datapharm's permission. Nothing is copied from emc.</td><td>Links only</td></tr>
+<tr><td>Menu and profiles</td><td>Presentations, medicines and routes offered, and the profiles</td><td>{len(menu)} rows, {unrev} unreviewed; {len(profs)} profiles</td></tr>
+</tbody></table></div>
+
+{formulary}
+<h2 id="dmd">Medicine names and codes: dm+d</h2>
+<p>Medicines are identified by their code in the NHS Dictionary of Medicines and Devices (dm+d), which also gives the controlled-drug schedule of every product by route. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>: medicine data from dm+d (NHS Business Services Authority, via NHS TRUD) and legislation from legislation.gov.uk.</p>
+
+<h2 id="law">The law</h2>
+<p>Which controlled drugs each profession can prescribe comes from the Misuse of Drugs Regulations 2001. The rules, and the open questions, are in <a href="legal.html">Legal basis</a>.</p>
+
+<h2 id="menu">Menu and profiles</h2>
+<p>The menu groups medicines by clinical area and says what each is used for. The areas are the project's own. They began as headings in its first draft menu, and correspond to the clinical systems in the Royal College of Emergency Medicine's EM-ACP Adult Curriculum (2nd edition, 2025), shortened and merged, plus paediatrics. Most of the menu was filed into them from those curriculum systems. RCEM has not reviewed or endorsed this tool. The areas do not come from the BNF, and its chapters and sections are not used. The menu began as a draft written partly by AI, was extended from an emergency medicine knowledge base, and the profiles were picked from it by an emergency care advanced clinical practitioner. <b>{unrev} of {len(menu)} rows have not been clinically reviewed.</b></p>
+
+{ai_section(t.get('one_liners'))}<h2 id="spc">SPCs and leaflets: emc</h2>
+<p>The "SPC ↗" links open a search for the medicine on the <a href="https://www.medicines.org.uk/emc">electronic medicines compendium</a> (emc). Its publisher, Datapharm, gave permission for them. Nothing is copied from emc.</p>
+
+<h2 id="bnf">Why there's no link to the BNF</h2>
+<p>Check the BNF as you normally would. The builder names it but doesn't link to it, and doesn't arrange medicines by its chapters.</p>
+<p>In December 2026 we asked Pharmaceutical Press, which publishes the BNF, for permission to link to BNF pages. They told us that the BNF's licence gives no permission to link to it, whether from inside the NHS or outside, so linking needs a licence. The way the BNF's chapters are ordered and structured is also their intellectual property, so arranging medicines by those chapters needs a second licence. Each licence normally costs £15,450 a year, £30,900 for both, before any NHS discount. We have neither, so we do neither.</p>
+<p>For comparison: the BNF website's <code>robots.txt</code> file names a sitemap (<code>bnf.nice.org.uk/sitemap/sitemap-index.xml</code>). A sitemap is how a website tells search engines which of its pages to crawl and index, so that search results can link to them. The BNF's sitemap lists the site's pages, including each drug's own page, and marks them as changing daily (checked 27 December 2026).</p>
+
+<h2 id="design">Design and type</h2>
+<p>The look is shared with <a href="https://transilluminate.org/casebook/">Casebook</a>. The typefaces are Atkinson Hyperlegible Next and Mono (Braille Institute) and Source Serif 4 (Adobe), under the <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>.</p>
+
+<p class="small muted">{esc(T.get('menu_status'))}. Page built {esc(fmt_date(built))}{f', version <a href="{REPO}/commit/{esc(commit)}">{esc(commit)}</a>' if commit and not commit.endswith('-dirty') else f', version {esc(commit)}' if commit else ''}.</p>
+"""
+
+
+def accessibility_body():
+    return f"""
+<h1>Accessibility</h1>
+<p class="lead">The builder aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. It has not had a full audit.</p>
+<h2>Display settings</h2>
+<p><button type="button" class="linkbtn" data-settings>Display settings</button>, in the menu and at the foot of every page, change the text size, line spacing and colours (light or dark). They are kept in this browser, and nothing is sent anywhere. If you use Casebook on the same site, the two share them.</p>
+<h2>Keyboard</h2>
+<p>The builder uses ordinary links, buttons, menus and lists, so Tab, Enter, Space and the arrow keys work as usual. Escape closes a summary or the settings.</p>
+<h2>Known issues</h2>
+<ul>
+<li>It has not been tested with a screen reader such as NVDA or VoiceOver.</li>
+<li>On a narrow screen, the profiles matrix and the scope document's tables scroll sideways.</li>
+<li>The diagram on the Fingerprints page is visual. The text beside it explains the same idea.</li>
+</ul>
+<h2>Tell us about a problem</h2>
+<p>If something doesn't work for you, please <a href="{REPO}/issues">open an issue on GitHub</a>.</p>
+"""
 
 # Sample scope for the fingerprint playground: real dm+d codes, illustrative decisions only.
 SAMPLE = [('paracetamol', 'PO', 'include', ''), ('ibuprofen', 'PO', 'include', ''), ('morphine_sulfate', 'IV', 'include', ''),
@@ -501,6 +579,7 @@ def landing(css):
 <div id="tlist">{cards}</div>
 <p class="small muted" id="tnone" hidden>No Trust matches. Want to add yours? See CONTRIBUTING.md in the repository.</p>
 </main>
+{footer([(REPO, 'Source on GitHub')])}
 <script>
 const q = document.getElementById('tq'), cards = [...document.querySelectorAll('.trust')];
 q.oninput = () => {{ const v = q.value.trim().toLowerCase(); let n = 0;
@@ -543,7 +622,18 @@ def build(trust):
         if not (fdir / 'formulary.csv').exists() or not (fdir / 'about.csv').exists():
             print(f'[{trust}] trust.csv names formulary {fid!r}, but data/formularies/{fid}/ has no formulary.csv and about.csv', file=sys.stderr)
             return False
-        raw['formulary.csv'], tables['formulary.csv'] = read(fdir / 'formulary.csv')
+        form = read(fdir / 'formulary.csv')[1]
+        # names.csv, kept by hand: medicines the formulary lists under a different name
+        names = read(fdir / 'names.csv')[1] if (fdir / 'names.csv').exists() else []
+        known = {r['medicine_id'] for r in form}
+        if bad := [r['medicine_id'] for r in names if r['medicine_id'] not in known or not r['listed_as'].strip()]:
+            print(f'[{trust}] {fid}/names.csv: no such medicine in formulary.csv, or no name given: {", ".join(bad)}', file=sys.stderr)
+            return False
+        names = {r['medicine_id']: r['listed_as'].strip() for r in names}
+        for r in form:
+            r['listed_as'] = names.get(r['medicine_id'], '') if r.get('status') == 'Y' else ''
+        buf = io.StringIO(); w = csv.DictWriter(buf, FORMULARY_HEADER.strip().split(','), extrasaction='ignore', lineterminator='\n'); w.writeheader(); w.writerows(form)
+        raw['formulary.csv'], tables['formulary.csv'] = buf.getvalue(), form
         info = {r['key']: r['value'] for r in read(fdir / 'about.csv')[1]}
     trust_rows = [r for r in tables['trust.csv'] if not r['key'].startswith('formulary_')]
     trust_rows += [{'key': k, 'value': info.get(f, '')} for f, k in FORMULARY_KEYS.items()]
@@ -595,6 +685,7 @@ def build(trust):
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(with_csp((ROOT / 'src' / 'template.html').read_text(encoding='utf-8')
                                     .replace('<!--__HEAD__-->', head_links('../icons/', 'manifest.webmanifest')).replace('<!--__LOGO__-->', LOGO)
+                                    .replace('<!--__NAV__-->', nav()).replace('<!--__FOOTER__-->', footer())
                                     .replace('/*__CSS__*/', css).replace('/*__DATA__*/', payload)), encoding='utf-8')
     # installable: "Add to Home Screen" opens this Trust's builder full screen, with its own icon
     icon = lambda name, n, purpose: {'src': f'../icons/{name}-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png', 'purpose': purpose}
@@ -604,7 +695,9 @@ def build(trust):
         'id': './', 'start_url': './', 'scope': './', 'display': 'standalone',
         'background_color': THEME, 'theme_color': THEME,
         'icons': [icon('icon', 192, 'any'), icon('icon', 512, 'any'), icon('maskable', 192, 'maskable'), icon('maskable', 512, 'maskable')]}, indent=1), encoding='utf-8')
-    (out / 'about.html').write_text(with_csp(page('About & disclaimer', about_body(tables, built), css, 'about.html', short)), encoding='utf-8')
+    (out / 'about.html').write_text(with_csp(page('About', about_body(tables, built), css, 'about.html', short)), encoding='utf-8')
+    (out / 'sources.html').write_text(with_csp(page('Sources and licences', sources_body(tables, built), css, 'sources.html', short)), encoding='utf-8')
+    (out / 'accessibility.html').write_text(with_csp(page('Accessibility', accessibility_body(), css, 'accessibility.html', short)), encoding='utf-8')
     (out / 'legal.html').write_text(with_csp(page('Legal basis', legal_body(tables), css, 'legal.html', short)), encoding='utf-8')
     template = (ROOT / 'src' / 'template.html').read_text(encoding='utf-8')
     crypto = template[template.index('// crypto:begin'):template.index('// crypto:end') + len('// crypto:end')]
