@@ -249,6 +249,10 @@ Three environment variables point the build elsewhere, for the local workshop be
 - Save as **CSV UTF-8**. The build tolerates Excel's byte-order mark.
 - IDs are text slugs (`morphine_sulfate`), so Excel won't mangle them.
 
+## The look
+
+Colours, type, buttons, fields and dialogs come from [casebook-core](https://github.com/transilluminate/casebook-core), which Casebook and Casebook Media also use. `src/core/` holds copies made at one of its tags, so the build needs neither Node nor the network. To change them, change casebook-core, tag it, and run `node tools/update_core.mjs v0.2.5` with the new tag. The builder's own styles are in `src/style.css`.
+
 ## How the legal rules work
 
 The legal gate covers **controlled drugs by profession**. This is the part that is black and white in law.

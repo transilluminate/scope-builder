@@ -18,6 +18,14 @@ If you reuse the data, keep this statement:
 
 CC BY 4.0 content should be credited to "Prescribing Scope Builder contributors", with a link to this repository.
 
+## Shared look
+
+`src/core/` holds copies of the colours, buttons, fields and dialogs that Casebook, Casebook Media and this project share, from [casebook-core](https://github.com/transilluminate/casebook-core). Each file names the version it came from.
+
+## Icons
+
+The icons in the bar at the top of each page are from [Lucide](https://lucide.dev/), under the [ISC License](https://lucide.dev/license).
+
 ## Fonts
 
 The pages embed Casebook's typefaces, so they look the same as Casebook and still make no network requests. The latin subsets come from the Fontsource packages:

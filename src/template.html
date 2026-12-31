@@ -10,12 +10,8 @@
 <body>
 <header class="appbar no-print"><div class="in">
   <a class="brand" href="#build"><!--__LOGO__-->Prescribing Scope Builder<span id="trustShort"></span></a>
-  <nav class="modes" aria-label="Your scope">
-    <a href="#build" data-mode="build">Build</a>
-    <a href="#check" data-mode="check">Check</a>
-    <a href="#document" data-mode="document">Document <span class="tcount" id="tabCount"></span></a>
-  </nav>
-  <details class="more" id="more"><summary>Menu</summary><div class="menu">
+  <div class="rail"><!--__MODES__--><!--__SETTINGS__-->
+  <details class="more" id="more"><summary class="tool"><!--__MENU_ICON__-->Menu</summary><div class="menu">
     <!--__NAV__-->
     <hr>
     <label class="mi">Open a saved file…<input type="file" id="load" accept=".json,application/json" hidden></label>
@@ -25,7 +21,7 @@
     <span class="mh">For profile admins</span>
     <a href="#profiles">Profiles matrix</a>
     <button type="button" class="mi" id="saveProfile" title="Saves what you have included as a profile file, without your profession or personal details">Save my scope as a profile</button>
-  </div></details>
+  </div></details></div>
 </div></header>
 <div class="wrap">
   <div class="strip no-print" id="strip"></div>
@@ -49,17 +45,17 @@
           <h3><span class="num">3</span>Review the medicines</h3>
           <p class="small muted" id="reviewNote"></p>
           <div class="progressbar" aria-hidden="true"><i id="pbar"></i></div>
-          <div class="step-btns"><button class="btn primary" type="button" id="setupDone">Show the medicines ↓</button></div>
+          <div class="step-btns"><button class="button" type="button" id="setupDone">Show the medicines ↓</button></div>
         </section>
         <section class="step" id="step4">
           <h3><span class="num">4</span>Check it</h3>
           <p class="small muted" id="nextNote"></p>
-          <div class="step-btns"><a class="btn" href="#check">Check →</a></div>
+          <div class="step-btns"><a class="button button--quiet" href="#check">Check →</a></div>
         </section>
         <section class="step" id="step5">
           <h3><span class="num">5</span>Print, sign or share</h3>
           <p class="small muted">The document to print or save as a PDF for signing, a link for your phone, or a CSV.</p>
-          <div class="step-btns"><a class="btn" href="#document">Document →</a></div>
+          <div class="step-btns"><a class="button button--quiet" href="#document">Document →</a></div>
         </section>
       </div>
     </div>
@@ -76,16 +72,16 @@
           <option value="chosen">Reviewed</option>
           <option value="blocked">Not legally permitted</option>
         </select>
-        <button class="btn" id="expandAll" type="button">Expand all</button>
-        <button class="btn" id="collapseAll" type="button">Collapse all</button>
-        <button class="btn" id="clear" type="button">Clear all decisions</button>
+        <button class="button button--quiet" id="expandAll" type="button">Expand all</button>
+        <button class="button button--quiet" id="collapseAll" type="button">Collapse all</button>
+        <button class="button button--quiet" id="clear" type="button">Clear all decisions</button>
       </div>
     </div>
     <div id="groups"></div>
 
     <div class="card next no-print" id="toTopCard">
       <div><b>Reviewed what you need?</b> <span class="small muted">Go back up to your steps to check it, then print, sign or share it.</span></div>
-      <button class="btn primary" type="button" id="toTop">↑ Back to your steps</button>
+      <button class="button" type="button" id="toTop">↑ Back to your steps</button>
     </div>
 
     <div class="card no-print small">
@@ -110,7 +106,7 @@
         <b><label for="vLink">Scope link</label></b>
         <div class="vlink">
           <div class="vlink-row"><input type="text" id="vLink" placeholder="Paste a scope link to check it" autocomplete="off" spellcheck="false" aria-describedby="vLinkNote">
-            <button class="btn primary" type="button" id="copyUrl">Copy link</button><button class="btn" type="button" id="vKeepBtn">Keep on this device</button></div>
+            <button class="button" type="button" id="copyUrl">Copy link</button><button class="button button--quiet" type="button" id="vKeepBtn">Keep on this device</button></div>
           <p class="small muted" id="vLinkNote" role="status"></p>
         </div>
         <b>Check code</b><span id="vCode"></span>
@@ -121,14 +117,14 @@
       </div>
       <div id="vWorking"></div><p class="small muted" id="vContext"></p>
       <div class="vwarn" id="vWarn"></div>
-      <div class="vnext no-print" id="vNext"><span class="small"><b>Looks right?</b> Next, the document to print, sign or share.</span><a class="btn primary" href="#document">Document →</a></div>
+      <div class="vnext no-print" id="vNext"><span class="small"><b>Looks right?</b> Next, the document to print, sign or share.</span><a class="button" href="#document">Document →</a></div>
     </div>
     <div class="vsearch">
       <label class="f" for="vq">Can I prescribe…?</label>
       <input type="search" id="vq" placeholder="Medicine, route or presentation, e.g. morphine IV" aria-label="Search your scope" enterkeyhint="search" autocomplete="off">
     </div>
     <div id="vResults"></div>
-    <div class="card next no-print" id="vNextBottom"><div><b>Looks right?</b> <span class="small muted">Next, the document to print, sign or share.</span></div><a class="btn primary" href="#document">Document →</a></div>
+    <div class="card next no-print" id="vNextBottom"><div><b>Looks right?</b> <span class="small muted">Next, the document to print, sign or share.</span></div><a class="button" href="#document">Document →</a></div>
   </section>
 
   <!-- Profiles matrix (for profile admins): every profile side by side, editable; kept apart from your draft -->
@@ -144,13 +140,13 @@
       <div class="pe-row">
         <label class="grow">New profile <input type="text" id="mxNewName" placeholder="e.g. Urgent Treatment Centre" autocomplete="off"></label>
         <label>starting from <select id="mxNewFrom"></select></label>
-        <button class="btn" type="button" id="mxAdd">Add a column</button>
+        <button class="button button--quiet" type="button" id="mxAdd">Add a column</button>
       </div>
       <div class="pe-row pe-foot">
         <span id="mxCount" class="grow small"></span>
-        <button class="btn" type="button" id="mxUndo">Undo all changes</button>
-        <button class="btn" type="button" id="mxPrint">Print</button>
-        <button class="btn primary" type="button" id="mxDownload">Download the matrix (CSV)</button>
+        <button class="button button--quiet" type="button" id="mxUndo">Undo all changes</button>
+        <button class="button button--quiet" type="button" id="mxPrint">Print</button>
+        <button class="button" type="button" id="mxDownload">Download the matrix (CSV)</button>
       </div>
       <div id="mxMsg" class="small" role="status"></div>
     </div>
@@ -162,11 +158,11 @@
     <div class="card no-print step-card">
       <h3><span class="num">✎</span>Your details <span class="opt">Optional: printed on the document. Kept on this device only, never put in a scope link.</span></h3>
       <div class="details-grid" id="personBox"></div>
-      <p class="small" style="margin:10px 0 0"><button type="button" class="linkbtn" id="forgetMe">Forget my details on this device</button></p>
+      <p class="small" style="margin:10px 0 0"><button type="button" class="link-button" id="forgetMe">Forget my details on this device</button></p>
     </div>
     <div class="no-print docbar">
-      <button class="btn primary" id="print" type="button">Print / save as PDF</button>
-      <button class="btn" id="csv" type="button">Download as CSV</button>
+      <button class="button" id="print" type="button">Print / save as PDF</button>
+      <button class="button button--quiet" id="csv" type="button">Download as CSV</button>
       <span class="small muted">The scope link to share, and keeping it on your phone, are in <a href="#check">Check</a>.</span>
     </div>
     <article class="doc" id="doc"></article>
@@ -930,13 +926,13 @@ function renderLinkBar() {
   if (!LINK) return;
   const from = LINK.ctx.t && LINK.ctx.t !== RAW.__trust ? ` from another Trust's builder (${esc(LINK.ctx.t)})` : '';
   $('linkBar').innerHTML = `<div><b>You're looking at a shared scope</b>${from}. Your own draft is safe and unchanged.</div>
-    <div class="linkbtns"><button class="btn" type="button" data-act="copy">Edit a copy</button><button class="btn" type="button" data-act="leave">Back to my draft</button></div>`;
+    <div class="linkbtns"><button class="button button--quiet" type="button" data-act="copy">Edit a copy</button><button class="button button--quiet" type="button" data-act="leave">Back to my draft</button></div>`;
 }
 function renderLinkBuild() {
   const n = draftCount();
   $('linkBuild').innerHTML = `<h2>Build edits your own draft</h2>
     <p>The scope you're looking at was shared with you, so it can't be changed here. Edit a copy to make it your draft${n ? `: this replaces your current draft (${n} decision${n === 1 ? '' : 's'})` : ''}, or go back to your draft.</p>
-    <div class="linkbtns"><button class="btn primary" type="button" data-act="copy">Edit a copy</button><button class="btn" type="button" data-act="leave">Back to my draft</button></div>`;
+    <div class="linkbtns"><button class="button" type="button" data-act="copy">Edit a copy</button><button class="button button--quiet" type="button" data-act="leave">Back to my draft</button></div>`;
 }
 async function openLink(payload, mode = 'check') {
   let ctx, items;
@@ -1000,8 +996,9 @@ function wire() {
     if (id === '*') state.wholeMenu = on; else on ? state.profiles.add(id) : state.profiles.delete(id);
     b.setAttribute('aria-pressed', on); applySuggestions(); renderPicker();
   };
-  $('setupDone').onclick = () => $('toolbar').scrollIntoView({ block: 'start', behavior: 'smooth' });
-  $('toTop').onclick = () => $('setup').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  const calm = () => document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('setupDone').onclick = () => $('toolbar').scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+  $('toTop').onclick = () => $('setup').scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
   $('personBox').oninput = e => { ME[e.target.dataset.k] = e.target.value; store.set(ME_KEY, ME); renderDoc(); };
   $('forgetMe').onclick = () => { if (!confirm('Clear your details from this device?')) return; ME = {}; store.del(ME_KEY); renderSetup(); renderDoc(); };
   $('q').oninput = e => { state.q = e.target.value.trim(); renderPicker(); };
