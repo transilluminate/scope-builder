@@ -137,6 +137,9 @@ test('journeys', async P => {
   ok('autosave: profession and profiles survive', await P.ev(`document.getElementById('prof').value === 'paramedic_ip' && document.querySelector('.pchip[data-p="ed-resus"]')?.getAttribute('aria-pressed') === 'true'`));
   ok('autosave: restriction note survives', await P.ev(`document.querySelector('input.note[data-key^="paracetamol|PO"]')?.value`) === 'Max 4 g a day');
   ok('autosave: steps still shown when returning', await P.ev(vis('setup')));
+  const hoverMode = async on => { const [x, y] = await P.ev(`const r = document.querySelector('.modes a${on ? '[aria-current]' : ':not([aria-current])'}').getBoundingClientRect(); [r.x + r.width / 2, r.y + r.height / 2]`); await P.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y }); await wait(300); return P.ev(`getComputedStyle(document.querySelector('.modes a:hover')).backgroundColor`); };
+  const offHover = await hoverMode(false), onHover = await hoverMode(true);
+  ok('the mode that is on still looks on under the pointer', onHover === 'rgba(0, 0, 0, 0)' && offHover !== onHover, `${onHover} / ${offHover}`);
   await P.go('about.html');
   ok('about: has the three modes and a menu', await P.ev(`document.querySelectorAll('.modes a').length === 3 && !!document.getElementById('more')`));
   await P.ev(`document.querySelector('.modes a[href$="#check"]').click()`); await wait(1300);
@@ -511,10 +514,14 @@ test('settings', async P => {
   ok('the footer opens the settings', await P.ev(`document.querySelector('dialog.settings').open`));
   await P.ev(`document.querySelector('[name=set-textSize][value=larger]').click(); document.querySelector('[name=set-theme][value=dark]').click(); document.querySelector('[name=set-spacing][value=wide]').click()`);
   ok('larger text applies at once', await size() === '20.8px', await size());
-  ok('dark applies at once', await bg() === 'rgb(23, 22, 20)', await bg());
+  ok('dark applies at once', await bg() === 'rgb(22, 22, 21)', await bg());
   await P.shot('settings-phone.png');
-  await P.ev(`document.querySelector('dialog.settings .btn').click()`);
-  ok('Done closes it', !(await P.ev(`document.querySelector('dialog.settings').open`)));
+  const slideTime = () => P.ev(`getComputedStyle(document.documentElement).getPropertyValue('--duration-slide').trim()`);
+  const was = await slideTime();
+  await P.ev(`document.querySelector('[name=set-motion][value=reduce]').click()`);
+  ok('less movement applies at once', was === '240ms' && await slideTime() === '0ms', was);
+  await P.ev(`document.querySelector('dialog.settings [aria-label=Close]').click()`);
+  ok('Close closes it', !(await P.ev(`document.querySelector('dialog.settings').open`)));
   const kept = await P.ev(`localStorage.getItem('casebook:settings')`);
   ok("Casebook's other settings are kept", JSON.parse(kept).straight === true, kept);
   ok('the title stays clear of the Menu button', await P.ev(`Math.max(...[...document.querySelector('.brand').getClientRects()].map(r => r.right), document.getElementById('trustShort').getBoundingClientRect().right) <= document.getElementById('more').getBoundingClientRect().left`));
@@ -528,9 +535,12 @@ test('settings', async P => {
   for (const f of ['about.html', 'sources.html', 'accessibility.html', 'legal.html', 'fingerprint.html', '../index.html']) {
     await P.go(f);
     const w = await P.ev(`document.documentElement.scrollWidth`);
-    ok(`${f}: settings carry over and it fits a phone`, await size() === '20.8px' && await bg() === 'rgb(23, 22, 20)' && w <= 390, `${await size()} ${w}`);
+    ok(`${f}: settings carry over and it fits a phone`, await size() === '20.8px' && await bg() === 'rgb(22, 22, 21)' && w <= 390, `${await size()} ${w}`);
     await P.shot(`large-${f.replace(/\W+/g, '-')}.png`);
   }
+  await P.viewport(768, 900, false); await P.go(FILE); await P.ev(`document.getElementById('tabCount').textContent = '888'`);
+  const tablet = await P.ev(`document.documentElement.scrollWidth`);
+  ok('larger, wide text fits a tablet', tablet <= 768, String(tablet));
   await P.go('about.html');
   ok('every section link on About resolves', await P.ev(`[...document.querySelectorAll('a[href^="#"]')].every(a => document.getElementById(a.hash.slice(1)))`));
 });

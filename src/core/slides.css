@@ -1,0 +1,64 @@
+/* casebook-core v0.2.5, copied by tools/update_core.mjs. Don't edit it here. */
+/*
+ * What is on slides from one choice to the next. `.segmented` has it; put `.slides` round any other row where at most one
+ * thing is on: buttons with aria-pressed, or links with aria-current. Add `.slides--line` for a line under it, not a tint.
+ *
+ * There is one marker for the row, tied to whichever is on (CSS anchors). src/slides.ts plays the way there: without it the
+ * marker goes straight to its place, and a browser without anchors shows each one's own colours instead.
+ */
+.slides--line > * {
+  transition: color var(--duration);
+}
+.slides--line > [aria-current] {
+  box-shadow: inset 0 -3px var(--accent);
+}
+
+@supports (anchor-scope: --on) and (left: anchor(left)) {
+  .segmented,
+  .slides {
+    position: relative;
+    anchor-scope: --on;
+  }
+  .segmented input:checked + span,
+  .slides [aria-pressed='true']:not(.float),
+  .slides [aria-current] {
+    anchor-name: --on;
+    background: none;
+    box-shadow: none;
+  }
+  .segmented::before,
+  .slides:has([aria-pressed='true'], [aria-current])::before {
+    content: '';
+    position: absolute;
+    position-anchor: --on;
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+    pointer-events: none;
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 0 1px var(--accent-line);
+  }
+  .segmented::before {
+    background: var(--paper-raised);
+    border-radius: var(--radius-small);
+    box-shadow:
+      inset 0 0 0 1px var(--accent-line),
+      var(--shadow-card);
+  }
+  .slides--line:has([aria-current])::before {
+    top: auto;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 3px 3px 0 0;
+    box-shadow: none;
+  }
+}
+
+/* A device's own high-contrast colours drop tints and shadows, so what is on has an outline. */
+@media (forced-colors: active) {
+  .segmented input:checked + span,
+  [aria-pressed='true'],
+  .slides [aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

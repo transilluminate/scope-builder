@@ -172,7 +172,25 @@ def fmt_date(d):
 
 NAV = [('about.html', 'About'), ('legal.html', 'Legal basis'), ('fingerprint.html', 'Fingerprints'),
        ('sources.html', 'Sources and licences'), ('../index.html', 'All Trusts')]
+WIDE = {'legal.html', 'fingerprint.html'}  # tables, and the playground
 MODES = [('build', 'Build'), ('check', 'Check'), ('document', 'Document')]
+# Lucide's icons (ISC licence), as Casebook uses
+ICONS = {'build': '<path d="M13 5h8M13 12h8M13 19h8M3 17l2 2 4-4M3 7l2 2 4-4"/>',
+         'check': '<path d="m8 11 2 2 4-4M21 21l-4.3-4.3"/><circle cx="11" cy="11" r="8"/>',
+         'document': '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2zM14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8"/>',
+         'settings': '<path d="M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3"/>',
+         'menu': '<path d="M4 5h16M4 12h16M4 19h16"/>'}
+def rail_icon(name):
+    return ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true" focusable="false">{ICONS[name]}</svg>')
+
+def modes(home=''):
+    """The three modes in the rail. On the builder itself they carry how much is in scope, and which one is on."""
+    count = '' if home else ' <span class="tcount" id="tabCount"></span>'
+    return ('<nav class="modes slides" aria-label="Your scope">'
+            + ''.join(f'<a class="tool" href="{home}#{m}" data-mode="{m}">{rail_icon(m)}{t}{count if m == "document" else ""}</a>' for m, t in MODES) + '</nav>')
+
+SETTINGS = f'<button type="button" class="tool rail__settings" data-settings>{rail_icon("settings")}Settings</button>'
 def nav(current=''):
     return (''.join(f'<a href="{h}"{' aria-current="page"' if h == current else ''}>{t}</a>' for h, t in NAV)
             + '<button type="button" class="mi" data-settings>Display settings</button>')
@@ -185,13 +203,18 @@ def footer(links=(('about.html', 'Not clinical guidance'), ('accessibility.html'
 CLOSE_MENU = "document.addEventListener('click',e=>{const m=document.getElementById('more');if(m&&!e.target.closest('#more'))m.open=false});"
 
 
-THEME, THEME_DARK = '#f6f2ea', '#171614'  # the page's paper, light and dark, so the browser's toolbar runs on into it
+# The look Casebook, Casebook Media and this share: casebook-core's, copied into src/core/ by tools/update_core.mjs.
+# Order matters: the builder's own style.css comes after, so it can change what it needs to.
+CORE = ROOT / 'src' / 'core'
+CORE_CSS = ''.join((CORE / f'{name}.css').read_text(encoding='utf-8') for name in ('tokens', 'buttons', 'fields', 'slides', 'overlays'))
+# the page's paper, light and dark, so the browser's toolbar runs on into it
+THEME, THEME_DARK = re.findall(r'--paper: (#[0-9a-f]{6});', CORE_CSS)[:2]
 
 # Casebook's type (SIL Open Font Licence, see src/fonts/): embedded, so the page stays one file and makes no requests.
 # Latin subsets only; anything else falls back to the system font.
 FONTS = [('Atkinson Hyperlegible Next', 400, 'normal', 'atkinson-hyperlegible-next-latin-400-normal'),
          ('Atkinson Hyperlegible Next', 400, 'italic', 'atkinson-hyperlegible-next-latin-400-italic'),
-         ('Atkinson Hyperlegible Next', 700, 'normal', 'atkinson-hyperlegible-next-latin-700-normal'),
+         ('Atkinson Hyperlegible Next', 600, 'normal', 'atkinson-hyperlegible-next-latin-600-normal'),
          ('Source Serif 4', 400, 'normal', 'source-serif-4-latin-400-normal'),
          ('Source Serif 4', 600, 'normal', 'source-serif-4-latin-600-normal'),
          ('Atkinson Hyperlegible Mono', 400, 'normal', 'atkinson-hyperlegible-mono-latin-400-normal')]
@@ -203,19 +226,18 @@ def page_css():
     # the Dark setting: the same colours as a dark device
     dark = re.search(r':root:not\(\[data-theme=light\]\)(\{[^}]*\})', css).group(1)
     css = css.replace('*{box-sizing', f'@media screen{{:root[data-theme=dark]{dark}}}\n*{{box-sizing', 1)
-    # type is written in px at the standard size; make it follow the browser's text size and the reader's setting
-    rem = lambda m: f'{m[1]}calc({float(m[2]) / 16:g}rem*var(--text-scale))'
-    screen, at, printed = css.partition('@media print{\n')
-    end = printed.index('\n}\n')
-    scale = lambda c: re.sub(r'(font-size:|font:(?:\d+ )?)([\d.]+)px', rem, c)
-    return faces + scale(screen) + at + printed[:end] + scale(printed[end:])
+    return faces + CORE_CSS + css
 
 # The Scope Builder mark, Casebook's sibling: a page (the agreed scope) with a tick, drawn on Casebook's grid and
 # strokes. Inline, so it takes the theme's colours (.logo rules in style.css); src/icons/icon.svg draws the same paths.
-LOGO = ('<svg class="logo" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
+LOGO = ('<svg class="logo" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
         '<path class="logo__page" d="M7 4 H19 L25 10 V28 H7 Z"/><path class="logo__fold" d="M19 4 V10 H25"/>'
         '<path class="logo__tick" d="M10.5 18.5 L14.5 22.5 L21.5 14.5"/></svg>')
 REPO = 'https://github.com/transilluminate/scope-builder'
+
+
+# settings.js runs in the head, on every page, and carries casebook-core's sliding marker with it
+SETTINGS_JS = (ROOT / 'src' / 'settings.js').read_text(encoding='utf-8').replace('/*__SLIDES__*/', (CORE / 'slides.js').read_text(encoding='utf-8'))
 
 
 def head_links(icons, manifest=''):
@@ -228,7 +250,7 @@ def head_links(icons, manifest=''):
             + (f'<link rel="manifest" href="{manifest}">' if manifest else '')
             + f'<meta name="theme-color" content="{THEME}" media="(prefers-color-scheme: light)">'
             + f'<meta name="theme-color" content="{THEME_DARK}" media="(prefers-color-scheme: dark)">'
-            + '<script>' + (ROOT / 'src' / 'settings.js').read_text(encoding='utf-8') + '</script>')
+            + '<script>' + SETTINGS_JS + '</script>')
 
 
 # Content-Security-Policy, as a meta tag so it travels with the file (emailed, saved, on a shared drive; GitHub
@@ -246,13 +268,12 @@ def with_csp(page_html):
 
 def page(title, body, css, current, trust_short, script=''):
     """An information page, with the builder's header: the three modes take you back to your scope, as you left it."""
-    modes = ''.join(f'<a href="index.html#{m}">{t}</a>' for m, t in MODES)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · Prescribing Scope Builder</title>{head_links('../icons/', 'manifest.webmanifest')}<style>{css}</style></head>
 <body><header class="appbar"><div class="in"><a class="brand" href="index.html">{LOGO}Prescribing Scope Builder<span>{esc(trust_short)}</span></a>
-<nav class="modes" aria-label="Your scope">{modes}</nav><details class="more" id="more"><summary>Menu</summary><div class="menu">{nav(current)}</div></details></div></header>
-<main class="wrap prose">{body}</main>{footer()}<script>{CLOSE_MENU}{script}</script></body></html>
+<div class="rail">{modes('index.html')}{SETTINGS}<details class="more" id="more"><summary class="tool">{rail_icon('menu')}Menu</summary><div class="menu">{nav(current)}</div></details></div></div></header>
+<main class="wrap prose{' wide' if current in WIDE else ''}">{body}</main>{footer()}<script>{CLOSE_MENU}{script}</script></body></html>
 """
 
 
@@ -376,7 +397,7 @@ def sources_body(t, built):
 <p>For comparison: the BNF website's <code>robots.txt</code> file names a sitemap (<code>bnf.nice.org.uk/sitemap/sitemap-index.xml</code>). A sitemap is how a website tells search engines which of its pages to crawl and index, so that search results can link to them. The BNF's sitemap lists the site's pages, including each drug's own page, and marks them as changing daily (checked 27 December 2026).</p>
 
 <h2 id="design">Design and type</h2>
-<p>The look is shared with <a href="https://transilluminate.org/casebook/">Casebook</a>. The typefaces are Atkinson Hyperlegible Next and Mono (Braille Institute) and Source Serif 4 (Adobe), under the <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>.</p>
+<p>The look is shared with <a href="https://transilluminate.org/casebook/">Casebook</a>, through <a href="https://github.com/transilluminate/casebook-core">casebook-core</a>. The typefaces are Atkinson Hyperlegible Next and Mono (Braille Institute) and Source Serif 4 (Adobe), under the <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>.</p>
 
 <p class="small muted">{esc(T.get('menu_status'))}. Page built {esc(fmt_date(built))}{f', version <a href="{REPO}/commit/{esc(commit)}">{esc(commit)}</a>' if commit and not commit.endswith('-dirty') else f', version {esc(commit)}' if commit else ''}.</p>
 """
@@ -387,7 +408,7 @@ def accessibility_body():
 <h1>Accessibility</h1>
 <p class="lead">The builder aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. It has not had a full audit.</p>
 <h2>Display settings</h2>
-<p><button type="button" class="linkbtn" data-settings>Display settings</button>, in the menu and at the foot of every page, change the text size, line spacing and colours (light or dark). They are kept in this browser, and nothing is sent anywhere. If you use Casebook on the same site, the two share them.</p>
+<p><button type="button" class="link-button" data-settings>Display settings</button>, in the menu and at the foot of every page, change the text size, the spacing, the theme (light or dark) and how much moves. They are kept in this browser, and nothing is sent anywhere. If you use Casebook on the same site, the two share them.</p>
 <h2>Keyboard</h2>
 <p>The builder uses ordinary links, buttons, menus and lists, so Tab, Enter, Space and the arrow keys work as usual. Escape closes a summary or the settings.</p>
 <h2>Known issues</h2>
@@ -435,7 +456,7 @@ def fingerprint_body():
     <p class="small pg-msg" id="pgMsg" aria-live="polite"></p>
     <div class="pg-status"><span id="pgStatus"></span></div>
     <p class="small muted">Recorded fingerprint: <code id="pgRecorded"></code></p>
-    <div class="pg-btns"><button class="btn" type="button" id="pgShuffle">Shuffle the order</button><button class="btn" type="button" id="pgRecord">Record this fingerprint</button><button class="btn primary" type="button" id="pgUndo" hidden>Undo my changes</button></div>
+    <div class="pg-btns"><button class="button button--quiet" type="button" id="pgShuffle">Shuffle the order</button><button class="button button--quiet" type="button" id="pgRecord">Record this fingerprint</button><button class="button" type="button" id="pgUndo" hidden>Undo my changes</button></div>
   </div>
   <div id="pgRows"></div>
   <p class="small muted" id="pgLeft"></p>
@@ -571,8 +592,8 @@ def landing(css):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prescribing Scope Builder</title>{head_links('icons/')}<style>{css}</style></head>
-<body><header class="appbar"><div class="in"><a class="brand" href="index.html">{LOGO}Prescribing Scope Builder</a></div></header>
-<main class="wrap prose" style="max-width:1160px">
+<body><header class="appbar"><div class="in"><a class="brand" href="index.html">{LOGO}Prescribing Scope Builder</a><div class="rail">{SETTINGS}</div></div></header>
+<main class="wrap prose wide">
 <h1>Choose your Trust</h1>
 <p class="muted">Build a non-medical prescribing scope of practice from the law, your Trust's formulary and agreed profiles. Each Trust keeps its own menu and profiles; the legal rules and medicine codes are shared.</p>
 <input type="search" id="tq" placeholder="Search by Trust, region or formulary" aria-label="Search Trusts" style="max-width:520px">
@@ -685,7 +706,8 @@ def build(trust):
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(with_csp((ROOT / 'src' / 'template.html').read_text(encoding='utf-8')
                                     .replace('<!--__HEAD__-->', head_links('../icons/', 'manifest.webmanifest')).replace('<!--__LOGO__-->', LOGO)
-                                    .replace('<!--__NAV__-->', nav()).replace('<!--__FOOTER__-->', footer())
+                                    .replace('<!--__NAV__-->', nav()).replace('<!--__MODES__-->', modes()).replace('<!--__SETTINGS__-->', SETTINGS)
+                                    .replace('<!--__MENU_ICON__-->', rail_icon('menu')).replace('<!--__FOOTER__-->', footer())
                                     .replace('/*__CSS__*/', css).replace('/*__DATA__*/', payload)), encoding='utf-8')
     # installable: "Add to Home Screen" opens this Trust's builder full screen, with its own icon
     icon = lambda name, n, purpose: {'src': f'../icons/{name}-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png', 'purpose': purpose}

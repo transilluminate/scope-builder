@@ -1,0 +1,206 @@
+/* casebook-core v0.2.5, copied by tools/update_core.mjs. Don't edit it here. */
+/*
+ * Design tokens: the only place colours live. Quiet surfaces, one accent, clinical colours only when they mean something.
+ * test/tokens.test.ts checks every text pairing below meets WCAG AA in both themes.
+ */
+:root {
+  color-scheme: light;
+  /* Warm off-white, never plain white: these pages are read for a long time, and by people with dyslexia. */
+  --paper: #f6f3ec;
+  --paper-raised: #fdfbf6;
+  --paper-sunk: #efeae0;
+  --ink: #1d1b18;
+  --ink-muted: #5f594f;
+  --rule: #e2dccf;
+  --rule-strong: #878073;
+  --accent: #006f66;
+  --accent-line: #2a8a7e; /* highlights that are not text: borders, strokes, fills; 3:1 is enough */
+  --accent-ink: #ffffff;
+  --focus: #006f66;
+  /* What is chosen or on: a tint, not a block of colour, with an --accent-line edge. */
+  --accent-soft: #e2f0ed;
+  --accent-soft-ink: #00574f;
+
+  /* Clinical meaning only. */
+  --caution: #a04800;
+  --caution-bg: #fbe9d4;
+  --danger: #9e2a20;
+  --draft: #9e2a20;
+  --draft-bg: #f6dcd6;
+  --backdrop: rgb(29 27 24 / 0.32);
+
+  /* Depth. A card barely lifts; what floats over the page (a menu, a dialog, a toolbar) plainly does. */
+  --shadow-card: 0 1px 2px rgb(29 27 24 / 0.05), 0 1px 6px rgb(29 27 24 / 0.04);
+  --shadow-float: 0 1px 2px rgb(29 27 24 / 0.08), 0 8px 28px rgb(29 27 24 / 0.14);
+
+  /* Marks drawn over images (X-rays, scans): bright on grey and black, the same in every theme, since the images are. */
+  --overlay: #ffd23f;
+  --overlay-tap: #fff;
+  --overlay-tap-ink: #1a1a1a;
+  --overlay-missed: #ff7a5c;
+  --overlay-halo: rgb(0 0 0 / 0.75);
+  /* Behind a scan: black in every theme, as the scan is. */
+  --image-letterbox: #000;
+  /* ECG paper: the pink grid clinicians read from, the same in every theme, as a printed ECG is. 1 mm and 5 mm squares. */
+  --ecg-paper: #fffaf6;
+  --ecg-grid-minor: #f4d3cc;
+  --ecg-grid-major: #e29d91;
+  --ecg-trace: #1d1b18;
+  /* A mark on an ECG (arrows, gaps, boxes): Casebook's accent green, as light-theme --accent, since ECG paper is light in every theme. */
+  --ecg-mark: #006f66;
+  /* A patient monitor (# monitor:): dark in every theme, as monitors are. Its alarm is red on that dark. */
+  --monitor-screen: #050a07;
+  --monitor-edge: #2a332d;
+  --monitor-trace: #46e889;
+  --monitor-text: #e9f5ee;
+  --monitor-alarm: #ff5a4f;
+  --monitor-spo2: #5fd4ff;
+  --monitor-bp: #ffd23f;
+  --monitor-co2: #f4f8f5;
+  /* The loupe's shadow, lifting it off the paper. */
+  --ecg-loupe-shadow: rgb(0 0 0 / 0.25);
+
+  --font-ui: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Next Fallback', system-ui, sans-serif;
+  --font-story: 'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif;
+  --font-data: 'Atkinson Hyperlegible Mono', 'Atkinson Hyperlegible Mono Fallback', ui-monospace, monospace;
+
+  /* The one heavier weight: names, headings and buttons. */
+  --strong: 600;
+
+  --text-scale: 1;
+  --leading: 1.6;
+  /* Credits under an image or ECG: there, as their licences ask, but out of the way. */
+  --step--2: calc(0.75rem * var(--text-scale));
+  --step--1: calc(0.875rem * var(--text-scale));
+  --step-0: calc(1rem * var(--text-scale));
+  --step-1: calc(1.1875rem * var(--text-scale));
+  --step-2: calc(1.5rem * var(--text-scale));
+  --step-3: calc(1.9375rem * var(--text-scale));
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  /* Every button and field is this tall, so controls side by side line up. Taller for a finger, below. */
+  --control-height: 2.5rem;
+  --control-height-small: 2.125rem;
+
+  /* 65ch of Atkinson Hyperlegible Next (its figures are 0.648em wide), in em: ch is measured on whichever font has
+     arrived, so in ch the column would widen when the font did, and every line under it rewrap. */
+  --measure: 42.12em;
+  --radius-small: 6px; /* inside something rounded: a menu's items, a segment */
+  --radius: 8px; /* buttons and fields */
+  --radius-card: 12px; /* cards, menus, dialogs */
+  --duration: 140ms;
+  --duration-slide: 240ms; /* something crossing the page, not only changing where it is */
+  --ease: cubic-bezier(0.25, 0.8, 0.25, 1); /* quick away, gentle in */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #161615;
+    --paper-raised: #1f1e1d;
+    --paper-sunk: #2a2927;
+    --ink: #ebe5d9;
+    --ink-muted: #ada79c;
+    --rule: #353330;
+    --rule-strong: #85807a;
+    --accent: #84c7bd;
+    --accent-line: #84c7bd;
+    --accent-ink: #0d1f1d;
+    --focus: #84c7bd;
+    --accent-soft: #1d3834;
+    --accent-soft-ink: #a5dbd2;
+    --caution: #e9b45a;
+    --caution-bg: #3a2c12;
+    --danger: #f08a7e;
+    --draft: #f08a7e;
+    --draft-bg: #3d1d19;
+    --backdrop: rgb(0 0 0 / 0.6);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.06), 0 8px 28px rgb(0 0 0 / 0.55);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #161615;
+  --paper-raised: #1f1e1d;
+  --paper-sunk: #2a2927;
+  --ink: #ebe5d9;
+  --ink-muted: #ada79c;
+  --rule: #353330;
+  --rule-strong: #85807a;
+  --accent: #84c7bd;
+  --accent-line: #84c7bd;
+  --accent-ink: #0d1f1d;
+  --focus: #84c7bd;
+  --accent-soft: #1d3834;
+  --accent-soft-ink: #a5dbd2;
+  --caution: #e9b45a;
+  --caution-bg: #3a2c12;
+  --danger: #f08a7e;
+  --draft: #f08a7e;
+  --draft-bg: #3d1d19;
+  --backdrop: rgb(0 0 0 / 0.6);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.06), 0 8px 28px rgb(0 0 0 / 0.55);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control-height: 2.75rem;
+    --control-height-small: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+    --duration-slide: 0ms;
+  }
+}
+
+/* Reader settings (src/settings.ts) override the device. */
+:root[data-motion='reduce'] {
+  --duration: 0ms;
+  --duration-slide: 0ms;
+}
+:root[data-spacing='wide'] {
+  --leading: 1.9;
+  letter-spacing: 0.02em;
+  word-spacing: 0.08em;
+}
+
+/* On paper (a printed summary): the light theme, whatever the screen shows, and white paper. */
+@media print {
+  :root,
+  :root[data-theme],
+  :root:not([data-theme='light']) {
+    color-scheme: light;
+    --paper: #ffffff;
+    --paper-raised: #ffffff;
+    --paper-sunk: #ffffff;
+    --ink: #1d1b18;
+    --ink-muted: #4a453e;
+    --rule: #c9c0b0;
+    --rule-strong: #8a8173;
+    --accent: #006f66;
+    --accent-line: #2a8a7e;
+    --accent-ink: #ffffff;
+    --focus: #006f66;
+    --accent-soft: #e2f0ed;
+    --accent-soft-ink: #00574f;
+    --shadow-card: none;
+    --shadow-float: none;
+    --caution: #a04800;
+    --caution-bg: #fbe9d4;
+    --danger: #9e2a20;
+    --draft: #9e2a20;
+    --draft-bg: #f6dcd6;
+  }
+}
